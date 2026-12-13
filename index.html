@@ -699,6 +699,291 @@
       </div>
       <aside class="notes">造不出来是难，设计错了也是难。光在50皮秒里只走1.5厘米。</aside>
     </section>
+    <!-- ================= P13 晶体管与红石逻辑 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">LOGIC_GATE // MINECRAFT_REDSTONE</div>
+        <div>0 OR 1</div>
+      </div>
+
+      <div class="p13-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1000 600" style="width: 70%; height: 60%;">
+          <!-- 左侧：红石/串联逻辑 (AND Gate) -->
+          <g transform="translate(250, 300)">
+            <text x="0" y="-120" text-anchor="middle" font-family="var(--font-sans)" font-size="24" fill="#fff" font-weight="bold">与门 (AND)</text>
+            <text x="0" y="-85" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="var(--text-muted)">红石火把串联</text>
+            <!-- 输入线 -->
+            <line x1="-100" y1="-30" x2="-40" y2="-30" stroke="var(--accent)" stroke-width="4"/>
+            <line x1="-100" y1="30" x2="-40" y2="30" stroke="var(--accent)" stroke-width="4"/>
+            <!-- 触点 -->
+            <circle cx="-40" cy="-30" r="6" fill="#03060a" stroke="var(--accent)" stroke-width="3"/>
+            <circle cx="-40" cy="30" r="6" fill="#03060a" stroke="var(--accent)" stroke-width="3"/>
+            <!-- 桥接结构 -->
+            <line x1="-40" y1="-30" x2="40" y2="-30" stroke="rgba(242,165,65,0.5)" stroke-width="4" stroke-dasharray="5 5"/>
+            <line x1="-40" y1="30" x2="40" y2="30" stroke="rgba(242,165,65,0.5)" stroke-width="4" stroke-dasharray="5 5"/>
+            <line x1="40" y1="-30" x2="40" y2="30" stroke="var(--accent)" stroke-width="4"/>
+            <!-- 输出 -->
+            <line x1="40" y1="0" x2="100" y2="0" stroke="var(--accent)" stroke-width="4" style="filter: drop-shadow(0 0 10px var(--accent));"/>
+            <circle cx="100" cy="0" r="10" fill="var(--accent)" style="filter: drop-shadow(0 0 15px var(--accent));"/>
+          </g>
+
+          <!-- 右侧：红石/并联逻辑 (OR Gate) -->
+          <g transform="translate(750, 300)">
+            <text x="0" y="-120" text-anchor="middle" font-family="var(--font-sans)" font-size="24" fill="#fff" font-weight="bold">或门 (OR)</text>
+            <text x="0" y="-85" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="var(--text-muted)">红石火把并联</text>
+            <!-- 输入线 -->
+            <line x1="-100" y1="-30" x2="-40" y2="-30" stroke="var(--accent)" stroke-width="4"/>
+            <line x1="-100" y1="30" x2="-40" y2="30" stroke="var(--accent)" stroke-width="4"/>
+            <!-- 触点 -->
+            <circle cx="-40" cy="-30" r="6" fill="#03060a" stroke="var(--accent)" stroke-width="3"/>
+            <circle cx="-40" cy="30" r="6" fill="#03060a" stroke="var(--accent)" stroke-width="3"/>
+            <!-- 汇合线 -->
+            <line x1="-40" y1="-30" x2="40" y2="0" stroke="rgba(242,165,65,0.5)" stroke-width="4" stroke-dasharray="5 5"/>
+            <line x1="-40" y1="30" x2="40" y2="0" stroke="rgba(242,165,65,0.5)" stroke-width="4" stroke-dasharray="5 5"/>
+            <!-- 输出 -->
+            <line x1="40" y1="0" x2="100" y2="0" stroke="var(--accent)" stroke-width="4" style="filter: drop-shadow(0 0 10px var(--accent));"/>
+            <circle cx="100" cy="0" r="10" fill="var(--accent)" style="filter: drop-shadow(0 0 15px var(--accent));"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="content-layer" style="justify-content: flex-end; padding-bottom: 100px;">
+        <h2 class="title-lg" style="max-width: 1200px;">
+          你搭过的红石电路，<em style="color: var(--accent) !important; text-shadow: 0 0 30px var(--accent-glow);">就是逻辑门。</em>
+        </h2>
+        <p class="sub">红石火把是非门，串联是与门，并联是或门。游戏里的红石信号，跟芯片里的高低电压一模一样。把异或门和与门拼起来，就是加法器。</p>
+      </div>
+      <aside class="notes">红石类比：把游戏里的逻辑和芯片里的MOS管对应起来。玩游戏其实已经在做数字电路了。</aside>
+    </section>
+
+    <!-- ================= P14 互动：算得快 vs 不烧掉 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">POWER_DENSITY // THERMAL_THROTTLING</div>
+        <div>WARNING: HOT</div>
+      </div>
+
+      <div class="p14-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 800 800" style="width: 60%; height: 80%;">
+          <!-- 核心芯片方块 -->
+          <rect x="250" y="250" width="300" height="300" fill="none" stroke="var(--accent)" stroke-width="4" rx="10" style="filter: drop-shadow(0 0 30px var(--accent-glow));"/>
+          <text x="400" y="400" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-mono)" font-size="40" font-weight="bold" fill="#fff">SoC</text>
+          
+          <!-- 热辐射波纹 -->
+          <circle cx="400" cy="400" r="180" fill="none" stroke="rgba(242,165,65,0.6)" stroke-width="2" class="pulse" style="animation-duration: 2s;"/>
+          <circle cx="400" cy="400" r="240" fill="none" stroke="rgba(242,165,65,0.4)" stroke-width="2" class="pulse" style="animation-duration: 2s; animation-delay: 0.5s;"/>
+          <circle cx="400" cy="400" r="300" fill="none" stroke="rgba(242,165,65,0.2)" stroke-width="2" class="pulse" style="animation-duration: 2s; animation-delay: 1s;"/>
+
+          <!-- 温度计/警告图标 -->
+          <path d="M 400 150 L 400 200" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="400" cy="140" r="15" fill="var(--accent)"/>
+          <text x="400" y="100" text-anchor="middle" font-family="var(--font-mono)" font-size="24" fill="var(--accent)" font-weight="bold">100°C</text>
+        </svg>
+      </div>
+
+      <div class="content-layer content-right">
+        <h2 class="title-lg" style="max-width: 800px; text-align: right;">
+          算得越快，<em style="color: var(--accent) !important; text-shadow: 0 0 30px var(--accent-glow);">越烫。</em>
+        </h2>
+        <p class="sub" style="max-width: 600px; margin-left: auto;">手机打游戏发烫，不是因为算不过来，是因为算得太猛了。如果没有功率器件控制电流，所有算力都是暖手宝，发热到极限，算力直接掉下来。</p>
+      </div>
+      <aside class="notes">互动环节：问大家手机烫不烫。算力越强，功耗越大，发热越猛。这就引出了我们成电的陈星弼院士。</aside>
+    </section>
+
+    <!-- ================= P15 陈星弼：上海中学生到成电 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">HISTORY // CHEN_XINGBI</div>
+        <div>FROM SHA TO CDU</div>
+      </div>
+
+      <div class="p15-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1200 600" style="width: 80%; height: 60%;">
+          <!-- 一条跨越时间的发光路径 -->
+          <path d="M 200 300 Q 600 100 1000 300" fill="none" stroke="rgba(29,106,150,0.3)" stroke-width="4"/>
+          <path d="M 200 300 Q 600 100 1000 300" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="10 200" style="filter: drop-shadow(0 0 10px var(--accent)); animation: flow 3s linear infinite;"/>
+
+          <!-- 左侧节点：敬业中学 -->
+          <circle cx="200" cy="300" r="15" fill="#03060a" stroke="#fff" stroke-width="3"/>
+          <text x="200" y="360" text-anchor="middle" font-family="var(--font-sans)" font-size="24" fill="#fff">上海敬业中学</text>
+          <text x="200" y="390" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="var(--text-muted)">1947届</text>
+
+          <!-- 右侧节点：成电 -->
+          <circle cx="1000" cy="300" r="15" fill="#03060a" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 15px var(--accent-glow));"/>
+          <text x="1000" y="360" text-anchor="middle" font-family="var(--font-sans)" font-size="24" fill="var(--accent)">成都电讯工程学院</text>
+          <text x="1000" y="390" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="var(--text-muted)">功率半导体</text>
+
+          <!-- 中间的话 -->
+          <text x="600" y="180" text-anchor="middle" font-family="var(--font-serif)" font-size="40" font-style="italic" fill="rgba(255,255,255,0.8)">“一辈子要做傻瓜。”</text>
+          <text x="600" y="220" text-anchor="middle" font-family="var(--font-sans)" font-size="18" fill="var(--text-muted)">——物理老师居小石赠言</text>
+        </svg>
+      </div>
+
+      <div class="content-layer" style="justify-content: flex-end; padding-bottom: 80px;">
+        <h2 class="title-lg" style="font-size: 56px !important;">
+          他从上海出发，<br>
+          在成都做了一辈子<em style="color: var(--accent) !important;">“让芯片不烧掉”</em>的事。
+        </h2>
+        <p class="sub">陈星弼，上海人。1956年半导体在中国基本没人会做，他转了过去。他说，就是国家需要有人去做这件事。</p>
+      </div>
+      <aside class="notes">讲故事。陈星弼是上海人，敬业中学的。老师说他做题有特别的做法，还让他“一辈子做傻瓜”，意思是不要抄近路。他从上海去了成都，做功率半导体，就是刚刚说的“让芯片不烧掉”。</aside>
+    </section>
+
+    <!-- ================= P16 神经网络：存储墙 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">ARCHITECTURE // MEMORY_WALL</div>
+        <div>BOTTLENECK</div>
+      </div>
+
+      <div class="p16-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1200 600" style="width: 90%; height: 60%;">
+          <!-- 左侧：计算阵列 (Compute) -->
+          <g transform="translate(200, 300)">
+            <rect x="-100" y="-150" width="200" height="300" fill="none" stroke="rgba(29,106,150,0.5)" stroke-width="2"/>
+            <!-- 矩阵点阵 -->
+            <pattern id="computeGrid" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="10" cy="10" r="2" fill="var(--accent)"/>
+            </pattern>
+            <rect x="-90" y="-140" width="180" height="280" fill="url(#computeGrid)" opacity="0.6"/>
+            <text x="0" y="200" text-anchor="middle" font-family="var(--font-sans)" font-size="24" fill="#fff">计算核心</text>
+            <text x="0" y="230" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="var(--text-muted)">算得极快</text>
+          </g>
+
+          <!-- 右侧：内存阵列 (Memory) -->
+          <g transform="translate(1000, 300)">
+            <rect x="-120" y="-180" width="240" height="360" fill="none" stroke="rgba(29,106,150,0.5)" stroke-width="2"/>
+            <!-- 内存条点阵 -->
+            <pattern id="memGrid" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+              <rect x="5" y="5" width="20" height="20" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+            </pattern>
+            <rect x="-110" y="-170" width="220" height="340" fill="url(#memGrid)" opacity="0.6"/>
+            <text x="0" y="230" text-anchor="middle" font-family="var(--font-sans)" font-size="24" fill="#fff">存储器</text>
+            <text x="0" y="260" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="var(--text-muted)">容量极大</text>
+          </g>
+
+          <!-- 中间：拥堵的通道 (The Wall) -->
+          <path d="M 320 300 L 860 300" stroke="rgba(242,165,65,0.3)" stroke-width="40"/>
+          <!-- 拥堵的数据流 -->
+          <path d="M 320 300 L 860 300" stroke="var(--accent)" stroke-width="2" stroke-dasharray="10 30" style="filter: drop-shadow(0 0 10px var(--accent)); animation: flow 1s linear infinite;"/>
+          
+          <rect x="550" y="260" width="80" height="80" fill="#03060a" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 20px var(--accent-glow)); transform: rotate(45deg);"/>
+          <text x="590" y="310" text-anchor="middle" font-family="var(--font-sans)" font-size="18" fill="#fff" font-weight="bold">堵</text>
+        </svg>
+      </div>
+
+      <div class="content-layer">
+        <div class="hero-num" style="font-size: 120px !important; -webkit-text-stroke: 1px var(--accent); margin-bottom: 10px;">存储墙</div>
+        <h2 class="title-lg" style="text-align: left; font-size: 52px !important;">
+          单张卡装不下一个模型，<br>
+          算力大部分时间在<em style="color: var(--accent) !important;">等数据。</em>
+        </h2>
+        <p class="sub" style="text-align: left; max-width: 800px;">AI就是海量的矩阵乘法。但数据存在内存里，搬到计算核心的距离太远、太慢。做AI芯片，大部分时间不是在优化计算，是在优化搬运。</p>
+      </div>
+      <aside class="notes">计算核心一秒钟算完，但要等数据从内存搬过来。这叫冯·诺依曼瓶颈，也是存储墙。</aside>
+    </section>
+
+    <!-- ================= P17 AI芯片的分裂：训练 vs 推理 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">EVOLUTION // TWO_SPECIES</div>
+        <div>TRAIN & INFERENCE</div>
+      </div>
+
+      <div class="p17-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1200 800" style="width: 70%; height: 80%;">
+          <!-- 左侧：训练芯片 (巨大、繁复、红热) -->
+          <g transform="translate(300, 400)">
+            <rect x="-150" y="-200" width="300" height="400" fill="rgba(242,165,65,0.1)" stroke="var(--accent)" stroke-width="4"/>
+            <!-- 繁复的散热/互联线路 -->
+            <path d="M -150 -150 L -200 -150 M -150 -50 L -200 -50 M -150 50 L -200 50 M -150 150 L -200 150" stroke="var(--accent)" stroke-width="4"/>
+            <path d="M 150 -150 L 200 -150 M 150 -50 L 200 -50 M 150 50 L 200 50 M 150 150 L 200 150" stroke="var(--accent)" stroke-width="4"/>
+            <text x="0" y="0" text-anchor="middle" font-family="var(--font-sans)" font-size="32" fill="#fff" font-weight="bold">训练芯片</text>
+            <text x="0" y="50" text-anchor="middle" font-family="var(--font-mono)" font-size="18" fill="var(--accent)">巨量算力 / 极高功耗</text>
+          </g>
+
+          <!-- 右侧：推理芯片 (小巧、极简、冷色) -->
+          <g transform="translate(900, 400)">
+            <rect x="-80" y="-80" width="160" height="160" fill="rgba(29,106,150,0.2)" stroke="#4DB8FF" stroke-width="4" style="filter: drop-shadow(0 0 20px rgba(77,184,255,0.4));"/>
+            <text x="0" y="0" text-anchor="middle" font-family="var(--font-sans)" font-size="28" fill="#fff" font-weight="bold">推理芯片</text>
+            <text x="0" y="40" text-anchor="middle" font-family="var(--font-mono)" font-size="18" fill="#4DB8FF">低延迟 / 高每瓦</text>
+            
+            <!-- 极简的输出线 -->
+            <line x1="80" y1="0" x2="150" y2="0" stroke="#4DB8FF" stroke-width="4" style="filter: drop-shadow(0 0 10px #4DB8FF);"/>
+          </g>
+
+          <!-- 它们之间的分裂 -->
+          <path d="M 600 200 L 600 600" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-dasharray="10 10"/>
+        </svg>
+      </div>
+
+      <div class="content-layer content-center" style="justify-content: flex-start; padding-top: 100px;">
+        <h2 class="title-lg" style="text-align: center;">
+          没有最好的AI芯片，<br>
+          只有<em style="color: var(--accent) !important; text-shadow: 0 0 30px var(--accent-glow);">最适合某个时刻</em>的芯片。
+        </h2>
+        <p class="sub" style="text-align: center;">AI芯片正在分裂成两个物种。训练像反复刷题，推理像考试答题。谷歌TPU、华为昇腾，都在针对不同场景定制架构。</p>
+      </div>
+      <aside class="notes">训练和推理的需求完全不同。甚至OpenAI自己做了一个推理芯片，砍掉所有训练用不上的电路，交互吞吐是英伟达旗舰的100倍。</aside>
+    </section>
+
+    <!-- ================= P18 先进封装：让分裂的芯片长回去 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">PACKAGING // 3D_INTEGRATION</div>
+        <div>UESTC_PLATFORM</div>
+      </div>
+
+      <div class="p18-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 800 800" style="width: 60%; height: 80%;">
+          <!-- 三维堆叠结构 -->
+          <g transform="translate(400, 500)">
+            <!-- 底层：逻辑芯片 -->
+            <rect x="-200" y="0" width="400" height="80" fill="rgba(29,106,150,0.3)" stroke="#4DB8FF" stroke-width="3"/>
+            <text x="0" y="50" text-anchor="middle" font-family="var(--font-mono)" font-size="24" fill="#fff">逻辑芯片 (Logic)</text>
+
+            <!-- 中间层：硅通孔 (TSV) -->
+            <g stroke="var(--accent)" stroke-width="2" opacity="0.7">
+              <line x1="-150" y1="0" x2="-150" y2="-150" stroke-dasharray="5 5"/>
+              <line x1="-50" y1="0" x2="-50" y2="-150" stroke-dasharray="5 5"/>
+              <line x1="50" y1="0" x2="50" y2="-150" stroke-dasharray="5 5"/>
+              <line x1="150" y1="0" x2="150" y2="-150" stroke-dasharray="5 5"/>
+            </g>
+
+            <!-- 中层：存储芯片1 -->
+            <rect x="-180" y="-80" width="360" height="60" fill="rgba(242,165,65,0.2)" stroke="var(--accent)" stroke-width="3"/>
+            <text x="0" y="-42" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">存储 (HBM)</text>
+
+            <!-- 顶层：存储芯片2 -->
+            <rect x="-160" y="-160" width="320" height="60" fill="rgba(242,165,65,0.3)" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 10px var(--accent-glow));"/>
+            <text x="0" y="-122" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">存储 (HBM)</text>
+            
+            <!-- 核心亮点 -->
+            <circle cx="0" cy="-260" r="20" fill="var(--accent)" style="filter: drop-shadow(0 0 30px var(--accent));"/>
+            <text x="0" y="-210" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="var(--accent)">距离极短，带宽极高</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="content-layer">
+        <h2 class="title-lg" style="max-width: 800px; text-align: left;">
+          既然最先进制程受限，<br>
+          就把成熟制程<em style="color: var(--accent) !important;">拼出系统性能。</em>
+        </h2>
+        <p class="sub" style="text-align: left; max-width: 700px;">
+          训练芯片和推理芯片分裂了，但物理上还得在一起。把存储芯片直接垂直堆叠在逻辑芯片上，缩短距离，降低功耗。成电的先进封装平台，2025年通线，做的就是这个。
+        </p>
+      </div>
+      <aside class="notes">这叫非制程依赖路径。不一定走得通，但必须有人走。你们11月参观时路过的那栋楼，在做这件事。</aside>
+    </section>
+
+    
   </div>
 </div>
 
