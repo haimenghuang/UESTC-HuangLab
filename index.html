@@ -413,7 +413,292 @@
       </div>
       <aside class="notes">1420度，像拉糖一样拉出单晶硅。原子必须像阅兵方阵一样整齐。</aside>
     </section>
+    <!-- ================= P7 光刻：光电效应与掩膜 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">LITHOGRAPHY // EUV</div>
+        <div>WAVELENGTH: 13.5nm</div>
+      </div>
 
+      <div class="p7-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 800 800" style="width: 60%; height: 80%;">
+          <!-- 顶部的极紫外光源 -->
+          <circle cx="400" cy="100" r="20" fill="none" stroke="var(--accent)" stroke-width="3" filter="drop-shadow(0 0 15px var(--accent))"/>
+          <line x1="400" y1="120" x2="400" y2="300" stroke="var(--accent)" stroke-width="4" stroke-dasharray="10 15" style="animation: flow 1s linear infinite;"/>
+          
+          <!-- 掩膜版 (Mask) -->
+          <rect x="250" y="300" width="300" height="20" fill="#03060a" stroke="rgba(124,139,150,0.5)" stroke-width="2"/>
+          <!-- 掩膜版上的透光缝隙 -->
+          <rect x="350" y="300" width="20" height="20" fill="var(--accent)" opacity="0.8"/>
+          <rect x="430" y="300" width="20" height="20" fill="var(--accent)" opacity="0.8"/>
+          
+          <!-- 投影光路（缩放效果） -->
+          <path d="M 360 320 L 200 600 L 600 600 L 440 320" fill="none" stroke="rgba(242,165,65,0.3)" stroke-width="2"/>
+          <!-- 主光柱 -->
+          <line x1="360" y1="320" x2="200" y2="600" stroke="var(--accent)" stroke-width="2" opacity="0.8"/>
+          <line x1="440" y1="320" x2="600" y2="600" stroke="var(--accent)" stroke-width="2" opacity="0.8"/>
+
+          <!-- 晶圆上的光刻胶反应（发光点） -->
+          <circle cx="250" cy="600" r="10" fill="var(--accent)" filter="drop-shadow(0 0 20px var(--accent))"/>
+          <circle cx="550" cy="600" r="10" fill="var(--accent)" filter="drop-shadow(0 0 20px var(--accent))"/>
+          
+          <!-- 晶圆基座 -->
+          <rect x="100" y="600" width="600" height="10" fill="rgba(29,106,150,0.3)"/>
+        </svg>
+      </div>
+
+      <div class="content-layer" style="justify-content: flex-end; padding-bottom: 120px;">
+        <h2 class="title-lg" style="max-width: 1100px;">
+          光刻，就是用光把图案<em style="color: var(--accent) !important; text-shadow: 0 0 30px var(--accent-glow);">“印”</em>在晶圆上。
+        </h2>
+        <p class="sub">光打过去的地方，化学键断裂；没打过去的地方，完好无损。13.5纳米，比病毒还小。</p>
+      </div>
+      <aside class="notes">物理挂钩：光电效应。用极紫外光画电路图，就像手电筒透过剪纸照在墙上。</aside>
+    </section>
+
+    <!-- ================= P8 光刻机：十万个零件与全球供应链 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">SUPPLY_CHAIN // ASML</div>
+        <div>10,000+ PARTS</div>
+      </div>
+
+      <div class="p8-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1920 1080" style="width: 100%; height: 100%;">
+          <!-- 全球供应链节点网络图 -->
+          <g stroke="rgba(29,106,150,0.3)" stroke-width="2">
+            <line x1="300" y1="300" x2="960" y2="540" />
+            <line x1="1600" y1="400" x2="960" y2="540" />
+            <line x1="500" y1="800" x2="960" y2="540" />
+            <line x1="1400" y1="800" x2="960" y2="540" />
+            <line x1="200" y1="600" x2="960" y2="540" />
+            <line x1="1700" y1="200" x2="960" y2="540" />
+          </g>
+          <!-- 网络流动脉冲 -->
+          <g stroke="var(--accent)" stroke-width="2" stroke-dasharray="10 200" style="filter: drop-shadow(0 0 8px var(--accent)); animation: flow 3s linear infinite;">
+            <line x1="300" y1="300" x2="960" y2="540" />
+            <line x1="1600" y1="400" x2="960" y2="540" />
+            <line x1="500" y1="800" x2="960" y2="540" />
+            <line x1="1400" y1="800" x2="960" y2="540" />
+          </g>
+          
+          <!-- 节点 -->
+          <g fill="rgba(29,106,150,0.8)">
+            <circle cx="300" cy="300" r="10" />
+            <circle cx="1600" cy="400" r="10" />
+            <circle cx="500" cy="800" r="10" />
+            <circle cx="1400" cy="800" r="10" />
+            <circle cx="200" cy="600" r="8" />
+            <circle cx="1700" cy="200" r="8" />
+          </g>
+          
+          <!-- 中心汇聚点（光刻机） -->
+          <circle cx="960" cy="540" r="80" fill="#03060a" stroke="var(--accent)" stroke-width="4" style="filter: drop-shadow(0 0 20px var(--accent-glow));"/>
+          <text x="960" y="550" text-anchor="middle" font-family="var(--font-mono)" font-size="24" fill="var(--accent)">EUV</text>
+        </svg>
+      </div>
+
+      <div class="content-layer">
+        <div class="hero-num">10万</div>
+        <h2 class="title-lg" style="max-width: 800px; text-align: left;">个零件，来自几十个国家。<br>任何一环断了，整条线停摆。</h2>
+        <p class="sub" style="max-width: 700px; text-align: left;">德国做镜头，美国做光源，日本做胶。一台机器，绑定了全球最顶尖的工业。</p>
+      </div>
+      <aside class="notes">讲供应链的脆弱性。这不是一家公司的事，是整个工业体系的结晶。</aside>
+    </section>
+
+    <!-- ================= P9 光刻：卡脖子与 7nm ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">RESTRICTION // ACCESS_DENIED</div>
+        <div>BEYOND 7nm</div>
+      </div>
+
+      <div class="p9-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 800 800" style="width: 50%; height: 80%;">
+          <!-- 巨大的屏障网格（隐喻封锁） -->
+          <defs>
+            <pattern id="barrier" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+              <rect width="40" height="40" fill="none" stroke="rgba(242,165,65,0.3)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <!-- 一道墙 -->
+          <rect x="200" y="200" width="400" height="400" fill="url(#barrier)" stroke="var(--accent)" stroke-width="2"/>
+          
+          <!-- 墙前面的禁行标志/或锁 -->
+          <path d="M 400 320 L 440 320 A 40 40 0 0 1 480 360 L 480 400 L 320 400 L 320 360 A 40 40 0 0 1 360 320 L 400 320" fill="none" stroke="var(--accent)" stroke-width="4" style="filter: drop-shadow(0 0 10px var(--accent));"/>
+          <rect x="300" y="400" width="200" height="120" fill="#03060a" stroke="var(--accent)" stroke-width="4" style="filter: drop-shadow(0 0 20px var(--accent-glow));"/>
+          <text x="400" y="475" text-anchor="middle" font-family="var(--font-mono)" font-size="36" font-weight="bold" fill="#fff">7nm</text>
+          
+          <!-- 无法跨越的光束 -->
+          <line x1="100" y1="500" x2="300" y2="500" stroke="#fff" stroke-width="3" stroke-dasharray="10 10" opacity="0.5"/>
+          <line x1="500" y1="500" x2="700" y2="500" stroke="#fff" stroke-width="3" stroke-dasharray="10 10" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <div class="content-layer" style="justify-content: flex-start; padding-top: 200px;">
+        <h2 class="title-lg" style="max-width: 1200px; line-height: 1.4;">
+          最要命的不是贵，<br>
+          是你拿着钱，<em style="color: var(--accent) !important; text-shadow: 0 0 30px var(--accent-glow);">人家不卖。</em>
+        </h2>
+        <p class="sub">不做，就真没有。所以中国必须自己搞。做不做得出来是另一回事，但不做，这道门永远关着。</p>
+      </div>
+      <aside class="notes">思政点：不谈情绪，只讲现实。买不到，只能自己造。</aside>
+    </section>
+
+    <!-- ================= P10 五步工序：循环 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">FABRICATION // LOOP</div>
+        <div>REPEAT: x100</div>
+      </div>
+
+      <div class="p10-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 800 800" style="width: 60%; height: 80%;">
+          <!-- 环形轨道 -->
+          <circle cx="400" cy="400" r="250" fill="none" stroke="rgba(29,106,150,0.3)" stroke-width="40"/>
+          
+          <!-- 循环流动的光带 -->
+          <circle cx="400" cy="400" r="250" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="100 1470" style="filter: drop-shadow(0 0 15px var(--accent)); animation: rotate 4s linear infinite; transform-origin: 50% 50%;"/>
+          
+          <!-- 5个工序节点 (计算坐标：以400,400为中心，半径250的五边形顶点) -->
+          <!-- 顶点角度：-90, -18, 54, 126, 198 -->
+          <!-- (400, 150) -->
+          <!-- (637.7, 322.7) -->
+          <!-- (546.7, 602.7) -->
+          <!-- (253.3, 602.7) -->
+          <!-- (162.3, 322.7) -->
+          
+          <g fill="#03060a" stroke="rgba(242,165,65,0.6)" stroke-width="2">
+            <circle cx="400" cy="150" r="40"/>
+            <circle cx="637.7" cy="322.7" r="40"/>
+            <circle cx="546.7" cy="602.7" r="40"/>
+            <circle cx="253.3" cy="602.7" r="40"/>
+            <circle cx="162.3" cy="322.7" r="40"/>
+          </g>
+          
+          <g font-family="var(--font-sans)" font-size="20" fill="#fff" text-anchor="middle" dominant-baseline="middle" font-weight="bold">
+            <text x="400" y="150">沉积</text>
+            <text x="637.7" y="322.7">光刻</text>
+            <text x="546.7" y="602.7">刻蚀</text>
+            <text x="253.3" y="602.7">注入</text>
+            <text x="162.3" y="322.7">金属化</text>
+          </g>
+
+          <!-- 中心文字 -->
+          <text x="400" y="380" text-anchor="middle" font-family="var(--font-mono)" font-size="60" font-weight="bold" fill="var(--accent)" style="filter: drop-shadow(0 0 20px var(--accent-glow));">LOOP</text>
+          <text x="400" y="430" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="rgba(255,255,255,0.6)">几十次，上百次</text>
+        </svg>
+      </div>
+
+      <div class="content-layer">
+        <h2 class="title-lg" style="max-width: 800px; text-align: left; margin-top: 50px;">
+          光刻，只是其中一步。<br>
+          这五步走完，才算<em style="color: var(--accent) !important;">一层楼</em>。
+        </h2>
+        <p class="sub" style="text-align: left;">然后把这一层叠上去，重复几十次，上百次。这就是芯片的“盖楼”过程。</p>
+      </div>
+      <aside class="notes">光刻决定能做多细，整条循环决定能不能做出来。</aside>
+    </section>
+
+    <!-- ================= P11 配角材料：硅不是唯一 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">MATERIALS // AUXILIARY</div>
+        <div>NOT JUST SILICON</div>
+      </div>
+
+      <div class="p11-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1200 600" style="width: 80%; height: 60%;">
+          <!-- 三个悬浮的能量核心 -->
+          <!-- 光刻胶 -->
+          <g transform="translate(300, 300)">
+            <polygon points="0,-80 69,-40 69,40 0,80 -69,40 -69,-40" fill="#03060a" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 20px var(--accent-glow));"/>
+            <text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-sans)" font-size="24" fill="#fff" font-weight="bold">光刻胶</text>
+            <text x="0" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="rgba(255,255,255,0.5)">感光胶卷</text>
+            <!-- 光线照射特效 -->
+            <line x1="0" y1="-120" x2="0" y2="-80" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4"/>
+          </g>
+
+          <!-- 电子特气 -->
+          <g transform="translate(600, 300)">
+            <polygon points="0,-80 69,-40 69,40 0,80 -69,40 -69,-40" fill="#03060a" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 20px var(--accent-glow));"/>
+            <text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-sans)" font-size="24" fill="#fff" font-weight="bold">电子特气</text>
+            <text x="0" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="rgba(255,255,255,0.5)">芯片的血液</text>
+             <!-- 气体流动特效 -->
+             <circle cx="0" cy="0" r="30" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="10 20" style="animation: rotate 5s linear infinite;"/>
+          </g>
+
+          <!-- 溅射靶材 -->
+          <g transform="translate(900, 300)">
+            <polygon points="0,-80 69,-40 69,40 0,80 -69,40 -69,-40" fill="#03060a" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 20px var(--accent-glow));"/>
+            <text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-sans)" font-size="24" fill="#fff" font-weight="bold">溅射靶材</text>
+            <text x="0" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="rgba(255,255,255,0.5)">金属导线</text>
+          </g>
+          
+          <!-- 连接线 -->
+          <path d="M 370 300 L 530 300" stroke="rgba(29,106,150,0.5)" stroke-width="2" stroke-dasharray="5 5"/>
+          <path d="M 670 300 L 830 300" stroke="rgba(29,106,150,0.5)" stroke-width="2" stroke-dasharray="5 5"/>
+        </svg>
+      </div>
+
+      <div class="content-layer" style="justify-content: flex-end; padding-bottom: 80px;">
+        <h2 class="title-lg">
+          硅是主角，<br>
+          但<em style="color: var(--accent) !important;">配角</em>决定了这出戏能不能演。
+        </h2>
+        <p class="sub">少了光刻胶、特气或靶材中的任何一个，前面几百道工序全部白费。这叫产业链。</p>
+      </div>
+      <aside class="notes">硅不是唯一。这些看不见的辅助材料，同样卡脖子。</aside>
+    </section>
+
+    <!-- ================= P12 设计验证：50皮秒 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">DESIGN // TIMING_CLOSURE</div>
+        <div>MARGIN: 50ps</div>
+      </div>
+
+      <div class="p12-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1920 600" style="width: 100%; height: 60%;">
+          <!-- 极细的光束线代表 1.5cm -->
+          <line x1="200" y1="300" x2="1720" y2="300" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          
+          <!-- 起点脉冲 -->
+          <circle cx="200" cy="300" r="10" fill="#fff" style="filter: drop-shadow(0 0 15px #fff);"/>
+          <text x="200" y="360" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">T=0</text>
+          
+          <!-- 终点脉冲 -->
+          <circle cx="1720" cy="300" r="10" fill="var(--accent)" style="filter: drop-shadow(0 0 20px var(--accent));"/>
+          <text x="1720" y="360" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="var(--accent)">T=50ps</text>
+
+          <!-- 移动的光点动画 -->
+          <circle cy="300" r="6" fill="var(--accent)">
+             <animate attributeName="cx" values="200; 1720" dur="0.05s" repeatCount="indefinite" />
+          </circle>
+
+          <!-- 标尺标注 -->
+          <line x1="200" y1="250" x2="1720" y2="250" stroke="rgba(29,106,150,0.5)" stroke-width="2"/>
+          <line x1="200" y1="240" x2="200" y2="260" stroke="rgba(29,106,150,0.5)" stroke-width="2"/>
+          <line x1="1720" y1="240" x2="1720" y2="260" stroke="rgba(29,106,150,0.5)" stroke-width="2"/>
+          <text x="960" y="230" text-anchor="middle" font-family="var(--font-mono)" font-size="24" fill="var(--accent)">光在50皮秒内，只能走 1.5 厘米</text>
+        </svg>
+      </div>
+
+      <div class="content-layer" style="justify-content: flex-start; padding-top: 150px;">
+        <h2 class="title-lg" style="max-width: 1200px;">
+          在造之前，先要设计。<br>
+          而设计，<em style="color: var(--accent) !important; text-shadow: 0 0 30px var(--accent-glow);">不是画图。</em>
+        </h2>
+        <p class="sub" style="text-align: left;">功能覆盖率要达到95%以上。还要保证芯片里信号跑得比光还“赶时间”，时钟偏移不能超过50皮秒。</p>
+      </div>
+      <aside class="notes">造不出来是难，设计错了也是难。光在50皮秒里只走1.5厘米。</aside>
+    </section>
   </div>
 </div>
 
