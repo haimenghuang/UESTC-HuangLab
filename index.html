@@ -1,478 +1,478 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html>
 <head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/black.css">
+    <link rel="stylesheet" href="templates/HtmlPresentation/style.css">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>从沙子到AI大脑</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="templates/HtmlPresentation/style.css">
 </head>
 <body>
 <div class="reveal">
-<div class="slides">
+  <div class="slides">
 
-<!-- ============ 封面 ============ -->
-<section class="cover dark">
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>科普讲座 · 45分钟讲授 + 15分钟互动<span class="bar"></span></div>
-    <h1 class="headline anim d1">从沙子到AI大脑</h1>
-    <p class="sub anim d2">一颗芯片的逆袭之旅，以及它如何悄悄改变了你的每一天</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>主办单位：上海市建平中学 · 科技创新中心</li>
-          <li>讲座主题：从沙子到AI大脑——芯片与人工智能的科普之旅</li>
-          <li>讲者身份：芯片设计工程师 / 科普志愿者</li>
-        </ul>
+    <section class="cover dark">
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>讲座信息<span class="bar"></span></div>
+        <div class="cover-main">
+          <h1>从沙子到<em>AI大脑</em></h1>
+          <div class="lede">你手机里那块芯片，起点竟是海滩上最不起眼的沙。</div>
+        </div>
+        <div class="cover-meta">
+          <div class="cell"><div class="k">讲者</div><div class="v">建平中学<small>科技讲座</small></div></div>
+          <div class="cell"><div class="k">时间</div><div class="v">2025年12月16日<small>16:20-17:20</small></div></div>
+          <div class="cell"><div class="k">互动</div><div class="v">15 分钟问答<small>17:05-17:20</small></div></div>
+          <div class="cell"><div class="k">场地</div><div class="v">思贤楼报告厅<small>上海市建平中学</small></div></div>
+        </div>
       </div>
-      <div class="body anim d3">
-        <ul>
-          <li>日期时间：2025年X月X日 14:00–15:00</li>
-          <li>讲授时段：14:00–14:45（45分钟）</li>
-          <li>互动时段：14:45–15:00（15分钟）</li>
-          <li>场地：建平中学报告厅（此处放场地占位图）</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="footer-brand">从沙子到AI大脑</div>
-</section>
+      <div class="footer-brand">从沙子到AI大脑</div>
+    </section>
 
-<!-- ============ 第一幕 · 悬念钩子 ============ -->
-<section>
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>第一幕 · 悬念<span class="bar"></span></div>
-    <h2 class="headline anim d1">你口袋里的手机，比登月火箭还强</h2>
-    <p class="sub anim d2">1969年阿波罗登月用的计算机，算力还不如今天一部千元机</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>阿波罗导航计算机：约2MHz，内存仅几KB</li>
-          <li>你今天刷视频的手机：算力是它的上百万倍</li>
-          <li>这一切，都源于一种"点石成金"的技术</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="stat-row">
-          <div class="stat">
-            <div class="bignum">100万+</div>
-            <div class="cap">手机算力约为登月计算机的倍数</div>
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第一幕 · 悬念<span class="bar"></span></div>
+        <h2 class="headline anim d1">先问你一个问题</h2>
+        <p class="sub anim d2">你觉得手机和沙滩上的沙，有没有关系？</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>你可能会说：一个是高科技，一个是土。</li>
+              <li>但今天我要告诉你——它们是同一种东西。</li>
+              <li>你手机里最贵的部分，就是从沙子里“炼”出来的。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">同一元素</div><div class="cap">沙与芯片的核心都是硅</div></div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="footer-brand">第一幕 · 悬念</div>
-</section>
+      <div class="footer-brand">第一幕 · 悬念</div>
+    </section>
 
-<!-- ============ 第一幕 · 生活类比 ============ -->
-<section>
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>第一幕 · 悬念<span class="bar"></span></div>
-    <h2 class="headline anim d1">芯片的原料，就是海滩上的沙子</h2>
-    <p class="sub anim d2">沙子里的硅，经过提纯和加工，变成了驱动世界的"大脑"</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>沙子主要成分是二氧化硅，硅是地壳中第二多的元素</li>
-          <li>把硅提纯到99.999999999%，才能做芯片</li>
-          <li>从沙子到芯片，纯度提升了一亿倍</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="steps">
-          <div class="step-card">
-            <div class="bignum">1</div>
-            <p>沙子</p>
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第一幕 · 悬念<span class="bar"></span></div>
+        <h2 class="headline anim d1">沙子里藏着什么</h2>
+        <p class="sub anim d2">沙子的主角，是一种叫“硅”的元素。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>硅：地壳里第二多的元素，随手就能抓一把。</li>
+              <li>它和氧抱在一起，就成了沙子、石头、玻璃。</li>
+              <li>问题来了：这么普通的东西，凭什么变聪明？</li>
+            </ul>
           </div>
-          <div class="step-card">
-            <div class="bignum">2</div>
-            <p>纯硅</p>
-          </div>
-          <div class="step-card">
-            <div class="bignum">3</div>
-            <p>晶圆</p>
-          </div>
-          <div class="step-card">
-            <div class="bignum">4</div>
-            <p>芯片</p>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">第二名</div><div class="cap">硅占地壳元素含量排行</div></div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="footer-brand">第一幕 · 悬念</div>
-</section>
+      <div class="footer-brand">第一幕 · 悬念</div>
+    </section>
 
-<!-- ============ 第一幕 · 原理揭秘 ============ -->
-<section>
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>第一幕 · 悬念<span class="bar"></span></div>
-    <h2 class="headline anim d1">一个"开关"，就是芯片的全部秘密</h2>
-    <p class="sub anim d2">芯片里几十亿个微型开关，用开和关表示0和1</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>晶体管就是电控开关：通电为1，断电为0</li>
-          <li>把开关串联、并联，就能做逻辑运算</li>
-          <li>开关越多、越小，芯片越强</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="stat-row">
-          <div class="stat">
-            <div class="bignum">200亿+</div>
-            <div class="cap">一颗高端芯片里的晶体管数量</div>
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第一幕 · 悬念<span class="bar"></span></div>
+        <h2 class="headline anim d1">逆袭：从土到黄金</h2>
+        <p class="sub anim d2">同样一公斤，沙子几毛钱，芯片能卖天价。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>沙子：便宜到没人称重，论车卖。</li>
+              <li>芯片：指甲盖大小，比同等重量的黄金贵得多。</li>
+              <li>中间发生了什么？这就是今天的全部故事。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">万倍级</div><div class="cap">从原料到成品的身价跃迁</div></div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="footer-brand">第一幕 · 悬念</div>
-</section>
+      <div class="footer-brand">第一幕 · 悬念</div>
+    </section>
 
-<!-- ============ 第一幕 · 节奏锚点1（约第16分钟） ============ -->
-<section class="dark">
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>第一幕 · 互动提问<span class="bar"></span></div>
-    <h2 class="headline anim d1">猜一猜：一颗芯片值多少钱？</h2>
-    <p class="sub anim d2">举手投票——A：几十元 B：几百元 C：几千元 D：上万元</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>先别急着看答案，记住你的选择</li>
-          <li>下一页揭晓，并告诉你钱花在了哪里</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="steps">
-          <div class="step-card"><p>A 几十元</p></div>
-          <div class="step-card"><p>B 几百元</p></div>
-          <div class="step-card"><p>C 几千元</p></div>
-          <div class="step-card"><p>D 上万元</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="footer-brand">第一幕 · 互动提问</div>
-</section>
-
-<!-- ============ 第二幕 · 芯片如何盖出来 ============ -->
-<section>
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>第二幕 · 原理<span class="bar"></span></div>
-    <h2 class="headline anim d1">造芯片，像在头发丝上盖一座百层大楼</h2>
-    <p class="sub anim d2">光刻机把电路图"印"到硅片上，一层一层叠起来</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>光刻：用极紫外光画出纳米级电路</li>
-          <li>蚀刻：把画好的图案"刻"进硅片</li>
-          <li>重复上百次，叠出几十层结构</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="steps">
-          <div class="step-card"><p>涂胶</p></div>
-          <div class="step-card"><p>曝光</p></div>
-          <div class="step-card"><p>蚀刻</p></div>
-          <div class="step-card"><p>沉积</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="footer-brand">第二幕 · 原理</div>
-</section>
-
-<!-- ============ 第二幕 · 纳米尺度 ============ -->
-<section>
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>第二幕 · 原理<span class="bar"></span></div>
-    <h2 class="headline anim d1">3纳米，比病毒还小十倍</h2>
-    <p class="sub anim d2">一根头发丝的直径约8万纳米，芯片上的"路"只有几十个原子宽</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>1纳米 = 十亿分之一米</li>
-          <li>3纳米相当于把一根头发丝竖着劈成两万多份</li>
-          <li>这就是为什么芯片制造被誉为"人类工业皇冠上的明珠"</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="stat-row">
-          <div class="stat">
-            <div class="bignum">3nm</div>
-            <div class="cap">当前最先进芯片的制程节点</div>
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第一幕 · 悬念<span class="bar"></span></div>
+        <h2 class="headline anim d1">提纯：把沙子洗到极致</h2>
+        <p class="sub anim d2">第一步，把硅从沙子里“抠”出来，还要纯得离谱。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>普通沙子里的硅，杂质多到像一锅乱炖。</li>
+              <li>芯片要的硅，纯净度接近百分之百。</li>
+              <li>类比：把一池浑水，过滤到只剩一滴纯水。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">99.9999%</div><div class="cap">芯片级硅的纯净度要求</div></div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="footer-brand">第二幕 · 原理</div>
-</section>
+      <div class="footer-brand">第一幕 · 悬念</div>
+    </section>
 
-<!-- ============ 第二幕 · 算力与AI ============ -->
-<section>
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>第二幕 · 算力<span class="bar"></span></div>
-    <h2 class="headline anim d1">AI的"聪明"，其实是芯片在疯狂做算术</h2>
-    <p class="sub anim d2">大模型训练一次，要算上万亿次乘加运算</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>神经网络本质是海量矩阵乘法</li>
-          <li>GPU比CPU更擅长并行计算，成了AI的"发动机"</li>
-          <li>没有芯片，就没有今天的人工智能（AI）</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="stat-row">
-          <div class="stat">
-            <div class="bignum">万亿次</div>
-            <div class="cap">训练一个大模型所需的运算量级</div>
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第一幕 · 悬念<span class="bar"></span></div>
+        <h2 class="headline anim d1">切出来的一片“玻璃”</h2>
+        <p class="sub anim d2">提纯后的硅，被切成薄如纸的圆片——晶圆。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>晶圆：一块又圆又薄、镜面一样亮的硅片。</li>
+              <li>它本身还不会思考，只是一块干净的“画布”。</li>
+              <li>接下来，我们要在上面“画”出几十亿个开关。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">镜面级</div><div class="cap">晶圆表面平整到纳米尺度</div></div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="footer-brand">第二幕 · 算力</div>
-</section>
+      <div class="footer-brand">第一幕 · 悬念</div>
+    </section>
 
-<!-- ============ 第二幕 · 现实震撼 ============ -->
-<section class="dark">
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>第二幕 · 震撼<span class="bar"></span></div>
-    <h2 class="headline anim d1">你每天刷的短视频，背后是几万台服务器在跑</h2>
-    <p class="sub anim d2">一次推荐、一次翻译、一次人脸解锁，都是芯片在替你思考</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>数据中心里，成千上万颗芯片昼夜不停</li>
-          <li>你点一下屏幕，背后是几十次AI推理</li>
-          <li>芯片，是现代生活的"隐形基础设施"</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="stat-row">
-          <div class="stat">
-            <div class="bignum">几十次</div>
-            <div class="cap">你每刷一次短视频，背后触发的AI推理次数</div>
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第二幕 · 揭秘<span class="bar"></span></div>
+        <h2 class="headline anim d1">开关：芯片的最小单位</h2>
+        <p class="sub anim d2">芯片里最基础的零件，叫“晶体管”，本质就是一个开关。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>晶体管：能开、能关的电子小阀门。</li>
+              <li>类比：你家的电灯开关，一按亮、一按灭。</li>
+              <li>无数开关组合起来，就能做计算。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">开 / 关</div><div class="cap">对应数字世界的 1 和 0</div></div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="footer-brand">第二幕 · 震撼</div>
-</section>
+      <div class="footer-brand">第二幕 · 揭秘</div>
+    </section>
 
-<!-- ============ 第二幕 · 制造难度 ============ -->
-<section>
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>第二幕 · 原理<span class="bar"></span></div>
-    <h2 class="headline anim d1">造芯片，比造原子弹还难在哪？</h2>
-    <p class="sub anim d2">不是难在一个点，而是难在几千道工序都不能出错</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>一颗芯片要经过上千道工序</li>
-          <li>任何一步有灰尘，整片晶圆就报废</li>
-          <li>需要材料、设备、设计、制造全链条配合</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="steps">
-          <div class="step-card"><p>设计</p></div>
-          <div class="step-card"><p>制造</p></div>
-          <div class="step-card"><p>封装</p></div>
-          <div class="step-card"><p>测试</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="footer-brand">第二幕 · 原理</div>
-</section>
-
-<!-- ============ 第二幕 · 节奏锚点2（约第34分钟） ============ -->
-<section class="dark">
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>第二幕 · 互动提问<span class="bar"></span></div>
-    <h2 class="headline anim d1">如果芯片是一栋楼，你觉得它有几层？</h2>
-    <p class="sub anim d2">举手猜一猜——A：10层 B：50层 C：100层以上</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>芯片内部的电路是立体堆叠的</li>
-          <li>先进芯片的布线层数可达上百层</li>
-          <li>每一层都要在纳米尺度上精准对齐</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="steps">
-          <div class="step-card"><p>A 10层</p></div>
-          <div class="step-card"><p>B 50层</p></div>
-          <div class="step-card"><p>C 100层以上</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="footer-brand">第二幕 · 互动提问</div>
-</section>
-
-<!-- ============ 第三幕 · 身边应用 ============ -->
-<section>
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>第三幕 · 应用<span class="bar"></span></div>
-    <h2 class="headline anim d1">芯片已经住进了你生活的每个角落</h2>
-    <p class="sub anim d2">手机、公交卡、教室的空调、医院的CT——背后都有芯片</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>交通卡：一颗芯片完成刷卡扣费</li>
-          <li>智能手表：实时监测你的心率</li>
-          <li>扫地机器人：芯片帮它"看路"</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="steps">
-          <div class="step-card"><p>手机</p></div>
-          <div class="step-card"><p>交通卡</p></div>
-          <div class="step-card"><p>医疗</p></div>
-          <div class="step-card"><p>家电</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="footer-brand">第三幕 · 应用</div>
-</section>
-
-<!-- ============ 第三幕 · 中国芯片 ============ -->
-<section>
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>第三幕 · 展望<span class="bar"></span></div>
-    <h2 class="headline anim d1">中国芯片，正在从"跟跑"走向"并跑"</h2>
-    <p class="sub anim d2">设计、制造、封测，每个环节都有中国团队在努力</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>华为麒麟芯片：国产手机芯片的代表</li>
-          <li>中芯国际：中国大陆最大的芯片制造企业</li>
-          <li>差距仍在，但追赶的速度越来越快</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="stat-row">
-          <div class="stat">
-            <div class="bignum">并跑</div>
-            <div class="cap">中国芯片产业当前所处的阶段</div>
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第二幕 · 揭秘<span class="bar"></span></div>
+        <h2 class="headline anim d1">雕刻：在沙子上盖一座城</h2>
+        <p class="sub anim d2">把几十亿个开关“印”到晶圆上，靠的是光刻。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>光刻：用光当刻刀，把电路图案照进硅片。</li>
+              <li>类比：像用一束极细的光，在指甲盖上画整座城市的路网。</li>
+              <li>每一层图案都要对齐，误差小到头发丝的万分之一。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">纳米级</div><div class="cap">光刻线条的精细尺度</div></div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="footer-brand">第三幕 · 展望</div>
-</section>
+      <div class="footer-brand">第二幕 · 揭秘</div>
+    </section>
 
-<!-- ============ 第三幕 · 未来展望 ============ -->
-<section>
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>第三幕 · 展望<span class="bar"></span></div>
-    <h2 class="headline anim d1">未来的芯片，可能长在你意想不到的地方</h2>
-    <p class="sub anim d2">可穿戴、脑机接口、量子计算——下一站，由你们定义</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>柔性芯片：可以贴在皮肤上</li>
-          <li>类脑芯片：模仿人脑的工作方式</li>
-          <li>量子芯片：用全新的方式计算</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="steps">
-          <div class="step-card"><p>柔性</p></div>
-          <div class="step-card"><p>类脑</p></div>
-          <div class="step-card"><p>量子</p></div>
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第二幕 · 揭秘<span class="bar"></span></div>
+        <h2 class="headline anim d1">一个指甲盖，装下几十亿开关</h2>
+        <p class="sub anim d2">这就是“算力”的物理来源。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>算力：芯片每秒能完成的计算次数。</li>
+              <li>开关越多、越小、越快，算力就越强。</li>
+              <li>类比：一座城市里塞进几十亿个红绿灯，还能协调运转。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">百亿级</div><div class="cap">现代芯片内的晶体管数量</div></div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="footer-brand">第三幕 · 展望</div>
-</section>
+      <div class="footer-brand">第二幕 · 揭秘</div>
+    </section>
 
-<!-- ============ 讲授结尾页（第45分钟） ============ -->
-<section class="dark">
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>回望 · 主线<span class="bar"></span></div>
-    <h2 class="headline anim d1">沙子没有变，变的是人类赋予它的秩序</h2>
-    <p class="sub anim d2">从海滩到晶圆，从开关到AI，这是一场关于"组织"的奇迹</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>要点一：芯片的原料是沙子，核心是晶体管开关</li>
-          <li>要点二：制造芯片是纳米尺度的极限工程</li>
-          <li>要点三：算力驱动AI，AI正在重塑你的生活</li>
-        </ul>
-      </div>
-      <div class="body anim d3">
-        <p>金句：把最简单的东西做到极致，就是最了不起的科技。</p>
-      </div>
-    </div>
-  </div>
-  <div class="footer-brand">回望 · 主线</div>
-</section>
-
-<!-- ============ 互动预告页 ============ -->
-<section class="dark">
-  <div class="frame">
-    <div class="eyebrow"><span class="dot"></span>互动 · 预告<span class="bar"></span></div>
-    <h2 class="headline anim d1">接下来15分钟，欢迎大家提问</h2>
-    <p class="sub anim d2">没有笨问题，只有还没问出口的好奇心</p>
-    <div class="two-col" >
-      <div class="body anim d3">
-        <ul>
-          <li>高频问题一：芯片为什么这么难造？</li>
-          <li>高频问题二：中国芯片到哪一步了？</li>
-          <li>高频问题三：学什么专业能做芯片？</li>
-        </ul>
-      </div>
-      <div class="anim d3">
-        <div class="steps">
-          <div class="step-card"><p>难造？</p></div>
-          <div class="step-card"><p>到哪了？</p></div>
-          <div class="step-card"><p>学什么？</p></div>
+    <section class="dark">
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第二幕 · 揭秘<span class="bar"></span></div>
+        <h2 class="headline anim d1">停一下，考考你</h2>
+        <p class="sub anim d2">如果开关越小越快，算力就无限涨吗？</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>想想看：越小的开关，会遇到什么麻烦？</li>
+              <li>给你十秒，和旁边的同学讨论一下。</li>
+              <li>下一页揭晓答案。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">10 秒</div><div class="cap">先别急着往下翻</div></div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-  <div class="footer-brand">互动 · 预告</div>
-</section>
+      <div class="footer-brand">第二幕 · 揭秘</div>
+    </section>
 
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第二幕 · 揭秘<span class="bar"></span></div>
+        <h2 class="headline anim d1">答案：热，是拦路虎</h2>
+        <p class="sub anim d2">开关一开一关，就会发热；越小越密，越烫。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>发热：电流通过时能量变成热，像手机玩久了发烫。</li>
+              <li>太烫，开关会乱、会坏，速度反而上不去。</li>
+              <li>所以工程师一边缩小开关，一边拼命想办法散热。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">散热</div><div class="cap">算力竞赛的隐形战场</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand">第二幕 · 揭秘</div>
+    </section>
+
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第二幕 · 揭秘<span class="bar"></span></div>
+        <h2 class="headline anim d1">从算数到“会想”</h2>
+        <p class="sub anim d2">有了算力，芯片才能跑起AI。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>AI：让机器从大量例子里自己找规律的技术。</li>
+              <li>类比：你做题做多了，自然就摸出了套路。</li>
+              <li>机器“做题”靠的，就是海量开关的疯狂计算。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">海量试错</div><div class="cap">AI学习的底层动作</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand">第二幕 · 揭秘</div>
+    </section>
+
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第二幕 · 揭秘<span class="bar"></span></div>
+        <h2 class="headline anim d1">训练：把知识“压”进芯片</h2>
+        <p class="sub anim d2">一个大模型的学习，要烧掉惊人的算力。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>训练：让模型反复看海量资料，不断调整自己。</li>
+              <li>类比：一个学生刷了几亿道题，才练成学霸。</li>
+              <li>这背后，是成千上万块芯片日夜不停地算。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">成千上万块</div><div class="cap">训练大模型所需的芯片规模</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand">第二幕 · 揭秘</div>
+    </section>
+
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第二幕 · 揭秘<span class="bar"></span></div>
+        <h2 class="headline anim d1">一条链，串起全世界</h2>
+        <p class="sub anim d2">一块芯片，从来不是一个国家单独造出来的。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>设计、制造、设备、材料，分散在不同地方。</li>
+              <li>类比：一道菜，食材、厨具、厨师来自五湖四海。</li>
+              <li>缺了任何一环，整条链都会卡住。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">全球协作</div><div class="cap">芯片产业的真实写照</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand">第二幕 · 揭秘</div>
+    </section>
+
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第三幕 · 未来<span class="bar"></span></div>
+        <h2 class="headline anim d1">它已经在你身边</h2>
+        <p class="sub anim d2">你每天用的东西，背后都是这些开关在跑。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>刷脸解锁、语音助手、推荐视频，都靠芯片算。</li>
+              <li>医院里的影像诊断、天气预报，也在用它。</li>
+              <li>沙子变聪明，已经悄悄改变了你的生活。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">无处不在</div><div class="cap">芯片已融入日常</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand">第三幕 · 未来</div>
+    </section>
+
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第三幕 · 未来<span class="bar"></span></div>
+        <h2 class="headline anim d1">下一步，往哪走</h2>
+        <p class="sub anim d2">算力还在涨，但路不止一条。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>更小的开关、更新的材料、更聪明的架构。</li>
+              <li>还有专门为AI设计的芯片，算得更快更省电。</li>
+              <li>谁能突破，谁就握住下一代的钥匙。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">多条赛道</div><div class="cap">芯片技术的未来方向</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand">第三幕 · 未来</div>
+    </section>
+
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第三幕 · 未来<span class="bar"></span></div>
+        <h2 class="headline anim d1">而你，可能就在其中</h2>
+        <p class="sub anim d2">今天坐在这里的你，也许就是明天的造芯人。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>物理、化学、材料、数学，都是入场券。</li>
+              <li>不需要现在就懂，先保持好奇就够了。</li>
+              <li>一颗沙子的逆袭，也可能是一个人的起点。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">从好奇开始</div><div class="cap">你与芯片的距离</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand">第三幕 · 未来</div>
+    </section>
+
+    <section>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>回望 · 主线<span class="bar"></span></div>
+        <h2 class="headline anim d1">一条线，走完全程</h2>
+        <p class="sub anim d2">现在，把今天的故事串起来。</p>
+        <div class="steps anim d3">
+          <div class="step-card"><div class="idx">01</div><h3>沙子</h3><p>硅是地壳里最常见的元素之一，起点极普通。</p></div>
+          <div class="step-card"><div class="idx">02</div><h3>提纯与晶圆</h3><p>把硅洗到极致纯净，切成镜面般的薄片。</p></div>
+          <div class="step-card"><div class="idx">03</div><h3>光刻成芯</h3><p>用光雕刻出几十亿个开关，算力由此诞生。</p></div>
+          <div class="step-card"><div class="idx">04</div><h3>AI大脑</h3><p>海量算力训练出会学习的模型，改变生活。</p></div>
+        </div>
+      </div>
+      <div class="footer-brand">回望 · 主线</div>
+    </section>
+
+    <section class="dark">
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>回望 · 三条要点<span class="bar"></span></div>
+        <h2 class="headline anim d1">带走这三句话</h2>
+        <p class="sub anim d2">如果只记住三件事，就记这三件。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>一、芯片的起点，是随处可见的沙子。</li>
+              <li>二、算力的本质，是几十亿个开关在飞速开合。</li>
+              <li>三、AI的聪明，来自海量算力上的反复学习。</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">沙 → 芯 → AI</div><div class="cap">今天的主线</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand">回望 · 主线</div>
+    </section>
+
+    <section class="dark">
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>互动 · 预告<span class="bar"></span></div>
+        <h2 class="headline anim d1">最普通的东西，能走多远</h2>
+        <p class="sub anim d2">一颗沙子，走成了AI大脑。那你的“沙子”是什么？</p>
+        <div class="steps anim d3">
+          <div class="step-card"><div class="idx">01</div><h3>芯片为什么这么难造？</h3><p>难在精度、难在协作，还是难在时间？</p></div>
+          <div class="step-card"><div class="idx">02</div><h3>AI真的会“思考”吗？</h3><p>它算得快，和你想得深，是一回事吗？</p></div>
+          <div class="step-card"><div class="idx">03</div><h3>普通人能做什么？</h3><p>不造芯片，我们和这场变革有什么关系？</p></div>
+        </div>
+      </div>
+      <div class="footer-brand">互动 · 预告</div>
+    </section>
+
+  </div>
+</div><section class="dark">
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>互动 · 预告<span class="bar"></span></div>
+        <h2 class="headline anim d1">接下来，交给你</h2>
+        <p class="sub anim d2">17:05 开始，15 分钟，三个问题等你来问。</p>
+        <div class="two-col anim d3">
+          <div class="body">
+            <ul>
+              <li>问题一：芯片为什么这么难造？</li>
+              <li>问题二：AI真的会“思考”吗？</li>
+              <li>问题三：普通人能做什么？</li>
+            </ul>
+          </div>
+          <div>
+            <div class="stat-row">
+              <div class="stat"><div class="bignum">15 分钟</div><div class="cap">把问题抛给我</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand">互动 · 预告</div>
+    </section>
+
+  </div>
 </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
-<script>
-Reveal.initialize({
-  hash: true,
-  slideNumber: true,
-  progress: true,
-  controls: true,
-  transition: 'fade',
-  transitionSpeed: 'default',
-  center: false,
-  width: 1920,
-  height: 1080,
-  margin: 0.04,
-  minScale: 0.2,
-  maxScale: 2.0,
-  keyboard: true,
-  overview: true,
-  touch: true,
-  loop: false,
-  autoAnimateEasing: 'cubic-bezier(.2,.8,.2,1)',
-  autoAnimateDuration: 0.5
-});
-</script>
+</body></html>
 </body>
 </html>
