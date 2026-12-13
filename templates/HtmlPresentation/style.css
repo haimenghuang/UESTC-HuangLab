@@ -128,3 +128,31 @@ p, li { font-size: clamp(24px, 1.45vw, 30px); line-height: 1.55; color: var(--in
 
 /* 针对小屏的防溢出 */
 @media (max-width: 1400px) { .reveal .slides section { font-size: 92%; } }
+
+
+/* ================= 终极修复：全局版心垂直排版 ================= */
+
+/* 1. 强制让所有页面的 frame 恢复顶部对齐，并且撑满全高 */
+.reveal .slides section .frame {
+  justify-content: flex-start !important; /* 标题和内容统一靠上 */
+  height: 100% !important;
+}
+
+/* 2. 让标题和副标题有统一的底部留白，不贴得太紧 */
+.reveal .slides section .frame .headline {
+  margin-bottom: 20px !important;
+}
+
+/* 3. 核心：让 two-col（左右分栏）自动撑满剩余的高度，并垂直居中 */
+.reveal .slides section .frame .two-col {
+  flex-grow: 1 !important; /* 让分栏区域占据页面中间的全部空间 */
+  align-items: center !important; /* 让左边文字和右边大数字在垂直方向居中 */
+  margin-top: 20px !important;
+  margin-bottom: 20px !important;
+}
+
+/* 4. 封面页和带 dark 类的页保持它们原有的居中，不受上述影响 */
+.reveal .slides section.cover .frame,
+.reveal .slides section.thanks-page .frame {
+  justify-content: center !important;
+}
