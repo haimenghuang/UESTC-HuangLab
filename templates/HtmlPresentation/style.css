@@ -194,3 +194,48 @@ p, li { font-size: clamp(24px, 1.45vw, 30px); line-height: 1.55; color: var(--in
   max-width: 80% !important;
   line-height: 1.8 !important;
 }
+/* ================= 终极统御：全篇强制深色模式 ================= */
+
+/* 1. 强制所有幻灯片页面背景变成深海蓝 */
+.reveal .slides section,
+.reveal .slides section:not(.dark) {
+  background-color: var(--primary) !important;
+  background-image: radial-gradient(1200px 700px at 78% 18%, rgba(29,106,150,.55), transparent 62%) !important;
+}
+
+/* 2. 强制所有文字（标题、正文、列表）变成白色 */
+.reveal .slides section h1,
+.reveal .slides section h2,
+.reveal .slides section h3,
+.reveal .slides section .headline,
+.reveal .slides section p,
+.reveal .slides section li,
+.reveal .slides section .sub,
+.reveal .slides section .body {
+  color: #FFFFFF !important;
+}
+
+/* 3. 副标题和弱化文字使用半透明白色，增加层级感 */
+.reveal .slides section .sub,
+.reveal .slides section p {
+  color: rgba(245, 247, 248, 0.85) !important;
+}
+
+/* 4. 强调色（如标题里的高亮、大数字）继续保持暖金色 */
+.reveal .slides section .headline em,
+.reveal .slides section .headline .hl,
+.reveal .slides section .bignum,
+.reveal .slides section .eyebrow .dot {
+  color: var(--accent) !important; 
+}
+
+/* 5. 背景网格线调成半透明白色，适配深色背景 */
+.reveal .slides section::before {
+  background-image: linear-gradient(rgba(245,247,248,.06) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(245,247,248,.06) 1px, transparent 1px) !important;
+}
+
+/* 6. 页脚品牌字也变成半透明白色 */
+.reveal .slides section .footer-brand {
+  color: rgba(245, 247, 248, 0.45) !important;
+}
