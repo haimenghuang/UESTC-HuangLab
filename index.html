@@ -3,20 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>从沙子到AI大脑 · 硬核精密风</title>
+<title>从沙子到AI大脑 · 抽象科技风</title>
 <style>
   :root {
-    --bg-deep: #05080e;
-    --bg-panel: #0a111a;
-    --line-blue: #1D6A96;
-    --glow-blue: rgba(29,106,150,0.4);
-    --line-gold: #F2A541;
-    --glow-gold: rgba(242,165,65,0.4);
+    --bg-deep: #03060a;
+    --grid-line: rgba(29, 106, 150, 0.08);
+    --grid-line-bright: rgba(29, 106, 150, 0.2);
+    --accent: #F2A541;
+    --accent-glow: rgba(242, 165, 65, 0.6);
     --text-main: #E2E8F0;
     --text-muted: #7C8B96;
-    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-    --font-sans: "Inter", "Noto Sans SC", "PingFang SC", sans-serif;
+    --font-serif: "Noto Serif SC", "Songti SC", serif;
+    --font-mono: "SFMono-Regular", Consolas, Menlo, monospace;
+    --font-sans: "Inter", "PingFang SC", sans-serif;
   }
+  
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg-deep); overflow: hidden; }
 
@@ -28,97 +29,143 @@
     font-family: var(--font-sans);
   }
 
-  /* 全局蓝图网格背景 */
-  .blueprint-bg::before {
+  /* 基础蓝图网格背景 */
+  .blueprint {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .blueprint::after {
     content: ""; position: absolute; inset: 0;
     background-image:
-      linear-gradient(rgba(29,106,150,.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(29,106,150,.08) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none; z-index: 0;
-  }
-  .blueprint-bg::after {
-    content: ""; position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(29,106,150,.15) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(29,106,150,.15) 1px, transparent 1px);
-    background-size: 200px 200px;
-    pointer-events: none; z-index: 0;
+      linear-gradient(var(--grid-line-bright) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line-bright) 1px, transparent 1px);
+    background-size: 400px 400px;
   }
 
-  .frame {
-    position: relative; z-index: 2;
-    height: 100%;
-    padding: 60px 80px;
-    display: flex; flex-direction: column;
-  }
-
-  /* 顶部状态栏 */
+  /* 极简 HUD 头部 */
   .hud-header {
+    position: absolute; top: 60px; left: 80px; right: 80px;
     display: flex; justify-content: space-between; align-items: center;
-    font-family: var(--font-mono); font-size: 16px; color: var(--line-blue);
-    letter-spacing: 0.1em; text-transform: uppercase;
-    border-bottom: 1px solid rgba(29,106,150,.3);
-    padding-bottom: 16px; margin-bottom: 30px;
+    font-family: var(--font-mono); font-size: 15px; color: var(--text-muted);
+    letter-spacing: 0.1em; z-index: 10;
+    border-bottom: 1px solid rgba(124,139,150,0.2); padding-bottom: 16px;
   }
-  .hud-header .title { color: var(--line-gold); font-weight: 700; display: flex; align-items: center; gap: 12px; }
-  .hud-header .title::before { content: ""; display: block; width: 8px; height: 8px; background: var(--line-gold); border-radius: 50%; box-shadow: 0 0 10px var(--glow-gold); }
-  .hud-header .status { display: flex; gap: 24px; }
+  .hud-header .title { display: flex; align-items: center; gap: 12px; color: var(--accent); text-transform: uppercase; }
+  .hud-header .title::before { content: ""; width: 6px; height: 6px; background: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
 
-  /* 2x2 四宫格布局 */
-  .grid-4 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
-    gap: 30px;
-    flex: 1;
-    min-height: 0;
+  /* 内容布局 */
+  .content-layer {
+    position: absolute; inset: 0; z-index: 5;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 160px; pointer-events: none;
   }
+  .content-right { align-items: flex-end; text-align: right; }
+  .content-center { align-items: center; text-align: center; }
 
-  /* 单个图表面板 */
-  .panel {
-    background: var(--bg-panel);
-    border: 1px solid rgba(29,106,150,.3);
-    border-radius: 4px;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-    box-shadow: inset 0 0 40px rgba(0,0,0,0.5);
-  }
-  .panel::before, .panel::after {
-    content: ""; position: absolute; width: 10px; height: 10px;
-    border: 2px solid var(--line-blue); opacity: 0.7;
-  }
-  .panel::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
-  .panel::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
-
-  .panel-label {
-    font-family: var(--font-mono); font-size: 13px; color: var(--text-muted);
-    letter-spacing: 0.1em; margin-bottom: 16px; display: flex; justify-content: space-between;
-  }
-  .panel-label span.highlight { color: var(--line-gold); }
-  .panel-svg { flex: 1; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; position: relative; }
-
-  /* SVG 通用样式 */
-  svg { width: 100%; height: 100%; }
-  .line-blue { stroke: var(--line-blue); fill: none; }
-  .line-gold { stroke: var(--line-gold); fill: none; }
-  .fill-blue { fill: var(--line-blue); }
-  .fill-gold { fill: var(--line-gold); }
-  .text-mono { font-family: var(--font-mono); font-size: 14px; fill: var(--line-blue); }
-  .text-gold { font-family: var(--font-mono); font-size: 14px; fill: var(--line-gold); }
+  h1, h2 { font-family: var(--font-serif); margin: 0; font-weight: 700; }
+  .title-xl { font-size: 120px; line-height: 1.1; color: #fff; letter-spacing: -0.02em; text-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+  .title-xl em { font-style: normal; color: var(--accent); text-shadow: 0 0 40px var(--accent-glow); }
+  .title-lg { font-size: 80px; line-height: 1.2; color: #fff; }
+  .sub { font-size: 28px; color: var(--text-muted); margin-top: 24px; font-weight: 300; letter-spacing: 0.05em; }
   
-  /* 发光效果 */
-  .glow { filter: drop-shadow(0 0 6px var(--glow-blue)); }
-  .glow-gold { filter: drop-shadow(0 0 6px var(--glow-gold)); }
-
-  /* 扫描线动画 */
-  @keyframes scan {
-    0% { transform: translateY(0); }
-    100% { transform: translateY(100%); }
+  /* 数据大字 */
+  .hero-num {
+    font-family: var(--font-mono); font-size: 200px; font-weight: 800; 
+    color: transparent; -webkit-text-stroke: 2px var(--accent);
+    line-height: 1; margin-bottom: 20px; letter-spacing: -0.05em;
+    text-shadow: 0 0 60px rgba(242,165,65,0.2);
   }
-  .scan-line { stroke: var(--line-gold); stroke-width: 1; opacity: 0.5; }
+
+  /* ================= 动画库 ================= */
+  @keyframes scan {
+    0% { transform: translateY(-100%); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(1080px); opacity: 0; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes flow {
+    to { stroke-dashoffset: -1000; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  /* ================= P1 封面：晶格矩阵 ================= */
+  .p1-bg { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; z-index: 2; }
+  .p1-bg svg { width: 100%; height: 100%; opacity: 0.6; }
+  .p1-scan {
+    position: absolute; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    box-shadow: 0 0 20px var(--accent-glow);
+    animation: scan 6s linear infinite; z-index: 3;
+  }
+
+  /* ================= P2 展线回扣：电路脉冲 ================= */
+  .p2-bg { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; }
+  .p2-bg svg { width: 100%; height: 500px; }
+  .circuit-line { stroke: rgba(29,106,150,0.3); stroke-width: 2; fill: none; }
+  .circuit-pulse { stroke: var(--accent); stroke-width: 2; fill: none; stroke-dasharray: 100 800; filter: drop-shadow(0 0 8px var(--accent-glow)); animation: flow 4s linear infinite; }
+  .node { fill: var(--bg-deep); stroke: var(--accent); stroke-width: 2; }
+  .node-text { font-family: var(--font-mono); font-size: 16px; fill: var(--accent); letter-spacing: 0.1em; }
+
+  /* ================= P3 330箱：地理数据流 ================= */
+  .p3-bg { position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center; }
+  .p3-bg svg { width: 80%; height: 80%; }
+  .geo-arc { stroke: rgba(29,106,150,0.3); stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; }
+  .geo-pulse { stroke: var(--accent); stroke-width: 3; fill: none; stroke-linecap: round; filter: drop-shadow(0 0 10px var(--accent-glow)); animation: flow 2s linear infinite; stroke-dasharray: 50 1000; }
+
+  /* ================= P4 26.3%：粒子雷达 ================= */
+  .p4-bg { position: absolute; inset: 0; z-index: 2; display: flex; justify-content: flex-start; align-items: center; padding-left: 15%; }
+  .radar { width: 600px; height: 600px; position: relative; }
+  .radar-circle { fill: none; stroke: rgba(29,106,150,0.2); stroke-width: 1; }
+  .radar-sweep { transform-origin: 50% 50%; animation: rotate 4s linear infinite; fill: none; }
+  .radar-fill { fill: rgba(242,165,65,0.1); stroke: var(--accent); stroke-width: 2; filter: drop-shadow(0 0 10px var(--accent-glow)); }
+
+  /* ================= P5 11个9：绝对黑体与唯一杂质 ================= */
+  .p5-bg { position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center; }
+  .p5-bg svg { width: 100%; height: 100%; }
+  .p5-grid { fill: rgba(29,106,150,0.15); }
+  .p5-impurity { fill: var(--accent); filter: drop-shadow(0 0 20px var(--accent)) drop-shadow(0 0 40px var(--accent)); }
+  .p5-crosshair { stroke: var(--accent); stroke-width: 1; opacity: 0.6; }
+
+  /* ================= P6 1420℃：热场与提拉 ================= */
+  .p6-bg { position: absolute; inset: 0; z-index: 2; overflow: hidden; }
+  .wave-bottom {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 400px;
+    background: radial-gradient(ellipse at bottom, rgba(242,165,65,0.15) 0%, transparent 70%);
+    border-bottom: 2px solid rgba(242,165,65,0.3);
+  }
+  .ingot-pillar {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 700px;
+    background: linear-gradient(180deg, rgba(226,232,240,0.1) 0%, rgba(226,232,240,0.02) 100%);
+    border-left: 1px solid rgba(226,232,240,0.4);
+    border-right: 1px solid rgba(226,232,240,0.4);
+    box-shadow: 0 0 30px rgba(226,232,240,0.1);
+  }
+  .ingot-tip {
+    position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0; border-left: 60px solid transparent; border-right: 60px solid transparent;
+    border-top: 20px solid var(--accent); filter: drop-shadow(0 0 20px var(--accent));
+  }
+  .field-ring {
+    position: absolute; top: 650px; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 80px; border-radius: 50%;
+    border: 1px dashed var(--accent); opacity: 0.5;
+    animation: float 3s ease-in-out infinite;
+  }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
 </head>
@@ -126,440 +173,249 @@
 <div class="reveal">
   <div class="slides">
 
-    <!-- ==================== P1 封面 ==================== -->
-    <section class="blueprint-bg">
-      <div class="frame">
-        <div class="hud-header">
-          <div class="title">SYS.INIT // FROM SAND TO AI</div>
-          <div class="status">
-            <span>DATE: 2025.12.16</span>
-            <span>LOC: JIANPING</span>
-            <span>SPEAKER: UESTC</span>
-          </div>
-        </div>
-        <div class="grid-4">
-          <!-- 图1：晶圆微观 -->
-          <div class="panel">
-            <div class="panel-label"><span>IMG_01</span><span>WAFER_MICRO</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <circle cx="200" cy="150" r="120" class="line-blue glow" stroke-width="1.5" stroke-dasharray="4 4"/>
-                <circle cx="200" cy="150" r="110" class="line-blue" stroke-width="0.5"/>
-                <circle cx="200" cy="150" r="60" class="line-blue" stroke-width="0.5"/>
-                <!-- 网格线 -->
-                <path d="M100 150 L300 150 M200 50 L200 250 M130 80 L270 220 M130 220 L270 80" class="line-blue" stroke-width="0.5" opacity="0.5"/>
-                <text x="200" y="155" text-anchor="middle" class="text-mono">300mm</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图2：晶格结构 -->
-          <div class="panel">
-            <div class="panel-label"><span>IMG_02</span><span>LATTICE_SI</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <g class="line-blue glow" stroke-width="1.5">
-                  <line x1="200" y1="100" x2="120" y2="220"/>
-                  <line x1="200" y1="100" x2="280" y2="220"/>
-                  <line x1="200" y1="100" x2="200" y2="60"/>
-                  <line x1="200" y1="100" x2="200" y2="250"/>
-                </g>
-                <circle cx="200" cy="100" r="8" class="fill-gold glow-gold"/>
-                <circle cx="120" cy="220" r="6" class="fill-blue"/>
-                <circle cx="280" cy="220" r="6" class="fill-blue"/>
-                <circle cx="200" cy="60" r="6" class="fill-blue"/>
-                <circle cx="200" cy="250" r="6" class="fill-blue"/>
-                <text x="220" y="105" class="text-gold">Si</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图3：光刻光路 -->
-          <div class="panel">
-            <div class="panel-label"><span>IMG_03</span><span>LITHOGRAPHY</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <path d="M200 20 L200 100 L100 200 L300 200 L200 100" class="line-gold glow-gold" stroke-width="1.5"/>
-                <path d="M150 150 L250 150" class="line-gold" stroke-width="2"/>
-                <rect x="180" y="250" width="40" height="10" class="fill-blue"/>
-                <text x="200" y="280" text-anchor="middle" class="text-mono">EUV 13.5nm</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图4：AI神经节点 -->
-          <div class="panel">
-            <div class="panel-label"><span>IMG_04</span><span>NEURAL_CORE</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <g class="line-blue" stroke-width="1">
-                  <line x1="100" y1="100" x2="200" y2="150"/>
-                  <line x1="100" y1="200" x2="200" y2="150"/>
-                  <line x1="300" y1="100" x2="200" y2="150"/>
-                  <line x1="300" y1="200" x2="200" y2="150"/>
-                </g>
-                <circle cx="200" cy="150" r="20" class="line-gold glow-gold" stroke-width="2"/>
-                <circle cx="100" cy="100" r="8" class="fill-blue"/>
-                <circle cx="100" cy="200" r="8" class="fill-blue"/>
-                <circle cx="300" cy="100" r="8" class="fill-blue"/>
-                <circle cx="300" cy="200" r="8" class="fill-blue"/>
-              </svg>
-            </div>
-          </div>
+    <!-- ================= P1 封面：晶格矩阵 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="p1-bg">
+        <svg viewBox="0 0 1920 1080">
+          <!-- 中心发光聚光区 -->
+          <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(29,106,150,0.15)"/>
+            <stop offset="100%" stop-color="rgba(3,6,10,1)"/>
+          </radialGradient>
+          <rect width="1920" height="1080" fill="url(#centerGlow)"/>
+          
+          <!-- 抽象点阵晶格：透视网格 -->
+          <g stroke="rgba(29,106,150,0.3)" stroke-width="1">
+            <!-- 中心放射线 -->
+            <path d="M960 540 L0 0 M960 540 L1920 0 M960 540 L0 1080 M960 540 L1920 1080" opacity="0.3"/>
+            <path d="M960 540 L480 0 M960 540 L1440 0 M960 540 L480 1080 M960 540 L1440 1080" opacity="0.15"/>
+            <!-- 同心圆 -->
+            <circle cx="960" cy="540" r="200" fill="none" stroke-dasharray="4 4" opacity="0.4"/>
+            <circle cx="960" cy="540" r="400" fill="none" stroke-dasharray="10 10" opacity="0.2"/>
+            <circle cx="960" cy="540" r="600" fill="none" opacity="0.1"/>
+          </g>
+        </svg>
+      </div>
+      <div class="p1-scan"></div>
+      
+      <div class="content-layer content-center">
+        <h1 class="title-xl">从沙子到 <em>AI大脑</em></h1>
+        <p class="sub" style="font-size: 32px; margin-top: 40px; letter-spacing: 0.2em;">一粒沙如何变成百亿个开关，又如何托起人工智能</p>
+        <div style="margin-top: 80px; font-family: var(--font-mono); color: var(--text-muted); font-size: 16px; display: flex; gap: 40px;">
+          <span>2025.12.16</span>
+          <span>上海市建平中学</span>
+          <span>电子科技大学</span>
         </div>
       </div>
-      <aside class="notes">开场问候，从沙到AI。</aside>
+      <aside class="notes">开场问候。今天不从高深的理论讲起，从你们去看过的一条展线讲起。</aside>
     </section>
 
-    <!-- ==================== P2 展线回扣 ==================== -->
-    <section class="blueprint-bg">
-      <div class="frame">
-        <div class="hud-header">
-          <div class="title">SYS.LOG // MUSEUM_EXHIBITION</div>
-          <div class="status"><span>11月参观记录回放</span></div>
-        </div>
-        <div class="grid-4">
-          <!-- 图1：单晶硅柱 -->
-          <div class="panel">
-            <div class="panel-label"><span>EXHIBIT_01</span><span>INGOT</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <rect x="160" y="40" width="80" height="220" class="line-blue" stroke-width="1.5"/>
-                <rect x="170" y="40" width="10" height="220" class="fill-blue" opacity="0.2"/>
-                <line x1="160" y1="80" x2="240" y2="80" class="line-blue" opacity="0.5"/>
-                <line x1="160" y1="140" x2="240" y2="140" class="line-blue" opacity="0.5"/>
-                <line x1="160" y1="200" x2="240" y2="200" class="line-blue" opacity="0.5"/>
-                <text x="200" y="280" text-anchor="middle" class="text-gold">MONOCRYSTALLINE</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图2：光罩盒 -->
-          <div class="panel">
-            <div class="panel-label"><span>EXHIBIT_02</span><span>PHOTOMASK</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <rect x="100" y="80" width="200" height="140" class="line-gold" stroke-width="2"/>
-                <rect x="120" y="100" width="160" height="100" class="line-blue" stroke-width="1" stroke-dasharray="2 4"/>
-                <circle cx="200" cy="150" r="30" class="line-blue"/>
-                <circle cx="200" cy="150" r="10" class="fill-gold"/>
-                <text x="200" y="250" text-anchor="middle" class="text-mono">MASK_RETICLE</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图3：芯片走线 -->
-          <div class="panel">
-            <div class="panel-label"><span>EXHIBIT_03</span><span>INTERCONNECT</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <path d="M50 150 L150 150 L180 100 L300 100 L330 150 L350 150" class="line-gold" stroke-width="1.5"/>
-                <path d="M50 180 L180 180 L210 230 L300 230 L350 180" class="line-blue" stroke-width="1.5"/>
-                <rect x="140" y="140" width="20" height="20" class="fill-blue"/>
-                <rect x="250" y="140" width="20" height="20" class="fill-blue"/>
-                <circle cx="180" cy="100" r="4" class="fill-gold"/>
-                <circle cx="210" cy="230" r="4" class="fill-gold"/>
-              </svg>
-            </div>
-          </div>
-          <!-- 图4：晶体管截面 -->
-          <div class="panel">
-            <div class="panel-label"><span>EXHIBIT_04</span><span>MOSFET_CROSS</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <rect x="100" y="180" width="200" height="40" class="fill-blue" opacity="0.3"/>
-                <rect x="100" y="180" width="200" height="40" class="line-blue" stroke-width="1"/>
-                <rect x="140" y="150" width="40" height="30" class="fill-gold" opacity="0.8"/>
-                <rect x="220" y="150" width="40" height="30" class="fill-gold" opacity="0.8"/>
-                <rect x="130" y="100" width="140" height="10" class="line-gold" stroke-width="2"/>
-                <text x="160" y="220" text-anchor="middle" class="text-mono">Source</text>
-                <text x="240" y="220" text-anchor="middle" class="text-mono">Drain</text>
-                <text x="200" y="90" text-anchor="middle" class="text-gold">Gate</text>
-              </svg>
-            </div>
-          </div>
-        </div>
+    <!-- ================= P2 展线回扣：电路脉冲 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">EXHIBITION_LOG // UNSEEN</div>
+        <div>SIGNAL_TRACE</div>
       </div>
-      <aside class="notes">回扣博物馆看到的展品：单晶硅柱、光罩、微观走线、晶体管截面。</aside>
+      
+      <div class="p2-bg">
+        <svg viewBox="0 0 1920 500">
+          <!-- 主干道 -->
+          <path d="M0 250 L400 250 L500 150 L1100 150 L1200 250 L1920 250" class="circuit-line"/>
+          <!-- 脉冲流动 -->
+          <path d="M0 250 L400 250 L500 150 L1100 150 L1200 250 L1920 250" class="circuit-pulse"/>
+          
+          <!-- 节点 -->
+          <g transform="translate(400,250)">
+            <circle r="12" class="node"/>
+            <text x="0" y="40" text-anchor="middle" class="node-text">矿石</text>
+          </g>
+          <g transform="translate(500,150)">
+            <circle r="12" class="node"/>
+            <text x="0" y="-25" text-anchor="middle" class="node-text">晶圆</text>
+          </g>
+          <g transform="translate(1100,150)">
+            <circle r="12" class="node"/>
+            <text x="0" y="-25" text-anchor="middle" class="node-text">晶体管</text>
+          </g>
+          <g transform="translate(1200,250)">
+            <circle r="12" class="node"/>
+            <text x="0" y="40" text-anchor="middle" class="node-text">AI大脑</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="content-layer" style="justify-content: flex-end; padding-bottom: 120px;">
+        <h2 class="title-lg" style="max-width: 1200px;">你们走过的那条展线，<br>每一步背后都是<em style="color: var(--accent)">一整套物理与工程</em>。</h2>
+      </div>
+      <aside class="notes">博物馆的展线有终点，但在物理世界里没有。今天我们把那趟参观拆开来看。</aside>
     </section>
 
-    <!-- ==================== P3 330箱仪器 ==================== -->
-    <section class="blueprint-bg">
-      <div class="frame">
-        <div class="hud-header">
-          <div class="title">LOGISTICS // UESTC_HISTORY</div>
-          <div class="status"><span>1956 交通大学西迁</span></div>
-        </div>
-        <div class="grid-4">
-          <!-- 图1：双城节点 -->
-          <div class="panel">
-            <div class="panel-label"><span>NODE_A // NODE_B</span><span>GEO_ROUTE</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <circle cx="80" cy="150" r="16" class="line-gold glow-gold" stroke-width="2"/>
-                <text x="80" y="190" text-anchor="middle" class="text-gold">SHA</text>
-                <circle cx="320" cy="150" r="16" class="line-blue glow" stroke-width="2"/>
-                <text x="320" y="190" text-anchor="middle" class="text-mono">CDU</text>
-                <path d="M100 150 Q 200 50, 300 150" class="line-blue" stroke-width="2" stroke-dasharray="5 5"/>
-                <path d="M100 150 Q 200 250, 300 150" class="line-blue" stroke-width="1" opacity="0.4"/>
-              </svg>
-            </div>
-          </div>
-          <!-- 图2：330点阵 -->
-          <div class="panel">
-            <div class="panel-label"><span>DATA_POINTS</span><span>330_UNITS</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <!-- 用循环生成300多个点太麻烦，这里用图案模拟密度 -->
-                <defs>
-                  <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-                    <circle cx="10" cy="10" r="2" class="fill-gold" opacity="0.6"/>
-                  </pattern>
-                </defs>
-                <rect x="50" y="50" width="300" height="200" fill="url(#dots)"/>
-                <rect x="50" y="50" width="300" height="200" class="line-blue" stroke-width="1"/>
-                <text x="200" y="280" text-anchor="middle" class="text-mono">+330 INSTRUMENTS</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图3：运输数据流 -->
-          <div class="panel">
-            <div class="panel-label"><span>DATA_STREAM</span><span>CARGO_FLOW</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <path d="M50 100 L350 100 M50 150 L350 150 M50 200 L350 200" class="line-blue" stroke-width="1" opacity="0.3"/>
-                <rect x="100" y="90" width="30" height="20" class="fill-blue"/>
-                <rect x="200" y="140" width="40" height="20" class="fill-gold"/>
-                <rect x="280" y="190" width="20" height="20" class="fill-blue"/>
-                <line x1="0" y1="0" x2="400" y2="0" class="scan-line" style="animation: scan 4s linear infinite;"/>
-              </svg>
-            </div>
-          </div>
-          <!-- 图4：实验室轮廓 -->
-          <div class="panel">
-            <div class="panel-label"><span>BLUEPRINT</span><span>UESTC_CAMPUS</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <path d="M50 250 L50 150 L150 150 L150 250" class="line-blue" stroke-width="1.5"/>
-                <path d="M180 250 L180 100 L250 100 L250 250" class="line-gold" stroke-width="1.5"/>
-                <path d="M280 250 L280 180 L350 180 L350 250" class="line-blue" stroke-width="1.5"/>
-                <line x1="20" y1="250" x2="380" y2="250" class="line-blue" stroke-width="2"/>
-                <text x="200" y="280" text-anchor="middle" class="text-mono">PHYSICAL_RELOCATION</text>
-              </svg>
-            </div>
-          </div>
-        </div>
+    <!-- ================= P3 330箱：地理数据流 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">GEO_MIGRATION // 1956</div>
+        <div>SHA -> CDU</div>
       </div>
-      <aside class="notes">330箱仪器不是合作关系，是物理搬迁。</aside>
+
+      <div class="p3-bg">
+        <svg viewBox="0 0 1200 600">
+          <!-- 极简抽象的中国东部轮廓/节点 -->
+          <!-- 上海 -->
+          <circle cx="200" cy="400" r="10" fill="var(--accent)" filter="drop-shadow(0 0 10px var(--accent))"/>
+          <circle cx="200" cy="400" r="40" fill="none" stroke="var(--accent)" stroke-dasharray="4 4" class="pulse"/>
+          <text x="200" y="460" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">上海 (SHA)</text>
+          
+          <!-- 成都 -->
+          <circle cx="1000" cy="400" r="10" fill="var(--accent)" filter="drop-shadow(0 0 10px var(--accent))"/>
+          <circle cx="1000" cy="400" r="40" fill="none" stroke="var(--accent)" stroke-dasharray="4 4" class="pulse" style="animation-delay: 1s;"/>
+          <text x="1000" y="460" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">成都 (CDU)</text>
+
+          <!-- 连接弧线 -->
+          <path d="M 200 400 Q 600 100 1000 400" class="geo-arc"/>
+          <path d="M 200 400 Q 600 100 1000 400" class="geo-pulse"/>
+          <path d="M 200 400 Q 600 700 1000 400" class="geo-arc" opacity="0.5"/>
+          <path d="M 200 400 Q 600 700 1000 400" class="geo-pulse" style="animation-direction: reverse; opacity: 0.5;"/>
+        </svg>
+      </div>
+
+      <div class="content-layer content-right">
+        <div class="hero-num">330<span style="font-size: 80px;">+</span></div>
+        <h2 class="title-lg">箱仪器，跨越半个中国。</h2>
+        <p class="sub" style="max-width: 600px;">1956年交通大学电讯系西迁。这所学校的一部分，在物理意义上是从上海搬过去的。</p>
+      </div>
+      <aside class="notes">330多箱仪器，这是成电的起点，也是芯片链条的跨越。</aside>
     </section>
 
-    <!-- ==================== P4 26.3% ==================== -->
-    <section class="blueprint-bg">
-      <div class="frame">
-        <div class="hud-header">
-          <div class="title">MATERIAL_ANALYSIS // SILICON</div>
-          <div class="status"><span>地壳元素占比 26.3%</span></div>
-        </div>
-        <div class="grid-4">
-          <!-- 图1：沙粒微观 -->
-          <div class="panel">
-            <div class="panel-label"><span>RAW_MATERIAL</span><span>SAND_GRAIN</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <polygon points="150,80 250,60 300,150 250,240 130,220 100,140" class="line-gold" stroke-width="1.5"/>
-                <polygon points="160,100 230,90 270,150 230,210 150,200 130,140" class="line-blue" stroke-width="1" stroke-dasharray="3 3"/>
-                <text x="200" y="280" text-anchor="middle" class="text-gold">SiO2</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图2：雷达图/仪表盘 -->
-          <div class="panel">
-            <div class="panel-label"><span>DATA_RATIO</span><span>CRUST_ELEMENTS</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <!-- 仪表盘 -->
-                <path d="M 80 220 A 120 120 0 0 1 320 220" class="line-blue" stroke-width="10" fill="none"/>
-                <!-- 26.3% 的弧：约 1/4 -->
-                <path d="M 80 220 A 120 120 0 0 1 160 110" class="line-gold glow-gold" stroke-width="10" fill="none"/>
-                <text x="200" y="200" text-anchor="middle" font-family="monospace" font-size="40" font-weight="bold" class="fill-gold">26.3%</text>
-                <text x="200" y="250" text-anchor="middle" class="text-mono">SOLID ELEMENT</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图3：硅元素卡片 -->
-          <div class="panel">
-            <div class="panel-label"><span>ATOMIC_DATA</span><span>SI_14</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <rect x="120" y="60" width="160" height="180" class="line-blue" stroke-width="2"/>
-                <text x="200" y="120" text-anchor="middle" font-family="monospace" font-size="60" class="fill-gold glow-gold">Si</text>
-                <text x="200" y="160" text-anchor="middle" class="text-mono" font-size="18">14</text>
-                <line x1="140" y1="180" x2="260" y2="180" class="line-blue"/>
-                <text x="200" y="210" text-anchor="middle" class="text-mono">4 VALENCE e-</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图4：多晶硅提纯 -->
-          <div class="panel">
-            <div class="panel-label"><span>PURIFICATION</span><span>POLYSILICON</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <polygon points="100,220 150,80 250,80 300,220" class="line-blue" stroke-width="1.5"/>
-                <polygon points="120,210 160,100 240,100 280,210" class="line-gold" stroke-width="1" stroke-dasharray="4 4"/>
-                <circle cx="200" cy="150" r="10" class="fill-gold"/>
-                <text x="200" y="260" text-anchor="middle" class="text-mono">99.999999999%</text>
-              </svg>
-            </div>
-          </div>
+    <!-- ================= P4 26.3%：粒子雷达 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">MATERIAL // SILICON</div>
+        <div>CRUST_ABUNDANCE</div>
+      </div>
+
+      <div class="p4-bg">
+        <div class="radar">
+          <svg viewBox="0 0 600 600">
+            <!-- 刻度圈 -->
+            <circle cx="300" cy="300" r="280" class="radar-circle"/>
+            <circle cx="300" cy="300" r="210" class="radar-circle"/>
+            <circle cx="300" cy="300" r="140" class="radar-circle"/>
+            
+            <!-- 26.3% 的弧线填充 (约等于 94.6度) -->
+            <path d="M 300 20 A 280 280 0 0 1 578 235 L 300 300 Z" class="radar-fill"/>
+            
+            <!-- 雷达扫描线 -->
+            <path d="M 300 300 L 300 20 A 280 280 0 0 1 500 100 Z" fill="url(#radarGrad)" class="radar-sweep"/>
+            <defs>
+              <linearGradient id="radarGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="rgba(242,165,65,0.4)"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+            </defs>
+            
+            <!-- 坐标轴 -->
+            <line x1="300" y1="0" x2="300" y2="600" stroke="rgba(29,106,150,0.3)" stroke-dasharray="2 4"/>
+            <line x1="0" y1="300" x2="600" y2="300" stroke="rgba(29,106,150,0.3)" stroke-dasharray="2 4"/>
+          </svg>
         </div>
       </div>
-      <aside class="notes">26.3%，四电子，便宜量大。</aside>
+
+      <div class="content-layer" style="padding-left: 800px;">
+        <h2 class="title-lg" style="font-size: 100px; margin-bottom: 20px;">26.3<span style="font-size: 50px; color: var(--accent)">%</span></h2>
+        <h3 style="font-size: 48px; font-family: var(--font-serif); margin: 0 0 24px 0;">硅，地壳中最丰富的固态元素。</h3>
+        <p class="sub" style="max-width: 600px;">沙子遍地都是，硅不要钱。全球 95% 以上的半导体产品基于硅。这是老天爷给的材料。</p>
+      </div>
+      <aside class="notes">为什么是硅？便宜、量大。地球上到处都是。</aside>
     </section>
 
-    <!-- ==================== P5 11个9 ==================== -->
-    <section class="blueprint-bg">
-      <div class="frame">
-        <div class="hud-header">
-          <div class="title">PURITY_LEVEL // CLEANROOM</div>
-          <div class="status"><span>十亿个里，只准有一个是错的</span></div>
-        </div>
-        <div class="grid-4">
-          <!-- 图1：对数刻度 -->
-          <div class="panel">
-            <div class="panel-label"><span>SCALE_LOG</span><span>PURITY_LEVEL</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <line x1="50" y1="150" x2="350" y2="150" class="line-blue" stroke-width="2"/>
-                <circle cx="50" cy="150" r="6" class="fill-blue"/>
-                <circle cx="150" cy="150" r="6" class="fill-blue"/>
-                <circle cx="250" cy="150" r="6" class="fill-blue"/>
-                <circle cx="350" cy="150" r="8" class="fill-gold glow-gold"/>
-                <text x="50" y="120" text-anchor="middle" class="text-mono">98%</text>
-                <text x="250" y="120" text-anchor="middle" class="text-mono">99.9%</text>
-                <text x="350" y="120" text-anchor="middle" class="text-gold">11个9</text>
-                <text x="50" y="180" text-anchor="middle" class="text-mono" font-size="12">Metallurgical</text>
-                <text x="350" y="180" text-anchor="middle" class="text-gold" font-size="12">Electronic</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图2：洁净室气流 -->
-          <div class="panel">
-            <div class="panel-label"><span>AIRFLOW</span><span>CLEANROOM</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <path d="M50 50 L50 250 M100 50 L100 250 M150 50 L150 250 M200 50 L200 250 M250 50 L250 250 M300 50 L300 250 M350 50 L350 250" class="line-blue" stroke-width="1" opacity="0.3"/>
-                <path d="M50 50 L50 250 M100 50 L100 250" class="line-gold" stroke-width="1.5" stroke-dasharray="20 10" opacity="0.8"/>
-                <rect x="120" y="100" width="160" height="100" class="line-blue" stroke-width="1" fill="none"/>
-                <text x="200" y="280" text-anchor="middle" class="text-mono">1000X CLEANER THAN OR</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图3：杂质捕获 -->
-          <div class="panel">
-            <div class="panel-label"><span>IMPURITY_TRAP</span><span>ONE_IN_BILLION</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <rect x="50" y="50" width="300" height="200" class="line-blue" stroke-width="1" stroke-dasharray="5 5"/>
-                <!-- 密集点阵 -->
-                <g fill="var(--line-blue)" opacity="0.4">
-                  <!-- 用图案模拟很多原子 -->
-                  <pattern id="manyDots" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
-                    <circle cx="5" cy="5" r="1.5"/>
-                  </pattern>
-                  <rect x="55" y="55" width="290" height="190" fill="url(#manyDots)"/>
-                </g>
-                <!-- 唯一的杂质 -->
-                <circle cx="200" cy="150" r="6" class="fill-gold glow-gold"/>
-                <circle cx="200" cy="150" r="20" class="line-gold" stroke-width="1" stroke-dasharray="2 2"/>
-                <text x="200" y="280" text-anchor="middle" class="text-mono">10^-9</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图4：宏观对比 -->
-          <div class="panel">
-            <div class="panel-label"><span>MACRO_COMP</span><span>SESAME_GRAIN</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <circle cx="200" cy="150" r="100" class="line-blue" stroke-width="1.5"/>
-                <text x="200" y="140" text-anchor="middle" class="text-mono" font-size="16">AIR = INGOT</text>
-                <ellipse cx="230" cy="180" rx="8" ry="4" transform="rotate(-30 230 180)" class="fill-gold glow-gold"/>
-                <text x="230" y="210" text-anchor="middle" class="text-gold" font-size="12">IMPURITY</text>
-              </svg>
-            </div>
-          </div>
-        </div>
+    <!-- ================= P5 11个9：绝对黑体与唯一杂质 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">PURITY_LEVEL // 99.999999999%</div>
+        <div>1 IN 1,000,000,000</div>
       </div>
-      <aside class="notes">十一个九，十亿分之一的杂质，比手术室干净一千倍。</aside>
+
+      <div class="p5-bg">
+        <!-- 高密度点阵模拟原子 -->
+        <svg viewBox="0 0 1920 1080">
+          <defs>
+            <pattern id="denseAtoms" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+              <circle cx="15" cy="15" r="1.5" class="p5-grid"/>
+            </pattern>
+            <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+              <stop offset="30%" stop-color="transparent"/>
+              <stop offset="100%" stop-color="#03060a"/>
+            </radialGradient>
+          </defs>
+          
+          <!-- 铺满整个屏幕的原子点阵 -->
+          <rect width="1920" height="1080" fill="url(#denseAtoms)"/>
+          
+          <!-- 唯一的杂质（金色的亮点） -->
+          <g transform="translate(1200, 480)">
+            <!-- 十字准星 -->
+            <line x1="-40" y1="0" x2="40" y2="0" class="p5-crosshair"/>
+            <line x1="0" y1="-40" x2="0" y2="40" class="p5-crosshair"/>
+            <circle r="30" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 4" style="animation: rotate 10s linear infinite;"/>
+            <circle r="8" class="p5-impurity"/>
+          </g>
+
+          <!-- 暗角遮罩，凸显中心 -->
+          <rect width="1920" height="1080" fill="url(#vignette)"/>
+        </svg>
+      </div>
+
+      <div class="content-layer" style="justify-content: flex-start; padding-top: 240px;">
+        <h2 class="title-lg" style="max-width: 1000px; line-height: 1.4;">
+          十一个九。<br>
+          <span style="color: var(--text-muted); font-size: 60px;">十亿个原子里，</span><br>
+          <em style="color: var(--accent);">只准有一个是错的。</em>
+        </h2>
+      </div>
+      <aside class="notes">11个9的纯度，任何一粒灰尘落进去，整片晶圆就废了。这是人类工业的极限。</aside>
     </section>
 
-    <!-- ==================== P6 1420℃ ==================== -->
-    <section class="blueprint-bg">
-      <div class="frame">
-        <div class="hud-header">
-          <div class="title">THERMAL_PROCESS // CZOCHRALSKI</div>
-          <div class="status"><span>1420℃ 熔融与提拉</span></div>
+    <!-- ================= P6 1420℃：热场与提拉 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">THERMAL // CZOCHRALSKI</div>
+        <div>TEMP: 1420°C</div>
+      </div>
+
+      <div class="p6-bg">
+        <!-- 底部的热能辐射 -->
+        <div class="wave-bottom"></div>
+        
+        <!-- 旋转的力场线（代表熔液） -->
+        <div class="field-ring"></div>
+        
+        <!-- 正在被提拉的单晶硅柱（极简发光光柱） -->
+        <div class="ingot-pillar">
+          <div class="ingot-tip"></div>
+          <!-- 柱体表面的微光扫描线 -->
+          <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: rgba(226,232,240,0.8); animation: scan 4s linear infinite;"></div>
         </div>
-        <div class="grid-4">
-          <!-- 图1：炉体剖面 -->
-          <div class="panel">
-            <div class="panel-label"><span>FURNACE_CROSS</span><span>CRUCIBLE</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <path d="M120 80 L120 250 Q120 280, 150 280 L250 280 Q280 280, 280 250 L280 80" class="line-blue" stroke-width="2"/>
-                <path d="M130 80 L130 250 Q130 270, 150 270 L250 270 Q270 270, 270 250 L270 80" class="line-gold" stroke-width="1" stroke-dasharray="10 5"/>
-                <!-- 熔液 -->
-                <path d="M130 200 L270 200 L270 250 Q270 270, 250 270 L150 270 Q130 270, 130 250 Z" class="fill-gold" opacity="0.3"/>
-                <rect x="190" y="50" width="20" height="150" class="fill-blue" opacity="0.5"/>
-                <text x="200" y="290" text-anchor="middle" class="text-mono">POLY-Si MELT</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图2：籽晶接触 -->
-          <div class="panel">
-            <div class="panel-label"><span>SEED_CONTACT</span><span>INTERFACE</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <rect x="195" y="50" width="10" height="100" class="line-gold" stroke-width="1"/>
-                <line x1="120" y1="150" x2="280" y2="150" class="line-gold" stroke-width="2"/>
-                <path d="M120 150 Q 200 200, 280 150" class="fill-blue" opacity="0.3"/>
-                <circle cx="200" cy="150" r="5" class="fill-gold glow-gold"/>
-                <text x="200" y="130" text-anchor="middle" class="text-mono">SEED</text>
-                <text x="200" y="220" text-anchor="middle" class="text-gold">1420℃</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图3：旋转提拉 -->
-          <div class="panel">
-            <div class="panel-label"><span>ROTATION</span><span>PULL_RATE</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <path d="M 150 250 A 50 50 0 1 0 250 250" class="line-blue" stroke-width="2" stroke-dasharray="4 4"/>
-                <!-- 旋转箭头 -->
-                <polygon points="250,250 240,240 260,240" class="fill-blue"/>
-                <!-- 向上箭头 -->
-                <line x1="200" y1="200" x2="200" y2="50" class="line-gold" stroke-width="2"/>
-                <polygon points="200,50 190,70 210,70" class="fill-gold glow-gold"/>
-                <text x="220" y="180" class="text-gold">PULL</text>
-                <text x="200" y="280" text-anchor="middle" class="text-mono">ROTATE</text>
-              </svg>
-            </div>
-          </div>
-          <!-- 图4：单晶硅棒成型 -->
-          <div class="panel">
-            <div class="panel-label"><span>INGOT_FORMED</span><span>MONOCRYSTAL</span></div>
-            <div class="panel-svg">
-              <svg viewBox="0 0 400 300">
-                <rect x="170" y="20" width="60" height="260" class="line-blue" stroke-width="1.5"/>
-                <!-- 内部晶格线 -->
-                <line x1="170" y1="60" x2="230" y2="60" class="line-blue" opacity="0.5"/>
-                <line x1="170" y1="100" x2="230" y2="100" class="line-blue" opacity="0.5"/>
-                <line x1="170" y1="140" x2="230" y2="140" class="line-blue" opacity="0.5"/>
-                <line x1="170" y1="180" x2="230" y2="180" class="line-blue" opacity="0.5"/>
-                <line x1="170" y1="220" x2="230" y2="220" class="line-blue" opacity="0.5"/>
-                <!-- 冰糖质感高光 -->
-                <rect x="180" y="20" width="10" height="260" class="fill-gold" opacity="0.2"/>
-                <text x="200" y="295" text-anchor="middle" class="text-gold">LIKE A CANDY</text>
-              </svg>
-            </div>
-          </div>
+
+        <!-- 垂直向上的粒子流动 -->
+        <div style="position: absolute; left: 50%; top: 30%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 80px; opacity: 0.5;">
+           <div style="width: 2px; height: 40px; background: linear-gradient(to bottom, var(--accent), transparent);"></div>
+           <div style="width: 2px; height: 60px; background: linear-gradient(to bottom, var(--accent), transparent); margin-left: -20px;"></div>
+           <div style="width: 2px; height: 30px; background: linear-gradient(to bottom, var(--accent), transparent); margin-left: 30px;"></div>
         </div>
       </div>
-      <aside class="notes">1420度熔化，籽晶旋转提拉。像一大块冰糖。</aside>
+
+      <div class="content-layer">
+        <div class="hero-num" style="margin-top: 100px;">1420<span style="font-size: 80px;">°C</span></div>
+        <h2 class="title-lg" style="max-width: 800px;">从滚烫的液态中，<br>拉出一整块完美的冰糖。</h2>
+        <p class="sub">籽晶浸入熔液，转着圈往上提。几百亿个硅原子，必须按照同一个方向整齐排列。</p>
+      </div>
+      <aside class="notes">1420度，像拉糖一样拉出单晶硅。原子必须像阅兵方阵一样整齐。</aside>
     </section>
 
   </div>
@@ -568,7 +424,7 @@
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
 <script>
   Reveal.initialize({
-    hash: true, slideNumber: false, progress: true, controls: false,
+    hash: true, slideNumber: false, progress: false, controls: false,
     transition: 'fade', center: false, width: 1920, height: 1080,
     margin: 0, minScale: 0.2, maxScale: 2.0
   });
