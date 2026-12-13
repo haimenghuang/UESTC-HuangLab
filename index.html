@@ -160,11 +160,14 @@
       <aside class="notes">这是第一个“哇点”：极紫外光不是普通光源，而是用激光轰击液态锡滴产生的。强调13.5纳米波长之短，是先进芯片制造的关键。[3分钟]</aside>
     </section>
 
+    <!-- ================= 动画所在页面开始 ================= -->
     <section>
       <div class="frame">
         <div class="eyebrow"><span class="dot"></span>第二幕 · 揭秘<span class="bar"></span></div>
         <h2 class="headline anim d1">晶体管是什么</h2>
         <p class="sub anim d2">它是芯片里最基础的“开关”，但不是机械开关</p>
+        
+        <!-- 左右分栏结构，左边文字，右边动画 -->
         <div class="two-col anim d3">
           <div class="body">
             <ul>
@@ -174,16 +177,26 @@
               <li>一个0或1，是最基本的信息单位</li>
             </ul>
           </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">水龙头</div><div class="cap">电压是“手”，电流是“水流”</div></div>
-            </div>
+          
+          <!-- 动画区域 -->
+          <div style="width: 100%; height: 45vh; position: relative; background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0a 100%); border-radius: 12px; box-shadow: 0 0 30px rgba(0, 255, 255, 0.1); border: 1px solid #333;">
+              <canvas id="semiCanvas" style="display: block; width: 100%; height: 100%;"></canvas>
+              <!-- 图例 -->
+              <div style="position: absolute; bottom: 10px; left: 10px; color: #fff; font-family: sans-serif; font-size: 12px; display: flex; gap: 10px; background: rgba(0,0,0,0.5); padding: 5px 8px; border-radius: 6px;">
+                  <div style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #777;"></span>硅(Si)</div>
+                  <div style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #7bed9f;"></span>磷(P)</div>
+                  <div style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ff4757; box-shadow: 0 0 8px #ff4757;"></span>自由电子</div>
+                  <div style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 50%; background: #ff6b81; box-shadow: 0 0 8px #ff6b81; border: 1px solid #fff;"></span>空穴</div>
+              </div>
           </div>
+          <!-- 动画区域结束 -->
+
         </div>
       </div>
       <div class="footer-brand">第二幕 · 揭秘</div>
-      <aside class="notes">必须用水龙头类比，严禁说机械开关。讲完后插入成电暗线落点一：“就在你们现在这个年纪往前推两三年，电子科技大学集成电路学院的本科生已经在亲手设计芯片、送交流片了。十年，1285人。”[3分钟+15秒]</aside>
+      <aside class="notes">必须用水龙头类比，严禁说机械开关。右侧动画展示了 N 型半导体中电子（红色，多）与空穴（粉色，少）在晶格间的漂移。讲完后插入成电暗线落点一：“就在你们现在这个年纪往前推两三年，电子科技大学集成电路学院的本科生已经在亲手设计芯片、送交流片了。十年，1285人。”[3分钟+15秒]</aside>
     </section>
+    <!-- ================= 动画所在页面结束 ================= -->
 
     <section>
       <div class="frame">
@@ -450,6 +463,221 @@
     margin: 0.04, minScale: 0.2, maxScale: 2.0
   });
 </script>
+
+<!-- ================= 动画核心代码开始 ================= -->
+<script>
+    (function() {
+        const canvas = document.getElementById('semiCanvas');
+        if (!canvas) return; // 如果页面中没找到画板，就不执行
+        
+        const ctx = canvas.getContext('2d');
+        const container = canvas.parentElement;
+        
+        let width, height;
+        let atoms = [];
+        let particles = [];
+        let centralAtom = null;
+        let frameCount = 0;
+
+        const COLS = 6;
+        const ROWS = 4;
+        const ATOM_RADIUS = 40; 
+        const SI_RADIUS = 22;   
+        const ELECTRON_RADIUS = 6;
+        const HOLE_RADIUS = 6;
+
+        function resize() {
+            width = container.clientWidth;
+            height = container.clientHeight;
+            canvas.width = width;
+            canvas.height = height;
+            initGrid();
+        }
+
+        function initGrid() {
+            atoms = [];
+            const startX = width / 2 - (COLS - 1) * ATOM_RADIUS;
+            const startY = height / 2 - (ROWS - 1) * ATOM_RADIUS;
+
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    const x = startX + c * ATOM_RADIUS * 2;
+                    const y = startY + r * ATOM_RADIUS * 2;
+                    const isP = (r === 1 && c === 2);
+                    const atom = { x, y, isP };
+                    atoms.push(atom);
+                    if (isP) centralAtom = atom;
+                }
+            }
+            
+            if(particles.length === 0) {
+                for (let i = 0; i < 20; i++) addParticle('electron');
+                for (let i = 0; i < 6; i++) addParticle('hole');
+            }
+        }
+
+        function drawAtoms() {
+            atoms.forEach(atom => {
+                ctx.beginPath();
+                ctx.arc(atom.x, atom.y, SI_RADIUS + 8, 0, Math.PI * 2);
+                ctx.strokeStyle = '#444';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                for (let i = 0; i < 4; i++) {
+                    const angle = (i * Math.PI / 2) + Math.PI / 4;
+                    const ex = atom.x + Math.cos(angle) * (SI_RADIUS + 8);
+                    const ey = atom.y + Math.sin(angle) * (SI_RADIUS + 8);
+                    ctx.beginPath();
+                    ctx.arc(ex, ey, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = '#555';
+                    ctx.fill();
+                }
+
+                ctx.beginPath();
+                ctx.arc(atom.x, atom.y, SI_RADIUS, 0, Math.PI * 2);
+                ctx.fillStyle = atom.isP ? 'rgba(123, 237, 159, 0.15)' : 'rgba(119, 119, 119, 0.1)';
+                ctx.fill();
+                ctx.strokeStyle = atom.isP ? '#7bed9f' : '#777';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = atom.isP ? '#7bed9f' : '#ccc';
+                ctx.font = 'bold 14px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(atom.isP ? 'P' : 'Si', atom.x, atom.y);
+
+                if (atom.isP && frameCount > 60) {
+                    const alpha = 0.5 + Math.sin(frameCount * 0.1) * 0.5;
+                    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                    ctx.font = '20px sans-serif';
+                    ctx.fillText('+', atom.x + SI_RADIUS, atom.y - SI_RADIUS);
+                }
+            });
+        }
+
+        class Particle {
+            constructor(type) {
+                this.type = type;
+                const marginX = width * 0.2;
+                const marginY = height * 0.2;
+                this.x = marginX + Math.random() * (width - marginX * 2);
+                this.y = marginY + Math.random() * (height - marginY * 2);
+                const speed = this.type === 'electron' ? 1.5 : 1.0;
+                const angle = this.type === 'electron' ? Math.PI * 0.25 : Math.PI * 1.25;
+                this.vx = Math.cos(angle) * speed + (Math.random() - 0.5) * 1.5;
+                this.vy = Math.sin(angle) * speed + (Math.random() - 0.5) * 1.5;
+                this.trail = [];
+                this.maxTrail = 5;
+                this.radius = this.type === 'electron' ? ELECTRON_RADIUS : HOLE_RADIUS;
+            }
+            update() {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > this.maxTrail) this.trail.shift();
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vx += (Math.random() - 0.5) * 0.5;
+                this.vy += (Math.random() - 0.5) * 0.5;
+                const maxSpeed = 2.5;
+                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                if (speed > maxSpeed) {
+                    this.vx = (this.vx / speed) * maxSpeed;
+                    this.vy = (this.vy / speed) * maxSpeed;
+                }
+                if (this.x < 20 || this.x > width - 20) this.vx *= -1;
+                if (this.y < 20 || this.y > height - 20) this.vy *= -1;
+            }
+            draw(ctx) {
+                for (let i = 0; i < this.trail.length; i++) {
+                    const p = this.trail[i];
+                    const alpha = (i / this.trail.length) * 0.5;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, this.radius * (i / this.trail.length), 0, Math.PI * 2);
+                    ctx.fillStyle = this.type === 'electron' ? `rgba(255, 71, 87, ${alpha})` : `rgba(255, 107, 129, ${alpha})`;
+                    ctx.fill();
+                }
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                if (this.type === 'electron') {
+                    ctx.fillStyle = '#ff4757';
+                    ctx.shadowColor = '#ff4757';
+                    ctx.shadowBlur = 10;
+                    ctx.fill();
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 10px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('-', this.x, this.y);
+                } else {
+                    ctx.fillStyle = '#ff6b81';
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 1;
+                    ctx.shadowColor = '#ff6b81';
+                    ctx.shadowBlur = 10;
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 10px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('+', this.x, this.y);
+                }
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        function addParticle(type) { particles.push(new Particle(type)); }
+
+        let burstParticles = [];
+        function triggerExcitation() {
+            if (!centralAtom) return;
+            for(let i=0; i<3; i++) {
+                burstParticles.push({
+                    x: centralAtom.x, y: centralAtom.y,
+                    vx: (Math.random() - 0.5) * 4, vy: (Math.random() - 0.5) * 4 - 2,
+                    life: 1.0
+                });
+            }
+        }
+
+        function drawBursts() {
+            for(let i = burstParticles.length - 1; i >= 0; i--) {
+                const p = burstParticles[i];
+                p.x += p.vx; p.y += p.vy; p.life -= 0.02;
+                if(p.life <= 0) { burstParticles.splice(i, 1); continue; }
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 4 * p.life, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 71, 87, ${p.life})`;
+                ctx.fill();
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            drawAtoms();
+            particles.forEach(p => { p.update(); p.draw(ctx); });
+            drawBursts();
+            if (frameCount % 120 === 0) {
+                triggerExcitation();
+                if (Math.random() > 0.5) {
+                    addParticle('electron');
+                    if (particles.filter(p=>p.type==='electron').length > 30) {
+                        const idx = particles.findIndex(p=>p.type==='electron');
+                        if(idx !== -1) particles.splice(idx, 1);
+                    }
+                }
+            }
+            frameCount++;
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+    })();
+</script>
+<!-- ================= 动画核心代码结束 ================= -->
 
 </body>
 </html>
