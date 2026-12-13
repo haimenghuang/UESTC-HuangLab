@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从沙子到AI大脑 · 前6页样板</title>
+<style>
+  :root {
+    --primary: #0B3C5D;
+    --deep: #0A1620;
+    --accent: #F2A541;
+    --paper: #F5F7F8;
+    --muted: rgba(245,247,248,.62);
+    --faint: rgba(245,247,248,.18);
+    --font-serif: "Noto Serif SC", "Songti SC", serif;
+    --font-sans: "Inter", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--deep); overflow: hidden; }
+
+  .reveal .slides section {
+    width: 1920px; height: 1080px;
+    padding: 0; overflow: hidden;
+    background: radial-gradient(1400px 900px at 78% 18%, rgba(29,106,150,.42), transparent 62%), var(--primary);
+    color: var(--paper);
+    font-family: var(--font-sans);
+  }
+
+  /* 极缓网格，只在内容页出现 */
+  .grid-bg::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,247,248,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,247,248,.045) 1px, transparent 1px);
+    background-size: 96px 96px;
+    pointer-events: none;
+  }
+
+  .frame {
+    position: relative; z-index: 2;
+    height: 100%;
+    padding: 96px 120px 96px 120px;
+    display: flex; flex-direction: column;
+  }
+
+  /* 页眉 */
+  .eyebrow {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 20px; font-weight: 600; letter-spacing: .18em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 56px;
+  }
+  .eyebrow .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .eyebrow .bar { width: 56px; height: 1px; background: var(--accent); opacity: .55; }
+
+  /* 主标题 / 副标题 */
+  h1, h2 { font-family: var(--font-serif); margin: 0; font-weight: 700; line-height: 1.12; letter-spacing: -.01em; }
+  .title-xl { font-size: 108px; color: #fff; }
+  .title-xl em { font-style: normal; color: var(--accent); }
+  .title-lg { font-size: 76px; color: #fff; }
+  .title-md { font-size: 60px; color: #fff; }
+  .sub { font-size: 28px; color: var(--muted); line-height: 1.55; margin-top: 28px; font-weight: 400; max-width: 1100px; }
+
+  /* ============ 页面类型 1：封面 ============ */
+  .cover .frame { justify-content: space-between; padding-top: 100px; padding-bottom: 80px; }
+  .cover .top-mark {
+    font-size: 20px; letter-spacing: .2em; color: var(--accent); font-weight: 600;
+  }
+  .cover .center-block { max-width: 1250px; }
+  .cover .hairline { width: 72px; height: 2px; background: var(--accent); margin: 44px 0 44px 0; }
+  .cover .meta {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px;
+    border-top: 1px solid var(--faint); padding-top: 32px;
+  }
+  .cover .meta .k { font-size: 16px; letter-spacing: .18em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+  .cover .meta .v { font-size: 22px; color: #fff; line-height: 1.5; font-weight: 500; }
+  .cover .meta .v small { display: block; font-size: 17px; color: var(--muted); font-weight: 400; margin-top: 4px; }
+
+  /* ============ 页面类型 2：一句话 ============ */
+  .statement .frame { justify-content: center; align-items: flex-start; }
+  .statement .big {
+    font-family: var(--font-serif); font-size: 104px; font-weight: 700;
+    line-height: 1.18; color: #fff; max-width: 1500px;
+  }
+  .statement .big em { font-style: normal; color: var(--accent); }
+  .statement .tail {
+    margin-top: 48px; font-size: 26px; color: var(--muted); letter-spacing: .04em;
+  }
+
+  /* ============ 页面类型 3：数字冲击 ============ */
+  .number-page .frame { justify-content: center; }
+  .number-page .row {
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 100px; align-items: center;
+  }
+  .number-page .num {
+    font-family: var(--font-serif); font-weight: 900;
+    font-size: 220px; line-height: .92; color: var(--accent); letter-spacing: -.04em;
+  }
+  .number-page .num small { font-size: 88px; font-weight: 700; }
+  .number-page .num-cap {
+    margin-top: 24px; font-size: 24px; color: var(--muted); line-height: 1.5; max-width: 520px;
+  }
+  .number-page .side-text {
+    font-family: var(--font-serif); font-size: 54px; line-height: 1.3; color: #fff; font-weight: 700;
+  }
+  .number-page .side-text em { font-style: normal; color: var(--accent); }
+
+  /* ============ 页面类型 4：对比双栏 ============ */
+  .compare .frame { justify-content: center; }
+  .compare .row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 20px;
+  }
+  .compare .col {
+    border-left: 3px solid var(--accent); padding-left: 36px;
+  }
+  .compare .col h3 { font-family: var(--font-serif); font-size: 40px; color: #fff; margin: 0 0 18px 0; }
+  .compare .col p { font-size: 24px; color: var(--muted); line-height: 1.55; margin: 0; }
+
+  /* ============ 页面类型 5：横向流程 ============ */
+  .flow .frame { justify-content: center; }
+  .flow .track {
+    display: flex; align-items: stretch; gap: 0; margin-top: 60px;
+  }
+  .flow .node {
+    flex: 1; position: relative;
+    padding: 36px 28px 36px 28px;
+    border-top: 2px solid var(--accent);
+  }
+  .flow .node .step-no {
+    font-size: 16px; letter-spacing: .2em; color: var(--accent); font-weight: 700; margin-bottom: 18px;
+  }
+  .flow .node h3 { font-family: var(--font-serif); font-size: 32px; color: #fff; margin: 0 0 12px 0; }
+  .flow .node p { font-size: 19px; color: var(--muted); margin: 0; line-height: 1.45; }
+  .flow .node:not(:last-child)::after {
+    content: ""; position: absolute; right: -1px; top: 0; bottom: 0; width: 1px;
+    background: var(--faint);
+  }
+  .flow .arrow {
+    align-self: flex-start; margin-top: 68px; color: var(--accent); font-size: 22px; opacity: .6;
+  }
+
+  /* 页脚字幕层 */
+  .caption {
+    position: absolute; left: 120px; bottom: 56px; z-index: 5;
+    font-size: 24px; color: var(--accent); letter-spacing: .02em;
+    opacity: 0; transition: opacity .5s ease;
+  }
+  .footer-brand {
+    position: absolute; right: 120px; bottom: 56px; z-index: 3;
+    font-size: 16px; letter-spacing: .12em; color: rgba(245,247,248,.35); font-weight: 600;
+  }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============ 1 封面 ============ -->
+    <section class="cover">
+      <div class="frame">
+        <div class="top-mark">科普讲座 · 信息科技前沿</div>
+        <div class="center-block">
+          <h1 class="title-xl">从沙子到<em>AI大脑</em></h1>
+          <div class="hairline"></div>
+          <p class="sub" style="max-width:980px;font-size:30px;">一粒沙如何变成百亿个开关，又如何托起今天的人工智能</p>
+        </div>
+        <div class="meta">
+          <div><div class="k">讲者</div><div class="v">集成电路学院教师<small>电子科技大学</small></div></div>
+          <div><div class="k">时间</div><div class="v">2025年12月16日<small>16:20–17:20</small></div></div>
+          <div><div class="k">互动</div><div class="v">15 分钟问答<small>17:05–17:20</small></div></div>
+          <div><div class="k">场地</div><div class="v">思贤楼报告厅<small>上海市建平中学</small></div></div>
+        </div>
+      </div>
+      <div class="footer-brand">从沙子到AI大脑</div>
+      <aside class="notes">开场问候。上个月建平三十多位同学去过成电，在六号科研楼做过实验，在博物馆走过一条展线。今天不讲“成电有多好”，讲那条展线每一步背后发生了什么。芯片是数字经济的“水电煤”。今天还要讲一件事：为什么这件事中国非得自己做不可。[4分钟]</aside>
+    </section>
+
+    <!-- ============ 2 一句话：展线回扣 ============ -->
+    <section class="statement grid-bg">
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>开场 · 展线回扣<span class="bar"></span></div>
+        <div class="big">你们走过的那条线，<br>每一步背后都有一整套<em>物理和工程</em></div>
+        <div class="tail">博物馆里的展线有终点，但每一步背后的东西没有</div>
+      </div>
+      <div class="caption">你们走过的那条线，为什么长那样</div>
+      <div class="footer-brand">开场 · 展线回扣</div>
+      <aside class="notes">回扣11月参观记忆。那根银灰色圆柱体，旁边写着“单晶硅”。那些像金属片、玻璃片的东西，放在很贵的机器里。你们当时可能拍了照，也可能只是走过去看了一眼。今天听完再回想，会发现自己漏看了很多东西。[4分钟]</aside>
+    </section>
+
+    <!-- ============ 3 数字冲击：330箱 ============ -->
+    <section class="number-page grid-bg">
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>开场 · 上海与成都<span class="bar"></span></div>
+        <div class="row">
+          <div>
+            <div class="num">330<small>箱</small></div>
+            <div class="num-cap">1956年，交通大学电讯系整建制从上海搬到成都，330多箱仪器随行。</div>
+          </div>
+          <div class="side-text">你们11月去成都看到的那所学校，有一部分<em>是从上海搬过去的</em>。</div>
+        </div>
+      </div>
+      <div class="footer-brand">开场 · 上海与成都</div>
+      <aside class="notes">不是“有合作关系”，是物理意义上的搬迁。上海有设计、有市场，成都有制造、有研究。你们坐在建平的教室里，离这条链条并不远。[3分钟]</aside>
+    </section>
+
+    <!-- ============ 4 数字冲击：26.3% ============ -->
+    <section class="number-page grid-bg">
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第一幕 · 从沙子开始<span class="bar"></span></div>
+        <div class="row">
+          <div>
+            <div class="num">26.3<small>%</small></div>
+            <div class="num-cap">硅占地壳元素比例，是含量最高的固态元素。沙子遍地都是，硅不要钱。</div>
+          </div>
+          <div class="side-text">全球95%以上的半导体产品<em>基于硅</em>。便宜、量大、化学性质刚好合适。</div>
+        </div>
+      </div>
+      <div class="footer-brand">第一幕 · 从沙子开始</div>
+      <aside class="notes">化学挂钩：硅最外层四个电子，跟四个邻居手拉手形成正四面体。整个晶圆里几百亿个硅原子都按这个规矩排列，任何一粒灰尘落进去，整片就废了。[3分钟]</aside>
+    </section>
+
+    <!-- ============ 5 一句话：11个9 ============ -->
+    <section class="statement grid-bg">
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第一幕 · 纯度<span class="bar"></span></div>
+        <div class="big">十一个九。<br>十亿个里，<em>只准有一个是错的</em>。</div>
+        <div class="tail">如果这个教室里的空气是一个硅锭，允许存在的杂质只有你手里的一粒芝麻</div>
+      </div>
+      <div class="caption">十亿个里，只准有一个是错的</div>
+      <div class="footer-brand">第一幕 · 纯度</div>
+      <aside class="notes">从98%的冶金级硅到99.999999999%。整个制造过程在无尘车间里进行，比医院手术室干净1000倍。这是全场第一个数字冲击。[3分钟]</aside>
+    </section>
+
+    <!-- ============ 6 数字冲击：1420℃ ============ -->
+    <section class="number-page grid-bg">
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第一幕 · 拉晶<span class="bar"></span></div>
+        <div class="row">
+          <div>
+            <div class="num">1420<small>℃</small></div>
+            <div class="num-cap">多晶硅熔化成液态，一根直径半厘米的籽晶浸进去，转着圈往上提。</div>
+          </div>
+          <div class="side-text">像一大块<em>透明冰糖</em>，只不过这个“冰糖”是原子排列整齐的。</div>
+        </div>
+      </div>
+      <div class="footer-brand">第一幕 · 拉晶</div>
+      <aside class="notes">用手做“转着圈往上提”的动作。液态硅跟着籽晶的晶格方向一层一层凝固，拉出来一根圆柱就是单晶硅锭。[3分钟]</aside>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true, slideNumber: false, progress: true, controls: false,
+    transition: 'fade', center: false, width: 1920, height: 1080,
+    margin: 0, minScale: 0.2, maxScale: 2.0
+  });
+
+  // 字幕：翻页时淡入当前页 caption，4秒后淡出
+  (function () {
+    var timer = null;
+    function showCaption() {
+      document.querySelectorAll('.caption').forEach(function (el) { el.style.opacity = '0'; });
+      var current = document.querySelector('.slides section.present .caption');
+      if (!current) return;
+      if (timer) clearTimeout(timer);
+      requestAnimationFrame(function () { current.style.opacity = '1'; });
+      timer = setTimeout(function () { current.style.opacity = '0'; }, 4200);
+    }
+    Reveal.on('ready', showCaption);
+    Reveal.on('slidechanged', showCaption);
+  })();
+</script>
+</body>
+</html>
