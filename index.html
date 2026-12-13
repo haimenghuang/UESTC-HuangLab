@@ -983,6 +983,281 @@
       <aside class="notes">这叫非制程依赖路径。不一定走得通，但必须有人走。你们11月参观时路过的那栋楼，在做这件事。</aside>
     </section>
 
+        <!-- ================= P19 精度武器：FP4 vs FP32 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">PRECISION // DATA_TYPE</div>
+        <div>EFFICIENCY: 112X</div>
+      </div>
+
+      <div class="p19-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1200 600" style="width: 80%; height: 60%;">
+          <!-- FP32 矩阵 (稀疏) -->
+          <g transform="translate(200, 300)">
+            <rect x="-100" y="-100" width="200" height="200" fill="none" stroke="rgba(29,106,150,0.3)" stroke-width="2"/>
+            <pattern id="fp32" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+              <circle cx="20" cy="20" r="4" fill="rgba(255,255,255,0.4)"/>
+            </pattern>
+            <rect x="-100" y="-100" width="200" height="200" fill="url(#fp32)"/>
+            <text x="0" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">FP32</text>
+          </g>
+
+          <!-- FP16 矩阵 (中密) -->
+          <g transform="translate(600, 300)">
+            <rect x="-100" y="-100" width="200" height="200" fill="none" stroke="rgba(29,106,150,0.6)" stroke-width="2"/>
+            <pattern id="fp16" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="10" cy="10" r="3" fill="rgba(29,106,150,1)"/>
+            </pattern>
+            <rect x="-100" y="-100" width="200" height="200" fill="url(#fp16)"/>
+            <text x="0" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">FP16</text>
+          </g>
+
+          <!-- FP4 矩阵 (极密) -->
+          <g transform="translate(1000, 300)">
+            <rect x="-100" y="-100" width="200" height="200" fill="none" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 15px var(--accent-glow));"/>
+            <pattern id="fp4" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+              <rect x="2" y="2" width="4" height="4" fill="var(--accent)"/>
+            </pattern>
+            <rect x="-100" y="-100" width="200" height="200" fill="url(#fp4)"/>
+            <text x="0" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="24" font-weight="bold" fill="var(--accent)">FP4 (112x)</text>
+          </g>
+          
+          <!-- 箭头 -->
+          <g stroke="rgba(255,255,255,0.2)" stroke-width="2">
+            <line x1="350" y1="300" x2="450" y2="300" />
+            <line x1="750" y1="300" x2="850" y2="300" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="content-layer">
+        <h2 class="title-lg" style="max-width: 800px; text-align: left;">
+          精度，是芯片设计师<em style="color: var(--accent) !important;">最大的武器。</em>
+        </h2>
+        <p class="sub" style="text-align: left; max-width: 700px;">把32位降到4位，同样面积能塞进十几倍的计算单元。AI是容错的——只要大概对，猫还是猫。</p>
+      </div>
+      <aside class="notes">精度降级，算力翻倍。英伟达B200的FP4算力是FP32的112倍。AI不靠绝对精度，靠规模。</aside>
+    </section>
+
+    <!-- ================= P20 芯片架构：乘加阵列 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">COMPUTE_ARRAY // SYSTOLIC</div>
+        <div>MULTIPLY & ACCUMULATE</div>
+      </div>
+
+      <div class="p20-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1000 800" style="width: 70%; height: 80%;">
+          <!-- 脉动阵列网格 -->
+          <g transform="translate(100, 100)">
+            <!-- 生成 8x8 网格 -->
+            <g fill="none" stroke="rgba(29,106,150,0.4)" stroke-width="1">
+              <line x1="0" y1="0" x2="800" y2="0" /><line x1="0" y1="100" x2="800" y2="100" />
+              <line x1="0" y1="200" x2="800" y2="200" /><line x1="0" y1="300" x2="800" y2="300" />
+              <line x1="0" y1="400" x2="800" y2="400" /><line x1="0" y1="500" x2="800" y2="500" />
+              <line x1="0" y1="600" x2="800" y2="600" />
+              <line x1="0" y1="0" x2="0" y2="600" /><line x1="100" y1="0" x2="100" y2="600" />
+              <line x1="200" y1="0" x2="200" y2="600" /><line x1="300" y1="0" x2="300" y2="600" />
+              <line x1="400" y1="0" x2="400" y2="600" /><line x1="500" y1="0" x2="500" y2="600" />
+              <line x1="600" y1="0" x2="600" y2="600" /><line x1="700" y1="0" x2="700" y2="600" />
+              <line x1="800" y1="0" x2="800" y2="600" />
+            </g>
+            
+            <!-- 数据流对角线扫描 -->
+            <polygon points="0,0 200,0 800,600 600,600" fill="rgba(242,165,65,0.15)" stroke="var(--accent)" stroke-width="2" style="animation: scan 3s linear infinite;"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="content-layer" style="justify-content: flex-end; padding-bottom: 80px;">
+        <h2 class="title-lg" style="max-width: 800px;">
+          AI芯片底层，<br>
+          就是亿万次重复的<em style="color: var(--accent) !important;">乘法和加法。</em>
+        </h2>
+        <p class="sub">不需要复杂的控制，只需要几千个计算单元同时开动，把数据像心跳一样一波波送进去。</p>
+      </div>
+      <aside class="notes">TPU和GPU的核心就是MAC阵列。这也是为什么它们做不好逻辑判断，但算AI贼快的原因。</aside>
+    </section>
+
+    <!-- ================= P21 测试：CP与FT两道关 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">TESTING // CP & FT</div>
+        <div>YIELD_CONTROL</div>
+      </div>
+
+      <div class="p21-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1000 800" style="width: 70%; height: 80%;">
+          <!-- 晶圆 -->
+          <circle cx="500" cy="400" r="300" fill="none" stroke="rgba(29,106,150,0.5)" stroke-width="4"/>
+          
+          <!-- 晶圆上的芯片网格 -->
+          <pattern id="dies" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+            <rect x="2" y="2" width="36" height="36" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          </pattern>
+          <circle cx="500" cy="400" r="290" fill="url(#dies)"/>
+
+          <!-- 坏的裸片 (红点) -->
+          <circle cx="450" cy="300" r="10" fill="#FF4D4D" style="filter: drop-shadow(0 0 10px #FF4D4D);"/>
+          <circle cx="600" cy="500" r="10" fill="#FF4D4D" style="filter: drop-shadow(0 0 10px #FF4D4D);"/>
+
+          <!-- 探针测试扫描线 -->
+          <line x1="100" y1="400" x2="900" y2="400" stroke="var(--accent)" stroke-width="4" style="filter: drop-shadow(0 0 15px var(--accent)); animation: scan 2s linear infinite;"/>
+          <text x="500" y="750" text-anchor="middle" font-family="var(--font-mono)" font-size="24" fill="var(--accent)">CP TEST & FT TEST</text>
+        </svg>
+      </div>
+
+      <div class="content-layer">
+        <h2 class="title-lg" style="max-width: 800px; text-align: left;">
+          一颗芯片，<br>
+          要过<em style="color: var(--accent) !important;">两道测试关。</em>
+        </h2>
+        <p class="sub" style="text-align: left; max-width: 700px;">切之前先测一遍（CP），免得封装完了才发现白花钱。封装完再测一遍（FT），功耗、功能、可靠性全得过。败者直接淘汰。</p>
+      </div>
+      <aside class="notes">晶圆减薄到纸一样薄，测试两道关。几百道工序，任何一步失误全盘报废。</aside>
+    </section>
+
+    <!-- ================= P22 产业链全景：跨越数月 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">SUPPLY_CHAIN // MACRO</div>
+        <div>TIME: MONTHS</div>
+      </div>
+
+      <div class="p22-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1600 600" style="width: 90%; height: 60%;">
+          <!-- 漫长的生产时间轴 -->
+          <line x1="100" y1="300" x2="1500" y2="300" stroke="rgba(29,106,150,0.3)" stroke-width="2"/>
+          
+          <!-- 上千道微小工序节点 -->
+          <g fill="var(--accent)">
+            <!-- 用JS生成太麻烦，这里手动写一些代表密集度 -->
+            <circle cx="150" cy="300" r="3"/><circle cx="180" cy="300" r="2"/><circle cx="220" cy="300" r="4"/>
+            <circle cx="280" cy="300" r="2"/><circle cx="330" cy="300" r="3"/><circle cx="380" cy="300" r="2"/>
+            <circle cx="450" cy="300" r="4"/><circle cx="520" cy="300" r="2"/><circle cx="580" cy="300" r="3"/>
+            <circle cx="650" cy="300" r="2"/><circle cx="700" cy="300" r="4"/><circle cx="780" cy="300" r="2"/>
+            <circle cx="850" cy="300" r="3"/><circle cx="920" cy="300" r="2"/><circle cx="1000" cy="300" r="4"/>
+            <circle cx="1080" cy="300" r="2"/><circle cx="1150" cy="300" r="3"/><circle cx="1220" cy="300" r="2"/>
+            <circle cx="1300" cy="300" r="4"/><circle cx="1380" cy="300" r="2"/><circle cx="1450" cy="300" r="3"/>
+          </g>
+
+          <!-- 扫描线 -->
+          <line x1="100" y1="280" x2="100" y2="320" stroke="#fff" stroke-width="2" style="animation: slideRight 5s linear infinite;"/>
+        </svg>
+      </div>
+
+      <div class="content-layer content-center">
+        <h2 class="title-lg" style="text-align: center;">
+          跨越数月，<em style="color: var(--accent) !important;">上千道工序。</em>
+        </h2>
+        <p class="sub" style="text-align: center;">上百种设备，数千种材料。从一粒沙子，到你们在博物馆看到的那颗芯片，背后是一条深不见底的链条。</p>
+      </div>
+      <aside class="notes">这就是为什么芯片是现代工业的皇冠。不是单一技术，是全人类工业体系的结晶。</aside>
+    </section>
+
+    <!-- ================= P23 展线没有终点 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">EPILOGUE // NO_ENDPOINT</div>
+        <div>HORIZON</div>
+      </div>
+
+      <div class="p23-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+        <!-- 无限延伸的透视网格 -->
+        <svg viewBox="0 0 1920 1080" style="width: 100%; height: 100%;">
+          <g stroke="rgba(29,106,150,0.4)" stroke-width="2">
+            <!-- 水平线 -->
+            <line x1="0" y1="540" x2="1920" y2="540" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 15px var(--accent));"/>
+            <!-- 透视放射线 -->
+            <line x1="960" y1="540" x2="-500" y2="1080" />
+            <line x1="960" y1="540" x2="2420" y2="1080" />
+            <line x1="960" y1="540" x2="0" y2="1080" />
+            <line x1="960" y1="540" x2="1920" y2="1080" />
+            <line x1="960" y1="540" x2="500" y2="1080" />
+            <line x1="960" y1="540" x2="1420" y2="1080" />
+          </g>
+          <!-- 地平线光晕 -->
+          <ellipse cx="960" cy="540" rx="400" ry="50" fill="rgba(242,165,65,0.2)" style="filter: blur(20px);"/>
+        </svg>
+      </div>
+
+      <div class="content-layer content-center">
+        <h2 class="title-lg" style="font-size: 80px !important; text-align: center; text-shadow: 0 10px 40px #000;">
+          博物馆的展线有终点，<br>
+          但现实中的这条线，<br>
+          <em style="color: var(--accent) !important;">没有终点。</em>
+        </h2>
+        <p class="sub" style="text-align: center; margin-top: 40px;">硅的边界已经看得见，三维集成、新材料、AI设计芯片。接下来的路往哪走，是你们要回答的问题。</p>
+      </div>
+      <aside class="notes">回扣展线。你们看到的是过去70年的答案，未来的答案在你们手里。</aside>
+    </section>
+
+    <!-- ================= P24 做一件值得做的事 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">MESSAGE // FOR_YOU</div>
+        <div>NO_SHORTCUTS</div>
+      </div>
+
+      <div class="p24-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 800 800" style="width: 50%; height: 70%;">
+          <!-- 极简的一把钥匙/或者一条笔直的光 -->
+          <line x1="400" y1="100" x2="400" y2="700" stroke="rgba(29,106,150,0.2)" stroke-width="10"/>
+          <line x1="400" y1="100" x2="400" y2="700" stroke="var(--accent)" stroke-width="2" style="filter: drop-shadow(0 0 15px var(--accent));"/>
+          
+          <!-- 刻度 -->
+          <line x1="380" y1="200" x2="420" y2="200" stroke="#fff" stroke-width="2"/>
+          <line x1="380" y1="400" x2="420" y2="400" stroke="#fff" stroke-width="2"/>
+          <line x1="380" y1="600" x2="420" y2="600" stroke="#fff" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="content-layer">
+        <h2 class="title-lg" style="max-width: 1000px; text-align: left; line-height: 1.4;">
+          “一辈子要做傻瓜。”<br>
+          <span style="font-size: 50px; color: var(--text-muted);">意思不是真傻，</span><br>
+          <em style="color: var(--accent) !important; text-shadow: 0 0 30px var(--accent-glow);">是老实做学问，不抄近路。</em>
+        </h2>
+        <p class="sub" style="text-align: left; margin-top: 30px;">
+          陈星弼在敬业中学被老师表扬的时候，不知道什么叫芯片。<br>
+          你们现在也不知道自己以后会做什么。但做一件值得做的事，不抄近路。
+        </p>
+      </div>
+      <aside class="notes">追卓越不是考高分，是面对难题的时候不绕过去。那趟去成都的火车，如果今天能让你想起一个问题，就够了。</aside>
+    </section>
+
+    <!-- ================= P25 谢谢聆听 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      
+      <!-- 回到封面式的中央辉光 -->
+      <div class="p1-bg">
+        <svg viewBox="0 0 1920 1080">
+          <radialGradient id="centerGlowEnd" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(29,106,150,0.15)"/>
+            <stop offset="100%" stop-color="rgba(3,6,10,1)"/>
+          </radialGradient>
+          <rect width="1920" height="1080" fill="url(#centerGlowEnd)"/>
+          <circle cx="960" cy="540" r="300" fill="none" stroke="rgba(242,165,65,0.3)" stroke-width="1" stroke-dasharray="4 8" style="animation: rotate 30s linear infinite; transform-origin: 50% 50%;"/>
+        </svg>
+      </div>
+
+      <div class="content-layer content-center">
+        <h1 class="title-xl" style="font-size: 100px !important;">谢谢聆听。<em>欢迎提问。</em></h1>
+        <p class="sub" style="font-size: 28px !important; margin-top: 40px; letter-spacing: 0.1em;">如果今天的讲座让你对一个展品产生了好奇，那这趟从沙子开始的旅程，就没有白走。</p>
+        <div style="margin-top: 80px; font-family: var(--font-mono); color: var(--text-muted); font-size: 18px; display: flex; gap: 40px;">
+          <span>电子科技大学</span>
+          <span>集成电路学院</span>
+        </div>
+      </div>
+      <aside class="notes">15分钟问答时间。欢迎提问芯片、AI与专业方向。期待在电子科技大学见到你们。</aside>
+    </section>
     
   </div>
 </div>
