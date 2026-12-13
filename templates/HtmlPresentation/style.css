@@ -156,3 +156,41 @@ p, li { font-size: clamp(24px, 1.45vw, 30px); line-height: 1.55; color: var(--in
 .reveal .slides section.thanks-page .frame {
   justify-content: center !important;
 }
+
+/* ================= 终极修复：全局版心垂直排版 ================= */
+
+/* 1. 让所有页面的 frame 恢复顶部对齐，并且撑满全高 */
+.reveal .slides section .frame {
+  justify-content: flex-start !important; 
+  height: 100% !important;
+}
+
+/* 2. 让标题和副标题有统一的底部留白 */
+.reveal .slides section .frame .headline {
+  margin-bottom: 20px !important;
+}
+
+/* 3. 核心：让 two-col（左右分栏）自动撑满剩余高度，并垂直居中 */
+.reveal .slides section .frame .two-col {
+  flex-grow: 1 !important; /* 占据剩余全部空间 */
+  align-items: center !important; /* 垂直居中 */
+  margin-top: 20px !important;
+  margin-bottom: 20px !important;
+}
+
+/* 4. 结尾页专用的居中与大字排版 */
+.reveal .slides section.thanks-page .frame {
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+.reveal .slides section.thanks-page h2 {
+  font-size: clamp(48px, 5vw, 80px) !important;
+  margin-bottom: 30px !important;
+  line-height: 1.2 !important;
+}
+.reveal .slides section.thanks-page p {
+  font-size: clamp(24px, 2vw, 32px) !important;
+  max-width: 80% !important;
+  line-height: 1.8 !important;
+}
