@@ -2,781 +2,821 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/black.css">
-    <link rel="stylesheet" href="templates/HtmlPresentation/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从沙子到AI大脑 · 前6页 × 3方案</title>
+<style>
+  :root {
+    --primary: #0B3C5D;
+    --deep: #0A1620;
+    --accent: #F2A541;
+    --paper: #F5F7F8;
+    --muted: rgba(245,247,248,.62);
+    --faint: rgba(245,247,248,.16);
+    --font-serif: "Noto Serif SC", "Songti SC", serif;
+    --font-sans: "Inter", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--deep); overflow: hidden; }
+
+  .reveal .slides section {
+    width: 1920px; height: 1080px;
+    padding: 0; overflow: hidden;
+    background: radial-gradient(1400px 900px at 78% 18%, rgba(29,106,150,.40), transparent 62%), var(--primary);
+    color: var(--paper);
+    font-family: var(--font-sans);
+  }
+
+  .grid-bg::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,247,248,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,247,248,.04) 1px, transparent 1px);
+    background-size: 96px 96px;
+    pointer-events: none;
+  }
+
+  .frame {
+    position: relative; z-index: 2;
+    height: 100%;
+    padding: 88px 120px 88px 120px;
+    display: flex; flex-direction: column;
+  }
+
+  /* 方案标识（仅调试用，正式时删） */
+  .tag {
+    position: absolute; top: 32px; right: 120px; z-index: 9;
+    font-size: 14px; letter-spacing: .18em; color: var(--accent);
+    opacity: .55; font-weight: 700;
+  }
+
+  .eyebrow {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 20px; font-weight: 600; letter-spacing: .18em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+  .eyebrow .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  .eyebrow .bar { width: 56px; height: 1px; background: var(--accent); opacity: .55; }
+
+  h1, h2 { font-family: var(--font-serif); margin: 0; font-weight: 700; line-height: 1.12; letter-spacing: -.01em; }
+  .title-xl { font-size: 108px; color: #fff; }
+  .title-xl em { font-style: normal; color: var(--accent); }
+  .sub { font-size: 28px; color: var(--muted); line-height: 1.55; margin-top: 24px; font-weight: 400; max-width: 1100px; }
+
+  /* ============ P1 封面 ============ */
+  /* A: 极简居中 */
+  .cover-a .frame { justify-content: center; align-items: flex-start; padding-top: 0; padding-bottom: 0; }
+  .cover-a .title-xl { font-size: 140px; }
+  .cover-a .hairline { width: 72px; height: 2px; background: var(--accent); margin: 48px 0 40px 0; }
+  .cover-a .meta-bar {
+    position: absolute; left: 120px; right: 120px; bottom: 88px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px;
+    border-top: 1px solid var(--faint); padding-top: 28px;
+  }
+  .cover-a .meta-bar .k { font-size: 15px; letter-spacing: .18em; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  .cover-a .meta-bar .v { font-size: 21px; color: #fff; line-height: 1.5; font-weight: 500; }
+  .cover-a .meta-bar .v small { display: block; font-size: 16px; color: var(--muted); font-weight: 400; margin-top: 4px; }
+
+  /* B: 左文右图（沙→网格渐变） */
+  .cover-b .frame { justify-content: center; }
+  .cover-b .row { display: grid; grid-template-columns: 1.15fr .85fr; gap: 80px; align-items: center; }
+  .cover-b .right-svg { width: 100%; height: 480px; }
+  .cover-b .title-xl { font-size: 110px; }
+  .cover-b .sub { font-size: 26px; max-width: 720px; }
+  .cover-b .meta-line { margin-top: 56px; font-size: 19px; color: var(--muted); letter-spacing: .04em; }
+  .cover-b .meta-line b { color: var(--accent); font-weight: 600; }
+
+  /* C: 晶格背景 + 大字 */
+  .cover-c { background: var(--deep) !important; }
+  .cover-c .lattice-bg {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cover-c .lattice-bg svg { width: 100%; height: 100%; opacity: .35; }
+  .cover-c .frame { justify-content: center; align-items: center; text-align: center; z-index: 2; }
+  .cover-c .title-xl { font-size: 150px; text-shadow: 0 4px 40px rgba(0,0,0,.5); }
+  .cover-c .hairline { width: 80px; height: 2px; background: var(--accent); margin: 44px auto 36px auto; }
+  .cover-c .sub { margin: 0 auto; font-size: 28px; }
+
+  /* ============ P2 展线回扣 ============ */
+  /* A: 纯文字 */
+  .p2-a .frame { justify-content: center; align-items: flex-start; }
+  .p2-a .big { font-family: var(--font-serif); font-size: 100px; font-weight: 700; line-height: 1.2; color: #fff; max-width: 1500px; }
+  .p2-a .big em { font-style: normal; color: var(--accent); }
+  .p2-a .tail { margin-top: 44px; font-size: 25px; color: var(--muted); }
+
+  /* B: 文字 + 展线节点 */
+  .p2-b .frame { justify-content: center; }
+  .p2-b .headline-big { font-family: var(--font-serif); font-size: 72px; font-weight: 700; line-height: 1.25; color: #fff; max-width: 1400px; }
+  .p2-b .headline-big em { font-style: normal; color: var(--accent); }
+  .p2-b .timeline { position: relative; margin-top: 120px; padding-top: 40px; }
+  .p2-b .timeline svg { width: 100%; height: 160px; display: block; }
+
+  /* C: 文字 + 展柜轮廓 */
+  .p2-c .frame { justify-content: center; }
+  .p2-c .row { display: grid; grid-template-columns: 1.05fr .95fr; gap: 80px; align-items: center; }
+  .p2-c .headline-big { font-family: var(--font-serif); font-size: 76px; font-weight: 700; line-height: 1.22; color: #fff; }
+  .p2-c .headline-big em { font-style: normal; color: var(--accent); }
+  .p2-c .tail { margin-top: 36px; font-size: 24px; color: var(--muted); }
+  .p2-c .case-svg { width: 100%; height: 460px; }
+
+  /* ============ P3 330箱 ============ */
+  /* A: 左数右文 */
+  .p3-a .frame { justify-content: center; }
+  .p3-a .row { display: grid; grid-template-columns: 1.1fr .9fr; gap: 100px; align-items: center; }
+  .p3-a .num { font-family: var(--font-serif); font-weight: 900; font-size: 240px; line-height: .92; color: var(--accent); letter-spacing: -.04em; }
+  .p3-a .num small { font-size: 100px; }
+  .p3-a .num-cap { margin-top: 20px; font-size: 23px; color: var(--muted); line-height: 1.55; max-width: 540px; }
+  .p3-a .side { font-family: var(--font-serif); font-size: 52px; line-height: 1.3; color: #fff; font-weight: 700; }
+  .p3-a .side em { font-style: normal; color: var(--accent); }
+
+  /* B: 地图弧线 */
+  .p3-b .frame { justify-content: center; }
+  .p3-b .map-svg { width: 100%; height: 560px; }
+  .p3-b .caption-row { display: flex; justify-content: space-between; margin-top: 24px; font-size: 20px; color: var(--muted); letter-spacing: .06em; }
+  .p3-b .caption-row b { color: var(--accent); font-weight: 600; }
+
+  /* C: 箱子堆叠 */
+  .p3-c .frame { justify-content: center; }
+  .p3-c .row { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
+  .p3-c .boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .p3-c .box {
+    aspect-ratio: 1; border: 2px solid var(--accent); border-radius: 4px;
+    position: relative; opacity: .85;
+  }
+  .p3-c .box::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 33%; height: 1px; background: var(--accent); opacity: .4;
+  }
+  .p3-c .box::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 66%; height: 1px; background: var(--accent); opacity: .4;
+  }
+  .p3-c .headline-side { font-family: var(--font-serif); font-size: 62px; font-weight: 700; line-height: 1.25; color: #fff; }
+  .p3-c .headline-side em { font-style: normal; color: var(--accent); }
+  .p3-c .num-side { font-family: var(--font-serif); font-weight: 900; font-size: 100px; color: var(--accent); margin-bottom: 16px; line-height: 1; }
+
+  /* ============ P4 26.3% ============ */
+  /* A: 左数右文 */
+  .p4-a .frame { justify-content: center; }
+  .p4-a .row { display: grid; grid-template-columns: 1.1fr .9fr; gap: 100px; align-items: center; }
+  .p4-a .num { font-family: var(--font-serif); font-weight: 900; font-size: 240px; line-height: .92; color: var(--accent); letter-spacing: -.04em; }
+  .p4-a .num small { font-size: 100px; }
+  .p4-a .num-cap { margin-top: 20px; font-size: 23px; color: var(--muted); line-height: 1.55; max-width: 540px; }
+  .p4-a .side { font-family: var(--font-serif); font-size: 52px; line-height: 1.3; color: #fff; font-weight: 700; }
+  .p4-a .side em { font-style: normal; color: var(--accent); }
+
+  /* B: 环形图 */
+  .p4-b .frame { justify-content: center; }
+  .p4-b .row { display: grid; grid-template-columns: .9fr 1.1fr; gap: 100px; align-items: center; }
+  .p4-b .ring { width: 100%; height: 480px; }
+  .p4-b .headline-side { font-family: var(--font-serif); font-size: 66px; font-weight: 700; line-height: 1.25; color: #fff; }
+  .p4-b .headline-side em { font-style: normal; color: var(--accent); }
+  .p4-b .tail-side { margin-top: 32px; font-size: 22px; color: var(--muted); line-height: 1.5; }
+
+  /* C: 晶格结构 */
+  .p4-c .frame { justify-content: center; }
+  .p4-c .row { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+  .p4-c .lattice { width: 100%; height: 520px; }
+  .p4-c .headline-side { font-family: var(--font-serif); font-size: 72px; font-weight: 700; line-height: 1.22; color: #fff; }
+  .p4-c .headline-side em { font-style: normal; color: var(--accent); }
+  .p4-c .tail-side { margin-top: 32px; font-size: 23px; color: var(--muted); line-height: 1.55; }
+
+  /* ============ P5 11个9 ============ */
+  /* A: 纯文字 */
+  .p5-a .frame { justify-content: center; align-items: flex-start; }
+  .p5-a .big { font-family: var(--font-serif); font-size: 100px; font-weight: 700; line-height: 1.2; color: #fff; max-width: 1500px; }
+  .p5-a .big em { font-style: normal; color: var(--accent); }
+  .p5-a .tail { margin-top: 44px; font-size: 25px; color: var(--muted); }
+
+  /* B: 11个9视觉化 */
+  .p5-b .frame { justify-content: center; }
+  .p5-b .headline { font-family: var(--font-serif); font-size: 56px; color: #fff; margin-bottom: 72px; }
+  .p5-b .headline em { font-style: normal; color: var(--accent); }
+  .p5-b .nines { display: flex; align-items: baseline; gap: 8px; flex-wrap: nowrap; }
+  .p5-b .nine { font-family: var(--font-serif); font-size: 96px; font-weight: 900; color: rgba(245,247,248,.35); line-height: 1; }
+  .p5-b .nine.last { font-size: 140px; color: var(--accent); }
+  .p5-b .tail { margin-top: 64px; font-size: 24px; color: var(--muted); max-width: 1100px; }
+
+  /* C: 对数刻度 */
+  .p5-c .frame { justify-content: center; }
+  .p5-c .headline { font-family: var(--font-serif); font-size: 64px; color: #fff; margin-bottom: 60px; }
+  .p5-c .headline em { font-style: normal; color: var(--accent); }
+  .p5-c .scale { position: relative; height: 120px; margin-top: 40px; }
+  .p5-c .scale svg { width: 100%; height: 100%; }
+
+  /* ============ P6 1420℃ ============ */
+  /* A: 左数右文 */
+  .p6-a .frame { justify-content: center; }
+  .p6-a .row { display: grid; grid-template-columns: 1.1fr .9fr; gap: 100px; align-items: center; }
+  .p6-a .num { font-family: var(--font-serif); font-weight: 900; font-size: 240px; line-height: .92; color: var(--accent); letter-spacing: -.04em; }
+  .p6-a .num small { font-size: 100px; }
+  .p6-a .num-cap { margin-top: 20px; font-size: 23px; color: var(--muted); line-height: 1.55; max-width: 540px; }
+  .p6-a .side { font-family: var(--font-serif); font-size: 52px; line-height: 1.3; color: #fff; font-weight: 700; }
+  .p6-a .side em { font-style: normal; color: var(--accent); }
+
+  /* B: 拉晶示意 */
+  .p6-b .frame { justify-content: center; }
+  .p6-b .row { display: grid; grid-template-columns: 1.1fr .9fr; gap: 100px; align-items: center; }
+  .p6-b .pull-svg { width: 100%; height: 560px; }
+  .p6-b .headline-side { font-family: var(--font-serif); font-size: 62px; font-weight: 700; line-height: 1.28; color: #fff; }
+  .p6-b .headline-side em { font-style: normal; color: var(--accent); }
+  .p6-b .num-side { font-family: var(--font-serif); font-weight: 900; font-size: 96px; color: var(--accent); line-height: 1; margin-bottom: 20px; }
+
+  /* C: 热辐射 */
+  .p6-c { background: var(--deep) !important; }
+  .p6-c .glow {
+    position: absolute; inset: 0; z-index: 1;
+    background: radial-gradient(circle at 50% 68%, rgba(242,165,65,.55) 0%, rgba(242,165,65,.12) 18%, transparent 42%);
+  }
+  .p6-c .frame { justify-content: center; align-items: center; text-align: center; z-index: 2; }
+  .p6-c .num-hero { font-family: var(--font-serif); font-weight: 900; font-size: 220px; line-height: 1; color: var(--accent); letter-spacing: -.03em; text-shadow: 0 0 80px rgba(242,165,65,.4); }
+  .p6-c .num-hero small { font-size: 100px; }
+  .p6-c .cap-hero { margin-top: 32px; font-size: 32px; color: #fff; font-family: var(--font-serif); font-weight: 700; }
+  .p6-c .sub-hero { margin-top: 24px; font-size: 22px; color: var(--muted); }
+
+  .footer-brand {
+    position: absolute; right: 120px; bottom: 56px; z-index: 3;
+    font-size: 15px; letter-spacing: .12em; color: rgba(245,247,248,.35); font-weight: 600;
+  }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
 </head>
 <body>
 <div class="reveal">
   <div class="slides">
 
-    <!-- 01 封面 -->
-    <section class="cover dark">
+    <!-- ============================================================
+         第1页 · 封面
+         ============================================================ -->
+
+    <!-- P1 方案A：极简居中 -->
+    <section class="cover-a">
+      <div class="tag">P1 · 方案A</div>
       <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>科普讲座 · 信息科技前沿<span class="bar"></span></div>
-        <div class="cover-main">
-          <h1>从沙子到<em>AI大脑</em></h1>
-          <div class="lede">一粒沙如何变成百亿个开关，又如何托起今天的人工智能</div>
-        </div>
-        <div class="cover-meta">
-          <div class="cell"><div class="k">讲者</div><div class="v">集成电路学院教师<small>电子科技大学</small></div></div>
-          <div class="cell"><div class="k">时间</div><div class="v">2025年12月16日<small>16:20-17:20</small></div></div>
-          <div class="cell"><div class="k">互动</div><div class="v">15 分钟问答<small>17:05-17:20</small></div></div>
-          <div class="cell"><div class="k">场地</div><div class="v">思贤楼报告厅<small>上海市建平中学</small></div></div>
+        <h1 class="title-xl">从沙子到<em>AI大脑</em></h1>
+        <div class="hairline"></div>
+        <p class="sub" style="font-size:32px;max-width:1100px;">一粒沙如何变成百亿个开关，又如何托起今天的人工智能</p>
+        <div class="meta-bar">
+          <div><div class="k">讲者</div><div class="v">集成电路学院教师<small>电子科技大学</small></div></div>
+          <div><div class="k">时间</div><div class="v">2025年12月16日<small>16:20–17:20</small></div></div>
+          <div><div class="k">互动</div><div class="v">15 分钟问答<small>17:05–17:20</small></div></div>
+          <div><div class="k">场地</div><div class="v">思贤楼报告厅<small>上海市建平中学</small></div></div>
         </div>
       </div>
-      <div class="footer-brand">从沙子到AI大脑</div>
-      <aside class="notes">开场问候。上个月建平三十多位同学去过成电，在六号科研楼做过实验，在博物馆走过一条展线。今天不讲“成电有多好”，讲那条展线每一步背后发生了什么。芯片是数字经济的“水电煤”，今天还要讲一件事：为什么这件事中国非得自己做不可。[4分钟]</aside>
+      <aside class="notes">开场问候。上个月建平三十多位同学去过成电，在六号科研楼做过实验，在博物馆走过一条展线。今天不讲“成电有多好”，讲那条展线每一步背后发生了什么。[4分钟]</aside>
     </section>
 
-    <!-- 02 你们走过的那条展线 -->
-    <section>
+    <!-- P1 方案B：左文右图（沙粒→网格渐变） -->
+    <section class="cover-b">
+      <div class="tag">P1 · 方案B</div>
+      <div class="frame">
+        <div class="row">
+          <div>
+            <h1 class="title-xl">从沙子到<em>AI大脑</em></h1>
+            <div style="width:64px;height:2px;background:var(--accent);margin:40px 0 32px 0;"></div>
+            <p class="sub">一粒沙如何变成百亿个开关，又如何托起今天的人工智能</p>
+            <div class="meta-line">2025.12.16 · 上海市建平中学 · <b>电子科技大学集成电路学院</b></div>
+          </div>
+          <div class="right-svg">
+            <!-- 沙粒 → 网格 渐变演化 -->
+            <svg viewBox="0 0 600 480" width="100%" height="100%">
+              <defs>
+                <linearGradient id="sandFade" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#F2A541" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#F2A541" stop-opacity="1"/>
+                </linearGradient>
+              </defs>
+              <!-- 左侧：随机沙粒 -->
+              <g opacity="0.7">
+                <circle cx="60" cy="90" r="6" fill="#F2A541" opacity="0.4"/>
+                <circle cx="110" cy="160" r="4" fill="#F2A541" opacity="0.35"/>
+                <circle cx="45" cy="220" r="7" fill="#F2A541" opacity="0.3"/>
+                <circle cx="150" cy="260" r="5" fill="#F2A541" opacity="0.4"/>
+                <circle cx="90" cy="320" r="6" fill="#F2A541" opacity="0.35"/>
+                <circle cx="30" cy="380" r="4" fill="#F2A541" opacity="0.3"/>
+                <circle cx="160" cy="410" r="5" fill="#F2A541" opacity="0.35"/>
+                <circle cx="120" cy="60" r="3" fill="#F2A541" opacity="0.3"/>
+                <circle cx="70" cy="440" r="6" fill="#F2A541" opacity="0.3"/>
+              </g>
+              <!-- 中间过渡：5x5 网格 -->
+              <g transform="translate(200,120)">
+                <g id="midGrid" fill="none" stroke="#F2A541" stroke-width="1" opacity="0.5">
+                  <rect x="0" y="0" width="40" height="40" rx="3"/>
+                  <rect x="50" y="0" width="40" height="40" rx="3"/>
+                  <rect x="100" y="0" width="40" height="40" rx="3"/>
+                  <rect x="0" y="50" width="40" height="40" rx="3"/>
+                  <rect x="50" y="50" width="40" height="40" rx="3"/>
+                  <rect x="100" y="50" width="40" height="40" rx="3"/>
+                  <rect x="0" y="100" width="40" height="40" rx="3"/>
+                  <rect x="50" y="100" width="40" height="40" rx="3"/>
+                  <rect x="100" y="100" width="40" height="40" rx="3"/>
+                </g>
+              </g>
+              <!-- 右侧：规整晶格 8x8 -->
+              <g transform="translate(370,60)" fill="#F2A541" opacity="0.85">
+                <circle cx="10" cy="10" r="3"/><circle cx="40" cy="10" r="3"/><circle cx="70" cy="10" r="3"/><circle cx="100" cy="10" r="3"/><circle cx="130" cy="10" r="3"/><circle cx="160" cy="10" r="3"/><circle cx="190" cy="10" r="3"/>
+                <circle cx="10" cy="50" r="3"/><circle cx="40" cy="50" r="3"/><circle cx="70" cy="50" r="3"/><circle cx="100" cy="50" r="3"/><circle cx="130" cy="50" r="3"/><circle cx="160" cy="50" r="3"/><circle cx="190" cy="50" r="3"/>
+                <circle cx="10" cy="90" r="3"/><circle cx="40" cy="90" r="3"/><circle cx="70" cy="90" r="3"/><circle cx="100" cy="90" r="3"/><circle cx="130" cy="90" r="3"/><circle cx="160" cy="90" r="3"/><circle cx="190" cy="90" r="3"/>
+                <circle cx="10" cy="130" r="3"/><circle cx="40" cy="130" r="3"/><circle cx="70" cy="130" r="3"/><circle cx="100" cy="130" r="3"/><circle cx="130" cy="130" r="3"/><circle cx="160" cy="130" r="3"/><circle cx="190" cy="130" r="3"/>
+                <circle cx="10" cy="170" r="3"/><circle cx="40" cy="170" r="3"/><circle cx="70" cy="170" r="3"/><circle cx="100" cy="170" r="3"/><circle cx="130" cy="170" r="3"/><circle cx="160" cy="170" r="3"/><circle cx="190" cy="170" r="3"/>
+                <circle cx="10" cy="210" r="3"/><circle cx="40" cy="210" r="3"/><circle cx="70" cy="210" r="3"/><circle cx="100" cy="210" r="3"/><circle cx="130" cy="210" r="3"/><circle cx="160" cy="210" r="3"/><circle cx="190" cy="210" r="3"/>
+                <circle cx="10" cy="250" r="3"/><circle cx="40" cy="250" r="3"/><circle cx="70" cy="250" r="3"/><circle cx="100" cy="250" r="3"/><circle cx="130" cy="250" r="3"/><circle cx="160" cy="250" r="3"/><circle cx="190" cy="250" r="3"/>
+                <circle cx="10" cy="290" r="3"/><circle cx="40" cy="290" r="3"/><circle cx="70" cy="290" r="3"/><circle cx="100" cy="290" r="3"/><circle cx="130" cy="290" r="3"/><circle cx="160" cy="290" r="3"/><circle cx="190" cy="290" r="3"/>
+                <circle cx="10" cy="330" r="3"/><circle cx="40" cy="330" r="3"/><circle cx="70" cy="330" r="3"/><circle cx="100" cy="330" r="3"/><circle cx="130" cy="330" r="3"/><circle cx="160" cy="330" r="3"/><circle cx="190" cy="330" r="3"/>
+                <circle cx="10" cy="370" r="3"/><circle cx="40" cy="370" r="3"/><circle cx="70" cy="370" r="3"/><circle cx="100" cy="370" r="3"/><circle cx="130" cy="370" r="3"/><circle cx="160" cy="370" r="3"/><circle cx="190" cy="370" r="3"/>
+              </g>
+              <!-- 箭头 -->
+              <path d="M 180 240 Q 260 240, 340 240" stroke="#F2A541" stroke-width="1" fill="none" opacity="0.5" stroke-dasharray="3 4"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">开场问候。同样内容。[4分钟]</aside>
+    </section>
+
+    <!-- P1 方案C：晶格背景 + 大字 -->
+    <section class="cover-c">
+      <div class="tag">P1 · 方案C</div>
+      <div class="lattice-bg">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="lattice" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+              <circle cx="10" cy="10" r="2" fill="#F2A541"/>
+              <circle cx="50" cy="10" r="2" fill="#F2A541"/>
+              <circle cx="90" cy="10" r="2" fill="#F2A541"/>
+              <circle cx="10" cy="50" r="2" fill="#F2A541"/>
+              <circle cx="50" cy="50" r="2" fill="#F2A541"/>
+              <circle cx="90" cy="50" r="2" fill="#F2A541"/>
+              <circle cx="10" cy="90" r="2" fill="#F2A541"/>
+              <circle cx="50" cy="90" r="2" fill="#F2A541"/>
+              <circle cx="90" cy="90" r="2" fill="#F2A541"/>
+            </pattern>
+            <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="#0A1620" stop-opacity="0.1"/>
+              <stop offset="60%" stop-color="#0A1620" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#0A1620" stop-opacity="0.95"/>
+            </radialGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#lattice)"/>
+          <rect width="1920" height="1080" fill="url(#vignette)"/>
+        </svg>
+      </div>
+      <div class="frame">
+        <h1 class="title-xl">从沙子到<em>AI大脑</em></h1>
+        <div class="hairline"></div>
+        <p class="sub">一粒沙如何变成百亿个开关，又如何托起今天的人工智能</p>
+      </div>
+      <div class="footer-brand">2025.12.16 · 上海市建平中学</div>
+      <aside class="notes">开场问候。同样内容。[4分钟]</aside>
+    </section>
+
+    <!-- ============================================================
+         第2页 · 展线回扣
+         ============================================================ -->
+
+    <!-- P2 方案A：纯文字 -->
+    <section class="p2-a grid-bg">
+      <div class="tag">P2 · 方案A</div>
       <div class="frame">
         <div class="eyebrow"><span class="dot"></span>开场 · 展线回扣<span class="bar"></span></div>
-        <h2 class="headline anim d1">你们走过的那条线</h2>
-        <p class="sub anim d2">博物馆里的展线有终点，但每一步背后都有一整套物理和工程</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>那根银灰色圆柱体，旁边写着“单晶硅”</li>
-              <li>那些像金属片、玻璃片的东西，被放在很贵的机器里</li>
-              <li>你们当时可能拍了照，也可能只是走过去看了一眼</li>
-              <li>今天听完，再回想那趟参观，会发现当时漏看了很多东西</li>
-            </ul>
-          </div>
+        <div class="big">你们走过的那条线，<br>每一步背后都有一整套<em>物理和工程</em></div>
+        <div class="tail">博物馆里的展线有终点，但每一步背后的东西没有</div>
+      </div>
+      <div class="footer-brand">开场 · 展线回扣</div>
+      <aside class="notes">回扣11月参观记忆。那根银灰色圆柱体，旁边写着“单晶硅”。那些像金属片、玻璃片的东西，放在很贵的机器里。[4分钟]</aside>
+    </section>
+
+    <!-- P2 方案B：文字 + 展线节点 -->
+    <section class="p2-b grid-bg">
+      <div class="tag">P2 · 方案B</div>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>开场 · 展线回扣<span class="bar"></span></div>
+        <div class="headline-big">你们走过的那条线，<br>每一步背后都是<em>一整套物理和工程</em></div>
+        <div class="timeline">
+          <svg viewBox="0 0 1680 160">
+            <line x1="40" y1="80" x2="1640" y2="80" stroke="#F2A541" stroke-width="1.5" opacity="0.5"/>
+            <!-- 5个节点 -->
+            <g font-family="Inter, sans-serif" font-size="16" fill="rgba(245,247,248,.7)" text-anchor="middle">
+              <circle cx="180" cy="80" r="8" fill="#F2A541"/>
+              <text x="180" y="120">矿石</text>
+              <circle cx="490" cy="80" r="8" fill="#F2A541"/>
+              <text x="490" y="120">晶圆</text>
+              <circle cx="800" cy="80" r="8" fill="#F2A541"/>
+              <text x="800" y="120">晶体管</text>
+              <circle cx="1110" cy="80" r="8" fill="#F2A541"/>
+              <text x="1110" y="120">芯片</text>
+              <circle cx="1420" cy="80" r="8" fill="#F2A541"/>
+              <text x="1420" y="120">AI大脑</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="footer-brand">开场 · 展线回扣</div>
+      <aside class="notes">回扣11月参观记忆。[4分钟]</aside>
+    </section>
+
+    <!-- P2 方案C：文字 + 展柜轮廓 -->
+    <section class="p2-c grid-bg">
+      <div class="tag">P2 · 方案C</div>
+      <div class="frame">
+        <div class="row">
           <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">展线</div><div class="cap">你们走过的那条线，为什么长那样</div></div>
-            </div>
+            <div class="eyebrow" style="margin-bottom:40px;"><span class="dot"></span>开场 · 展线回扣<span class="bar"></span></div>
+            <div class="headline-big">你们走过的那条线，<br>每一步背后都是<em>一整套物理和工程</em></div>
+            <div class="tail">博物馆里的展线有终点，但每一步背后的东西没有</div>
+          </div>
+          <div class="case-svg">
+            <!-- 展柜轮廓 + 单晶硅柱图标 -->
+            <svg viewBox="0 0 500 460" width="100%" height="100%">
+              <!-- 展柜外框 -->
+              <rect x="40" y="40" width="420" height="380" fill="none" stroke="#F2A541" stroke-width="2" opacity="0.6" rx="4"/>
+              <!-- 玻璃反光 -->
+              <path d="M 60 60 L 160 60 L 120 120 L 60 120 Z" fill="#F2A541" opacity="0.08"/>
+              <path d="M 340 60 L 440 60 L 400 120 L 340 120 Z" fill="#F2A541" opacity="0.05"/>
+              <!-- 展品：单晶硅柱 -->
+              <rect x="220" y="140" width="60" height="220" fill="#F2A541" opacity="0.85" rx="2"/>
+              <rect x="220" y="140" width="60" height="220" fill="url(#siliconShine)" opacity="0.5" rx="2"/>
+              <defs>
+                <linearGradient id="siliconShine" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#fff" stop-opacity="0.6"/>
+                  <stop offset="30%" stop-color="#fff" stop-opacity="0"/>
+                  <stop offset="70%" stop-color="#fff" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#fff" stop-opacity="0.3"/>
+                </linearGradient>
+              </defs>
+              <!-- 底座 -->
+              <rect x="200" y="360" width="100" height="12" fill="#F2A541" opacity="0.6" rx="2"/>
+              <!-- 标签 -->
+              <text x="250" y="410" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="rgba(245,247,248,.6)" letter-spacing="0.1em">单晶硅锭 · 展品</text>
+              <!-- 旁边加几个小图标暗示其他展品 -->
+              <circle cx="100" cy="300" r="14" fill="none" stroke="#F2A541" stroke-width="1.5" opacity="0.4"/>
+              <rect x="380" y="240" width="40" height="40" fill="none" stroke="#F2A541" stroke-width="1.5" opacity="0.4"/>
+              <rect x="380" y="290" width="40" height="40" fill="none" stroke="#F2A541" stroke-width="1.5" opacity="0.3"/>
+            </svg>
           </div>
         </div>
       </div>
-      <div class="footer-brand" data-subtitle="你们走过的那条线，为什么长那样">开场 · 展线回扣</div>
-      <aside class="notes">回扣11月参观记忆。不讲成电多好，讲你们漏看了什么。芯片是数字经济的“水电煤”。今天讲两件事：芯片怎么做出来的，为什么中国非得自己做不可。这两件事其实是一件事。[4分钟]</aside>
+      <div class="footer-brand">开场 · 展线回扣</div>
+      <aside class="notes">回扣11月参观记忆。[4分钟]</aside>
     </section>
 
-    <!-- 03 上海→成都330箱 -->
-    <section>
+    <!-- ============================================================
+         第3页 · 330箱仪器
+         ============================================================ -->
+
+    <!-- P3 方案A：左数右文 -->
+    <section class="p3-a grid-bg">
+      <div class="tag">P3 · 方案A</div>
       <div class="frame">
         <div class="eyebrow"><span class="dot"></span>开场 · 上海与成都<span class="bar"></span></div>
-        <h2 class="headline anim d1">330多箱仪器，从上海到成都</h2>
-        <p class="sub anim d2">芯片这件事，从一开始就是一条跨越地理的链条</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>1956年，交通大学电讯系整建制从上海搬到成都</li>
-              <li>330多箱仪器，从上海运到成都</li>
-              <li>那批仪器就是成电最早的家底之一</li>
-              <li>你们11月去成都看到的那所学校，有一部分是从上海搬过去的</li>
-              <li>不是“有合作关系”，是物理意义上的搬迁</li>
-            </ul>
+        <div class="row">
+          <div>
+            <div class="num">330<small>箱</small></div>
+            <div class="num-cap">1956年，交通大学电讯系整建制从上海搬到成都，330多箱仪器随行。</div>
+          </div>
+          <div class="side">你们11月去成都看到的那所学校，有一部分<em>是从上海搬过去的</em>。</div>
+        </div>
+      </div>
+      <div class="footer-brand">开场 · 上海与成都</div>
+      <aside class="notes">不是“有合作关系”，是物理意义上的搬迁。上海有设计、有市场，成都有制造、有研究。[3分钟]</aside>
+    </section>
+
+    <!-- P3 方案B：地图弧线 -->
+    <section class="p3-b grid-bg">
+      <div class="tag">P3 · 方案B</div>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>开场 · 上海与成都<span class="bar"></span></div>
+        <div class="map-svg">
+          <svg viewBox="0 0 1680 560" width="100%" height="100%">
+            <defs>
+              <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#F2A541" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#F2A541" stop-opacity="0.5"/>
+              </linearGradient>
+            </defs>
+            <!-- 弧线：上海 → 成都 -->
+            <path d="M 320 340 Q 840 120, 1360 340" fill="none" stroke="url(#arcGrad)" stroke-width="2.5" stroke-dasharray="6 6"/>
+            <!-- 上海 -->
+            <circle cx="320" cy="340" r="10" fill="#F2A541"/>
+            <circle cx="320" cy="340" r="22" fill="none" stroke="#F2A541" stroke-width="1.5" opacity="0.4"/>
+            <text x="320" y="400" text-anchor="middle" font-family="Inter, sans-serif" font-size="26" font-weight="700" fill="#fff" letter-spacing="0.05em">上海</text>
+            <text x="320" y="432" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="rgba(245,247,248,.55)">交通大学电讯系</text>
+            <!-- 成都 -->
+            <circle cx="1360" cy="340" r="10" fill="#F2A541"/>
+            <circle cx="1360" cy="340" r="22" fill="none" stroke="#F2A541" stroke-width="1.5" opacity="0.4"/>
+            <text x="1360" y="400" text-anchor="middle" font-family="Inter, sans-serif" font-size="26" font-weight="700" fill="#fff" letter-spacing="0.05em">成都</text>
+            <text x="1360" y="432" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="rgba(245,247,248,.55)">成都电讯工程学院</text>
+            <!-- 弧线中点标注 -->
+            <g transform="translate(840,180)">
+              <rect x="-70" y="-30" width="140" height="60" fill="#0B3C5D" stroke="#F2A541" stroke-width="1.5" rx="4"/>
+              <text x="0" y="0" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="34" font-weight="900" fill="#F2A541">330箱</text>
+              <text x="0" y="20" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="rgba(245,247,248,.6)" letter-spacing="0.1em">1956 · 西迁</text>
+            </g>
+          </svg>
+        </div>
+        <div class="caption-row">
+          <span>芯片这件事，从一开始就是一条<b>跨越地理的链条</b></span>
+          <span>上海有设计、有市场 · 成都有制造、有研究</span>
+        </div>
+      </div>
+      <div class="footer-brand">开场 · 上海与成都</div>
+      <aside class="notes">330多箱仪器从上海到成都，是物理意义上的搬迁。你们坐在建平的教室里，离这条链条并不远。[3分钟]</aside>
+    </section>
+
+    <!-- P3 方案C：箱子堆叠 -->
+    <section class="p3-c grid-bg">
+      <div class="tag">P3 · 方案C</div>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>开场 · 上海与成都<span class="bar"></span></div>
+        <div class="row">
+          <div class="boxes">
+            <!-- 生成 4x4 = 16个箱子，代表330箱的"其中一部分" -->
+            <div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div>
+            <div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div>
+            <div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div>
+            <div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div>
           </div>
           <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">330箱</div><div class="cap">1956年，交通大学电讯系西迁仪器</div></div>
-            </div>
+            <div class="num-side">330+</div>
+            <div class="headline-side">箱仪器，<br>从上海<em>搬到</em>成都。</div>
+            <p style="margin-top:32px;font-size:22px;color:var(--muted);line-height:1.55;">不是“有合作关系”，是物理意义上的搬迁。你们11月去成都看到的那所学校，有一部分是从上海搬过去的。</p>
           </div>
         </div>
       </div>
       <div class="footer-brand">开场 · 上海与成都</div>
-      <aside class="notes">讲事实，不煽情。330箱仪器是物理意义上的搬迁。上海有设计、有市场，成都有制造、有研究。你们坐在建平的教室里，离这条链条并不远。[3分钟]</aside>
+      <aside class="notes">[3分钟]</aside>
     </section>
 
-    <!-- 04 从沙子到多晶硅：26.3%、11个9 -->
-    <section>
+    <!-- ============================================================
+         第4页 · 26.3%
+         ============================================================ -->
+
+    <!-- P4 方案A：左数右文 -->
+    <section class="p4-a grid-bg">
+      <div class="tag">P4 · 方案A</div>
       <div class="frame">
         <div class="eyebrow"><span class="dot"></span>第一幕 · 从沙子开始<span class="bar"></span></div>
-        <h2 class="headline anim d1">为什么是硅</h2>
-        <p class="sub anim d2">沙子遍地都是，硅不要钱</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>硅占地壳元素的26.3%，是含量最高的固态元素</li>
-              <li>全球95%以上的半导体产品基于硅</li>
-              <li>硅最外层四个电子，跟四个邻居手拉手，形成正四面体</li>
-              <li>整个晶圆里几百亿个硅原子，全都按这个规矩排列</li>
-              <li>任何一粒灰尘落进去，拉错了一个手，整片就废了</li>
-            </ul>
+        <div class="row">
+          <div>
+            <div class="num">26.3<small>%</small></div>
+            <div class="num-cap">硅占地壳元素比例，是含量最高的固态元素。沙子遍地都是，硅不要钱。</div>
+          </div>
+          <div class="side">全球95%以上的半导体产品<em>基于硅</em>。便宜、量大、化学性质刚好合适。</div>
+        </div>
+      </div>
+      <div class="footer-brand">第一幕 · 从沙子开始</div>
+      <aside class="notes">化学挂钩：硅最外层四个电子，形成正四面体。整个晶圆里几百亿个硅原子都按这个规矩排列。[3分钟]</aside>
+    </section>
+
+    <!-- P4 方案B：环形图 -->
+    <section class="p4-b grid-bg">
+      <div class="tag">P4 · 方案B</div>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第一幕 · 从沙子开始<span class="bar"></span></div>
+        <div class="row">
+          <div class="ring">
+            <svg viewBox="0 0 400 400" width="100%" height="100%">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F2A541"/>
+                  <stop offset="100%" stop-color="#c47d2e"/>
+                </linearGradient>
+              </defs>
+              <!-- 底环 -->
+              <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(245,247,248,.12)" stroke-width="40"/>
+              <!-- 26.3% 弧：周长 2πr = 942，26.3% = 248 -->
+              <circle cx="200" cy="200" r="150" fill="none" stroke="url(#ringGrad)" stroke-width="40"
+                      stroke-dasharray="248 942" stroke-dashoffset="0" transform="rotate(-90 200 200)" stroke-linecap="round"/>
+              <!-- 中心数字 -->
+              <text x="200" y="195" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="80" font-weight="900" fill="#fff">26.3</text>
+              <text x="200" y="245" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="32" font-weight="700" fill="#F2A541">%</text>
+              <text x="200" y="290" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" fill="rgba(245,247,248,.55)" letter-spacing="0.15em">地壳元素占比</text>
+            </svg>
           </div>
           <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">26.3%</div><div class="cap">硅占地壳元素比例，含量最高的固态元素</div></div>
-            </div>
+            <div class="headline-side">硅是地壳里<em>含量最高的固态元素</em>。</div>
+            <p class="tail-side">沙子遍地都是，硅不要钱。全球95%以上的半导体产品基于硅——便宜、量大、化学性质刚好合适。</p>
           </div>
         </div>
       </div>
       <div class="footer-brand">第一幕 · 从沙子开始</div>
-      <aside class="notes">化学挂钩：硅最外层四个电子，正四面体结构。为什么是硅？便宜、量大、化学性质刚好合适。任何一粒灰尘落进去，整片就废了。[3分钟]</aside>
+      <aside class="notes">[3分钟]</aside>
     </section>
 
-    <!-- 05 无尘车间 + 11个9 -->
-    <section>
+    <!-- P4 方案C：晶格结构 -->
+    <section class="p4-c grid-bg">
+      <div class="tag">P4 · 方案C</div>
       <div class="frame">
         <div class="eyebrow"><span class="dot"></span>第一幕 · 从沙子开始<span class="bar"></span></div>
-        <h2 class="headline anim d1">十一个九</h2>
-        <p class="sub anim d2">比医院手术室干净1000倍，杂质只准有一粒芝麻</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>整个制造过程在无尘车间里进行</li>
-              <li>干净到什么程度？比医院手术室干净1000倍</li>
-              <li>从98%的冶金级硅，到99.999999999%——十一个九</li>
-              <li>如果这个教室里的空气是一个硅锭，允许存在的杂质只有你手里的一粒芝麻</li>
-            </ul>
+        <div class="row">
+          <div class="lattice">
+            <svg viewBox="0 0 500 520" width="100%" height="100%">
+              <!-- 正四面体/晶格结构：中心原子 + 4个邻居 -->
+              <defs>
+                <radialGradient id="atomGlow">
+                  <stop offset="0%" stop-color="#F2A541" stop-opacity="1"/>
+                  <stop offset="100%" stop-color="#F2A541" stop-opacity="0.3"/>
+                </radialGradient>
+              </defs>
+              <!-- 连线 -->
+              <g stroke="#F2A541" stroke-width="2" opacity="0.6">
+                <line x1="250" y1="260" x2="250" y2="100"/>
+                <line x1="250" y1="260" x2="250" y2="420"/>
+                <line x1="250" y1="260" x2="100" y2="180"/>
+                <line x1="250" y1="260" x2="400" y2="180"/>
+              </g>
+              <!-- 电子（小圆点，在连线中点偏上） -->
+              <g fill="#F2A541" opacity="0.9">
+                <circle cx="250" cy="180" r="5"/>
+                <circle cx="250" cy="340" r="5"/>
+                <circle cx="175" cy="220" r="5"/>
+                <circle cx="325" cy="220" r="5"/>
+              </g>
+              <!-- 邻居原子 -->
+              <g fill="rgba(245,247,248,.35)" stroke="#F2A541" stroke-width="1.5">
+                <circle cx="250" cy="100" r="22"/>
+                <circle cx="250" cy="420" r="22"/>
+                <circle cx="100" cy="180" r="22"/>
+                <circle cx="400" cy="180" r="22"/>
+              </g>
+              <!-- 中心原子 -->
+              <circle cx="250" cy="260" r="36" fill="url(#atomGlow)" stroke="#F2A541" stroke-width="2.5"/>
+              <text x="250" y="268" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" font-weight="700" fill="#0B3C5D">Si</text>
+              <!-- 正四面体虚线框 -->
+              <polygon points="250,100 100,180 400,180" fill="none" stroke="#F2A541" stroke-width="1" stroke-dasharray="4 4" opacity="0.3"/>
+              <polygon points="250,420 100,180 400,180" fill="none" stroke="#F2A541" stroke-width="1" stroke-dasharray="4 4" opacity="0.3"/>
+            </svg>
           </div>
           <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">11个9</div><div class="cap">十亿个里，只准有一个是错的</div></div>
-            </div>
+            <div class="headline-side">硅原子<em>最外层四个电子</em>，跟四个邻居手拉手。</div>
+            <p class="tail-side">形成正四面体。整个晶圆里几百亿个硅原子，全都按这个规矩排列。任何一粒灰尘落进去，拉错一个手，整片就废了。</p>
           </div>
         </div>
       </div>
-      <div class="footer-brand" data-subtitle="十亿个里，只准有一个是错的">第一幕 · 从沙子开始</div>
-      <aside class="notes">无尘车间：比手术室干净1000倍。11个9：如果教室空气是一个硅锭，杂质只有一粒芝麻。这是全场第一个数字冲击。[3分钟]</aside>
+      <div class="footer-brand">第一幕 · 从沙子开始</div>
+      <aside class="notes">[3分钟]</aside>
     </section>
 
-    <!-- 06 拉晶：冰糖类比 -->
-    <section>
+    <!-- ============================================================
+         第5页 · 11个9
+         ============================================================ -->
+
+    <!-- P5 方案A：纯文字 -->
+    <section class="p5-a grid-bg">
+      <div class="tag">P5 · 方案A</div>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第一幕 · 纯度<span class="bar"></span></div>
+        <div class="big">十一个九。<br>十亿个里，<em>只准有一个是错的</em>。</div>
+        <div class="tail">如果这个教室里的空气是一个硅锭，允许存在的杂质只有你手里的一粒芝麻</div>
+      </div>
+      <div class="footer-brand">第一幕 · 纯度</div>
+      <aside class="notes">从98%的冶金级硅到99.999999999%。无尘车间比医院手术室干净1000倍。[3分钟]</aside>
+    </section>
+
+    <!-- P5 方案B：11个9视觉化 -->
+    <section class="p5-b grid-bg">
+      <div class="tag">P5 · 方案B</div>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第一幕 · 纯度<span class="bar"></span></div>
+        <div class="headline">十一个九。<em>十亿个里，只准有一个是错的。</em></div>
+        <div class="nines">
+          <span class="nine">9</span><span class="nine">.</span>
+          <span class="nine">9</span><span class="nine">9</span><span class="nine">9</span><span class="nine">9</span>
+          <span class="nine">9</span><span class="nine">9</span><span class="nine">9</span><span class="nine">9</span><span class="nine">9</span>
+          <span class="nine">9</span>
+          <span class="nine last">9</span>
+        </div>
+        <p class="tail">如果这个教室里的空气是一个硅锭，允许存在的杂质只有你手里的一粒芝麻。</p>
+      </div>
+      <div class="footer-brand">第一幕 · 纯度</div>
+      <aside class="notes">[3分钟]</aside>
+    </section>
+
+    <!-- P5 方案C：对数刻度 -->
+    <section class="p5-c grid-bg">
+      <div class="tag">P5 · 方案C</div>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第一幕 · 纯度<span class="bar"></span></div>
+        <div class="headline">十一个九。<em>十亿个里，只准有一个是错的。</em></div>
+        <div class="scale">
+          <svg viewBox="0 0 1680 120" preserveAspectRatio="none">
+            <!-- 刻度线 -->
+            <line x1="40" y1="60" x2="1640" y2="60" stroke="rgba(245,247,248,.15)" stroke-width="2"/>
+            <!-- 已达成区间 -->
+            <line x1="40" y1="60" x2="1640" y2="60" stroke="#F2A541" stroke-width="3"/>
+            <!-- 刻度点 -->
+            <g fill="#F2A541">
+              <circle cx="40" cy="60" r="6"/>
+              <circle cx="440" cy="60" r="6"/>
+              <circle cx="840" cy="60" r="6"/>
+              <circle cx="1240" cy="60" r="6"/>
+              <circle cx="1640" cy="60" r="8"/>
+            </g>
+            <!-- 标注 -->
+            <g font-family="Inter, sans-serif" font-size="18" fill="rgba(245,247,248,.7)" text-anchor="middle">
+              <text x="40" y="36">98%</text>
+              <text x="40" y="98">冶金级</text>
+              <text x="440" y="36">99.9%</text>
+              <text x="440" y="98">工业级</text>
+              <text x="840" y="36">99.99%</text>
+              <text x="840" y="98">电子级</text>
+              <text x="1240" y="36">99.9999%</text>
+              <text x="1240" y="98">高纯</text>
+              <text x="1640" y="36" font-size="22" font-weight="700" fill="#F2A541">11个9</text>
+              <text x="1640" y="98" font-size="16" fill="#F2A541">99.999999999%</text>
+            </g>
+          </svg>
+        </div>
+        <p class="tail" style="margin-top:40px;font-size:24px;color:var(--muted);max-width:1200px;">如果这个教室里的空气是一个硅锭，允许存在的杂质只有你手里的一粒芝麻。</p>
+      </div>
+      <div class="footer-brand">第一幕 · 纯度</div>
+      <aside class="notes">[3分钟]</aside>
+    </section>
+
+    <!-- ============================================================
+         第6页 · 1420℃
+         ============================================================ -->
+
+    <!-- P6 方案A：左数右文 -->
+    <section class="p6-a grid-bg">
+      <div class="tag">P6 · 方案A</div>
       <div class="frame">
         <div class="eyebrow"><span class="dot"></span>第一幕 · 拉晶<span class="bar"></span></div>
-        <h2 class="headline anim d1">转着圈往上提</h2>
-        <p class="sub anim d2">像一大块透明冰糖，只不过原子排列整齐</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>多晶硅扔进炉子，加热到一千四百多度，化成液态</li>
-              <li>一根细细的籽晶，直径大概半厘米，浸进去</li>
-              <li>慢慢地、转着圈往上提</li>
-              <li>液态硅跟着籽晶的晶格方向，一层一层凝固</li>
-              <li>拉出来一根圆柱，就是单晶硅锭</li>
-            </ul>
+        <div class="row">
+          <div>
+            <div class="num">1420<small>℃</small></div>
+            <div class="num-cap">多晶硅熔化成液态，一根直径半厘米的籽晶浸进去，转着圈往上提。</div>
+          </div>
+          <div class="side">像一大块<em>透明冰糖</em>，只不过这个“冰糖”是原子排列整齐的。</div>
+        </div>
+      </div>
+      <div class="footer-brand">第一幕 · 拉晶</div>
+      <aside class="notes">用手做“转着圈往上提”的动作。液态硅跟着籽晶晶格方向一层层凝固，拉出来就是单晶硅锭。[3分钟]</aside>
+    </section>
+
+    <!-- P6 方案B：拉晶示意 -->
+    <section class="p6-b grid-bg">
+      <div class="tag">P6 · 方案B</div>
+      <div class="frame">
+        <div class="eyebrow"><span class="dot"></span>第一幕 · 拉晶<span class="bar"></span></div>
+        <div class="row">
+          <div class="pull-svg">
+            <svg viewBox="0 0 500 560" width="100%" height="100%">
+              <defs>
+                <linearGradient id="meltGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F2A541" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#c47d2e" stop-opacity="0.7"/>
+                </linearGradient>
+                <linearGradient id="ingotGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="rgba(245,247,248,.4)"/>
+                  <stop offset="30%" stop-color="rgba(245,247,248,.85)"/>
+                  <stop offset="70%" stop-color="rgba(245,247,248,.85)"/>
+                  <stop offset="100%" stop-color="rgba(245,247,248,.4)"/>
+                </linearGradient>
+              </defs>
+              <!-- 坩埚 -->
+              <path d="M 130 400 L 130 500 Q 130 520, 150 520 L 350 520 Q 370 520, 370 500 L 370 400 Z" fill="none" stroke="#F2A541" stroke-width="2.5"/>
+              <!-- 熔液 -->
+              <path d="M 140 400 L 140 500 Q 140 510, 150 510 L 350 510 Q 360 510, 360 500 L 360 400 Z" fill="url(#meltGrad)" opacity="0.7"/>
+              <!-- 液面高光 -->
+              <ellipse cx="250" cy="400" rx="110" ry="12" fill="#F2A541" opacity="0.95"/>
+              <!-- 正在拉出的圆柱（圆柱形） -->
+              <rect x="230" y="60" width="40" height="340" fill="url(#ingotGrad)"/>
+              <ellipse cx="250" cy="60" rx="20" ry="6" fill="rgba(245,247,248,.95)"/>
+              <!-- 籽晶（顶部细杆） -->
+              <rect x="244" y="20" width="12" height="42" fill="#F2A541"/>
+              <text x="270" y="42" font-family="Inter, sans-serif" font-size="14" fill="#F2A541" letter-spacing="0.1em">籽晶</text>
+              <!-- 提拉方向箭头 -->
+              <g stroke="#F2A541" stroke-width="2" fill="none" opacity="0.7">
+                <line x1="420" y1="300" x2="420" y2="160"/>
+                <polyline points="412,172 420,156 428,172"/>
+              </g>
+              <text x="435" y="240" font-family="Inter, sans-serif" font-size="15" fill="#F2A541">提拉</text>
+              <!-- 温度标注 -->
+              <text x="250" y="560" text-anchor="middle" font-family="Noto Serif SC, serif" font-size="36" font-weight="900" fill="#F2A541">1420℃</text>
+            </svg>
           </div>
           <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">1420℃</div><div class="cap">硅的工艺温度，转着圈往上提</div></div>
-            </div>
+            <div class="num-side">1420℃</div>
+            <div class="headline-side">多晶硅熔化，<br>籽晶浸入，<em>转着圈往上提</em>。</div>
+            <p style="margin-top:28px;font-size:22px;color:var(--muted);line-height:1.55;">像一大块透明冰糖，只不过这个“冰糖”是原子排列整齐的。</p>
           </div>
         </div>
       </div>
       <div class="footer-brand">第一幕 · 拉晶</div>
-      <aside class="notes">用手做“转着圈往上提”的动作。像一大块透明冰糖，只不过这个“冰糖”是原子排列整齐的。[3分钟]</aside>
+      <aside class="notes">[3分钟]</aside>
     </section>
 
-    <!-- 07 CMP + 12英寸 -->
-    <section>
+    <!-- P6 方案C：热辐射 -->
+    <section class="p6-c">
+      <div class="tag">P6 · 方案C</div>
+      <div class="glow"></div>
       <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第一幕 · 晶圆<span class="bar"></span></div>
-        <h2 class="headline anim d1">比镜子还平</h2>
-        <p class="sub anim d2">CMP化学机械抛光，误差不超过头发丝的百分之一</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>硅锭切成薄片，然后抛光——不是拿布擦</li>
-              <li>叫CMP，化学机械抛光，打磨到纳米级平整</li>
-              <li>误差不超过头发丝的百分之一</li>
-              <li>6英寸、8英寸做功率器件、特种芯片</li>
-              <li>12英寸，300毫米，是先进制程的主战场</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">300mm</div><div class="cap">12英寸晶圆，CPU、GPU、AI芯片的主战场</div></div>
-            </div>
-          </div>
-        </div>
+        <div class="num-hero">1420<small>℃</small></div>
+        <div class="cap-hero">多晶硅熔化成液态，籽晶转着圈往上提</div>
+        <p class="sub-hero">像一大块透明冰糖，只不过这个“冰糖”是原子排列整齐的。</p>
       </div>
-      <div class="footer-brand">第一幕 · 晶圆</div>
-      <aside class="notes">CMP：不是拿布擦，是化学机械抛光，误差不超过头发丝百分之一。12英寸是先进制程主战场。[3分钟]</aside>
-    </section>
-
-    <!-- 08 光刻：光电效应 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第二幕 · 光刻<span class="bar"></span></div>
-        <h2 class="headline anim d1">用光电效应“画电路图”</h2>
-        <p class="sub anim d2">光打到的地方，化学键断了；没打到的地方，保持原样</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>物理课学过光电效应：光子能量大于某个值，才能把电子打出来</li>
-              <li>光刻机用极紫外光，波长13.5纳米</li>
-              <li>光打到的地方，化学键断了；没打到的地方，保持原样</li>
-              <li>就这么简单。也这么难</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">13.5nm</div><div class="cap">EUV极紫外光波长</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand">第二幕 · 光刻</div>
-      <aside class="notes">物理挂钩：光电效应。光刻机用13.5纳米极紫外光，本质上就是用光电效应“画电路图”。就这么简单，也这么难。[3分钟]</aside>
-    </section>
-
-    <!-- 09 手电筒透剪纸 + 十万个零件 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第二幕 · 光刻<span class="bar"></span></div>
-        <h2 class="headline anim d1">用光把图案“印”到晶圆上</h2>
-        <p class="sub anim d2">像手电筒透过剪纸照在墙上，影子就是电路的雏形</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>光刻机做的事，就是用手电筒透过剪纸照在墙上</li>
-              <li>“剪纸”是掩膜版，“墙”是涂了光刻胶的晶圆</li>
-              <li>图案的精度是纳米级</li>
-              <li>EUV光刻机，全世界只有一家公司能造</li>
-              <li>一台机器十万个零件，来自几十个国家的几千家供应商</li>
-              <li>关键环节被切断，整条线就停</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">10万</div><div class="cap">一台EUV光刻机的零件数量</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand" data-subtitle="十万个零件，关键环节断了，整条线就停">第二幕 · 光刻</div>
-      <aside class="notes">手电筒透剪纸：掩膜版是剪纸，晶圆是墙，图案精度纳米级。EUV十万个零件，关键环节断了整条线就停。[3分钟]</aside>
-    </section>
-
-    <!-- 10 买不到 + 比病毒还小 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第二幕 · 光刻<span class="bar"></span></div>
-        <h2 class="headline anim d1">拿着钱，人家不卖</h2>
-        <p class="sub anim d2">不做，就真没有</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>贵还不是最要命的，最要命的是你拿着钱，人家不卖</li>
-              <li>几年前，中国一家芯片制造企业向ASML订了一台EUV，到今天也没有到货</li>
-              <li>7纳米之后的工艺，没有这台机器，就做不了</li>
-              <li>所以中国必须自己做。做不做得出来是另一回事，但不做……就真没有</li>
-              <li>最小的电路比病毒还小，几纳米，相当于在一根头发丝上刻1000个字母</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">7nm</div><div class="cap">没有EUV，7纳米之后的工艺做不了</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand">第二幕 · 光刻</div>
-      <aside class="notes">思政点：买不到。不说“外国坏”，说产业链事实。“不做，就真没有”是产业逻辑，不是情绪。比病毒还小，头发丝上刻1000个字母。[3分钟]</aside>
-    </section>
-
-    <!-- 11 五步工序链条 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第二幕 · 工序<span class="bar"></span></div>
-        <h2 class="headline anim d1">光刻只是其中一步</h2>
-        <p class="sub anim d2">一次完整循环，五步走完才算一层</p>
-        <div class="steps anim d3">
-          <div class="step-card"><div class="idx">01</div><h3>沉积</h3><p>在晶圆上铺一层薄膜</p></div>
-          <div class="step-card"><div class="idx">02</div><h3>光刻</h3><p>把图案印上去</p></div>
-          <div class="step-card"><div class="idx">03</div><h3>刻蚀</h3><p>把不要的部分削掉</p></div>
-          <div class="step-card"><div class="idx">04</div><h3>离子注入</h3><p>改变导电性</p></div>
-          <div class="step-card"><div class="idx">05</div><h3>金属化</h3><p>把晶体管连起来</p></div>
-        </div>
-      </div>
-      <div class="footer-brand" data-subtitle="光刻决定能做多细，整条循环决定能不能做出来">第二幕 · 工序</div>
-      <aside class="notes">五步走完才算一层，然后重复几十次。光刻决定能做多细，整条循环决定能不能做出来。[2分钟]</aside>
-    </section>
-
-    <!-- 12 配角材料 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第二幕 · 材料<span class="bar"></span></div>
-        <h2 class="headline anim d1">硅是主角，配角决定戏能不能演</h2>
-        <p class="sub anim d2">光刻胶、电子特气、溅射靶材，缺一不可</p>
-        <div class="steps anim d3">
-          <div class="step-card"><div class="idx">01</div><h3>光刻胶</h3><p>感光胶卷，光打上去图案就印下来</p></div>
-          <div class="step-card"><div class="idx">02</div><h3>电子特气</h3><p>纯度极高，一点点杂质整片报废</p></div>
-          <div class="step-card"><div class="idx">03</div><h3>溅射靶材</h3><p>金属导线靠它一层层沉积</p></div>
-        </div>
-      </div>
-      <div class="footer-brand" data-subtitle="硅是主角，配角决定戏能不能演">第二幕 · 材料</div>
-      <aside class="notes">硅是地基，但光有地基盖不了楼。三类配角材料，少了任何一个芯片就造不出来。[3分钟]</aside>
-    </section>
-
-    <!-- 13 设计验证 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第二幕 · 设计<span class="bar"></span></div>
-        <h2 class="headline anim d1">设计不是画图</h2>
-        <p class="sub anim d2">功能覆盖率95%，时钟偏移不超过50皮秒</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>在造之前，要先设计。设计不是画个图</li>
-              <li>功能覆盖率要到95%以上——各种可能的情况都要测到</li>
-              <li>时钟偏移不能超过50皮秒</li>
-              <li>50皮秒是什么概念？光在50皮秒里只能走1.5厘米</li>
-              <li>芯片里信号跑得比光还“赶时间”</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">50ps</div><div class="cap">时钟偏移上限，光在50皮秒里只走1.5厘米</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand" data-subtitle="设计错了，造得再好也没用">第二幕 · 设计</div>
-      <aside class="notes">设计不是画图。功能覆盖率95%，时钟偏移50皮秒。光在50皮秒里只走1.5厘米。造不出来是难，设计错了也是难。[3分钟]</aside>
-    </section>
-
-    <!-- 14 晶体管：MOS开关 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第二幕 · 晶体管<span class="bar"></span></div>
-        <h2 class="headline anim d1">晶体管不是机械开关，是电控阀门</h2>
-        <p class="sub anim d2">磷多一个电子，硼少一个电子，就这么简单</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>磷多一个电子，硼少一个电子，N型和P型拼在一起就是MOS管</li>
-              <li>栅极相当于开关按钮：加高电压沟道形成，加低电压电流断了</li>
-              <li>高电压是1，低电压是0。就这么简单</li>
-              <li>MOS管开关一次，能量微乎其微</li>
-              <li>但几百亿个开关，每秒开关几十亿次，就是一颗芯片的功耗</li>
-              <li>这就是你手机打游戏发烫的原因</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">百亿级</div><div class="cap">一颗芯片里的开关数量，每个每秒开关几十亿次</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand" data-subtitle="几百亿个开关，每个都在发热">第二幕 · 晶体管</div>
-      <aside class="notes">MOS管是电控阀门，不是机械开关。磷多一个电子，硼少一个电子。几百亿个开关每秒几十亿次，就是功耗，就是发烫。[3分钟]</aside>
-    </section>
-
-    <!-- 15 逻辑门 + 红石类比 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第二幕 · 逻辑门<span class="bar"></span></div>
-        <h2 class="headline anim d1">你搭过的红石电路，就是逻辑门</h2>
-        <p class="sub anim d2">红石火把是非门，串联是与门，并联是或门</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>有没有人玩《我的世界》？搭过红石电路的，其实已经做过这件事</li>
-              <li>红石火把就是一个非门：通上电它反而灭了，断了电它亮</li>
-              <li>两个拉杆串联，都拉下来灯才亮，那就是与门</li>
-              <li>并在一起，拉哪个都亮，那就是或门</li>
-              <li>红石信号只有有或没有，跟芯片里的高电压低电压一模一样</li>
-              <li>异或门加与门就是一位加法器，64个连起来就是64位加法电路</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">红石</div><div class="cap">游戏里搭过的电路，和CPU里几百亿个晶体管逻辑上是同一件事</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand">第二幕 · 逻辑门</div>
-      <aside class="notes">红石类比：只讲三个映射——火把=非门，串联=与门，并联=或门。游戏里红石线传15格衰减，芯片里是纳米级，快了几十亿倍。不展开红石细节。[3分钟]</aside>
-    </section>
-
-    <!-- 16 互动：算得快vs不烧掉 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第二幕 · 互动<span class="bar"></span></div>
-        <h2 class="headline anim d1">算得越快，越烫</h2>
-        <p class="sub anim d2">手机打游戏烫不烫？那是算不过来，还是散热不行？</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>手机打游戏烫不烫？烫吧</li>
-              <li>那是算不过来，还是散热不行？其实都有一点</li>
-              <li>如果一块芯片只会算，完全不管省电，AI能跑多久？跑不了多久</li>
-              <li>发热到一定程度，芯片降频，算力直接掉下来</li>
-              <li>让电流高效地进去、高效地出来，别变成热</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">暖手宝</div><div class="cap">没有功率器件，所有算得快的东西都是暖手宝</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand">第二幕 · 互动</div>
-      <aside class="notes">自问自答式互动，不要求举手。如果现场气氛好，真问一句“烫不烫”，等两秒。引出功率器件。[2分钟]</aside>
-    </section>
-
-    <!-- 17 陈星弼 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第二幕 · 一个人<span class="bar"></span></div>
-        <h2 class="headline anim d1">敬业中学1947届，后来在成都让芯片不烧掉</h2>
-        <p class="sub anim d2">“一辈子要做傻瓜。”意思不是真傻，是老实做学问，不抄近路</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>陈星弼，上海人，1931年出生在上海</li>
-              <li>抗战胜利后读敬业中学，物理老师居小石当众表扬他“有特别的做法”</li>
-              <li>老师还说了一句话，他记了一辈子：“一辈子要做傻瓜”</li>
-              <li>1947年同济大学电机系，1952年毕业</li>
-              <li>1956年到成电，选了半导体这个当时基本没人知道怎么做的方向</li>
-              <li>他后来做的功率半导体，今天是中国有相对完整产业链的方向之一</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">1947</div><div class="cap">敬业中学毕业，后来在成都做了一辈子功率半导体</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand" data-subtitle="敬业中学1947届，后来在成都让芯片不烧掉">第二幕 · 一个人</div>
-      <aside class="notes">陈星弼和建平学生的连接：上海人，敬业中学。老师的话“一辈子要做傻瓜”。1956年半导体基本没人知道怎么做，他选了，因为国家需要有人做。不是让你们仰望他，他坐在敬业中学教室里时也不知道自己以后会去成都。[2分钟]</aside>
-    </section>
-
-    <!-- 18 神经网络：单卡装不下 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第三幕 · AI大脑<span class="bar"></span></div>
-        <h2 class="headline anim d1">单张卡装不下一个模型</h2>
-        <p class="sub anim d2">不是“算力不够”，是“内存不够”</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>神经网络拆开来看极其简单：一层层数字，用权重连起来，乘加、乘加、再乘加</li>
-              <li>一个千亿参数的大模型，光是把权重存下来，需要几百GB内存</li>
-              <li>而一块H100的显存是80GB</li>
-              <li>单张卡装不下一个模型</li>
-              <li>这不是算力不够，是内存不够</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">80GB</div><div class="cap">H100显存，装不下几百GB的千亿参数模型</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand">第三幕 · AI大脑</div>
-      <aside class="notes">神经网络就是乘法和加法。千亿参数模型权重几百GB，H100显存80GB，单卡装不下。不是算力不够，是内存不够。[3分钟]</aside>
-    </section>
-
-    <!-- 19 存储墙 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第三幕 · AI大脑<span class="bar"></span></div>
-        <h2 class="headline anim d1">存储墙</h2>
-        <p class="sub anim d2">做AI芯片的人，大部分时间不是在优化计算，是在优化搬运</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>传统计算机架构叫冯·诺依曼架构，存储和计算是分开的</li>
-              <li>计算单元的速度提升得比存储快得多</li>
-              <li>GPU一瞬间就把数据算完了，然后只能闲着，等下一批数据从显存搬过来</li>
-              <li>这个瓶颈有个名字，叫存储墙</li>
-              <li>做AI芯片的人，大部分时间不是在优化计算，是在优化搬运</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">存储墙</div><div class="cap">计算等数据，不是数据等计算</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand">第三幕 · AI大脑</div>
-      <aside class="notes">存储墙：冯·诺依曼架构存储和计算分开。计算比存储快得多，GPU算完只能等数据。优化搬运比优化计算更重要。[3分钟]</aside>
-    </section>
-
-    <!-- 20 训练内存 + 精度武器 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第三幕 · AI大脑<span class="bar"></span></div>
-        <h2 class="headline anim d1">精度是芯片设计师最大的武器</h2>
-        <p class="sub anim d2">AI的聪明不靠精度，靠规模</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>训练的内存需求是推理的几十倍，反向传播要保存每一层的中间结果</li>
-              <li>如果每个数字用32位浮点数表示，算力密度就上不去</li>
-              <li>把精度降到8位，同样的芯片面积能塞进四倍的计算单元</li>
-              <li>降到4位，还能再翻倍。英伟达B200的FP4算力是FP32的112倍</li>
-              <li>化学课学过有效数字：AI到底需要几位有效数字？答案是8位，甚至4位</li>
-              <li>神经网络本身是容错的——错一点点，猫还是猫</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">112×</div><div class="cap">B200的FP4算力是FP32的112倍</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand" data-subtitle="AI的聪明不靠精度，靠规模">第三幕 · AI大脑</div>
-      <aside class="notes">训练内存是推理几十倍，要保存中间结果。精度是武器：FP32→FP8→FP4，B200的FP4是FP32的112倍。化学有效数字：AI不需要32位，8位甚至4位就够。[3分钟]</aside>
-    </section>
-
-    <!-- 21 训练vs推理 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第三幕 · AI大脑<span class="bar"></span></div>
-        <h2 class="headline anim d1">两个物种</h2>
-        <p class="sub anim d2">训练芯片和推理芯片，目标完全不同</p>
-        <div class="steps anim d3">
-          <div class="step-card"><div class="idx">01</div><h3>训练芯片</h3><p>最快跑完一次训练，大内存、高互联带宽、可接受高功耗</p></div>
-          <div class="step-card"><div class="idx">02</div><h3>推理芯片</h3><p>最便宜地服务一个用户，低延迟、高每瓦吞吐</p></div>
-          <div class="step-card"><div class="idx">03</div><h3>分裂</h3><p>谷歌TPU拆成训练版和推理版，华为昇腾950分两阶段</p></div>
-        </div>
-      </div>
-      <div class="footer-brand">第三幕 · AI大脑</div>
-      <aside class="notes">AI芯片分成两个物种：训练和推理。谷歌TPU拆分，华为昇腾950分两阶段，OpenAI推理芯片700W对英伟达1400W，交互吞吐100倍。[3分钟]</aside>
-    </section>
-
-    <!-- 22 没有最好的AI芯片 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第三幕 · AI大脑<span class="bar"></span></div>
-        <h2 class="headline anim d1">没有最好的AI芯片，只有最适合的</h2>
-        <p class="sub anim d2">不是它“更会算”，是它只做一件事，把用不上的电路全砍了</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>OpenAI自己做了一颗推理芯片，700W功耗，交互吞吐是英伟达旗舰1400W芯片的100倍以上</li>
-              <li>不是它更会算，是它只做推理这一件事</li>
-              <li>把所有训练用的电路全砍了</li>
-              <li>没有一个“最好的AI芯片”，只有“最适合某个AI时刻的芯片”</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">100×</div><div class="cap">700W推理芯片对1400W旗舰的交互吞吐倍数</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand" data-subtitle="没有最好的AI芯片，只有最适合的">第三幕 · AI大脑</div>
-      <aside class="notes">OpenAI推理芯片700W对1400W，交互吞吐100倍。不是更会算，是只做一件事。没有最好的AI芯片，只有最适合某个AI时刻的芯片。[3分钟]</aside>
-    </section>
-
-    <!-- 23 陈星弼回扣：每瓦性能 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第三幕 · 回扣<span class="bar"></span></div>
-        <h2 class="headline anim d1">每瓦性能，背后是一辈子的事</h2>
-        <p class="sub anim d2">功率半导体不帮你算矩阵乘法，它让电流不在路上变成热</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>刚才说的每瓦性能，背后有一群人做了一辈子的事，叫功率半导体</li>
-              <li>成电的陈星弼，上海敬业中学1947届，后来在成电做了一辈子这件事</li>
-              <li>功率半导体不帮你算矩阵乘法</li>
-              <li>它做的是让电流高效地进去、高效地出来，不在路上变成热</li>
-              <li>AI芯片算力越高，电流越大，这件事越难</li>
-              <li>没有它，所有算得快都是暖手宝</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">每瓦</div><div class="cap">算力越高，每瓦性能越难，功率半导体越重要</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand">第三幕 · 回扣</div>
-      <aside class="notes">陈星弼回扣：每瓦性能背后是功率半导体。他不算矩阵乘法，他让电流不变成热。算力越高，这件事越难。[2分钟]</aside>
-    </section>
-
-    <!-- 24 三维集成 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第四幕 · 封装<span class="bar"></span></div>
-        <h2 class="headline anim d1">让分裂的芯片长回去</h2>
-        <p class="sub anim d2">封装从“连接件”变成了“架构的一部分”</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>训练芯片和推理芯片分裂了，但物理上它们还得在一起工作</li>
-              <li>传统做法是把芯片平铺，用中介层连起来</li>
-              <li>新方案是把存储芯片直接垂直堆叠在逻辑芯片顶部，取消中介层</li>
-              <li>距离短了，功耗降了，带宽上去了</li>
-              <li>封装这件事，从连接件变成了架构的一部分</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">垂直</div><div class="cap">平面快到头了，开始往天上盖楼</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand">第四幕 · 封装</div>
-      <aside class="notes">训练和推理分裂，但物理上要在一起工作。封装从连接件变成架构的一部分。垂直堆叠，距离短、功耗降、带宽上去。[2分钟]</aside>
-    </section>
-
-    <!-- 25 成电封装平台 + 非制程依赖 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第四幕 · 封装<span class="bar"></span></div>
-        <h2 class="headline anim d1">非制程依赖的路径</h2>
-        <p class="sub anim d2">这条路不一定走得通，但必须有人走</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>成电集成电路学院的先进封装与系统集成中试平台，2025年通线，面向全社会开放</li>
-              <li>你们11月参观时路过的那栋楼，里面做的事，是国家在芯片领域探索非制程依赖路径的尝试之一</li>
-              <li>既然最先进的制程暂时受限，那就用先进封装把成熟制程的芯片拼出更高的系统性能</li>
-              <li>这条路不一定走得通，但必须有人走</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">2025</div><div class="cap">先进封装与系统集成中试平台通线</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand" data-subtitle="最先进制程受限，就用封装拼出系统性能">第四幕 · 封装</div>
-      <aside class="notes">成电封装平台2025年通线。非制程依赖路径：制程受限，用先进封装把成熟制程拼出系统性能。不一定走得通，但必须有人走。[2分钟]</aside>
-    </section>
-
-    <!-- 26 封装：减薄、CP/FT -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第四幕 · 封装<span class="bar"></span></div>
-        <h2 class="headline anim d1">一颗芯片，要过两道测试关</h2>
-        <p class="sub anim d2">减薄到一张纸的厚度，CP测试和FT测试</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>封装不只是穿个壳子</li>
-              <li>封装之前，晶圆要先减薄，从几百微米磨到50到100微米，大概一张纸的厚度</li>
-              <li>为什么要磨这么薄？芯片要放进手机、放进服务器，太厚了装不进去，散热也差</li>
-              <li>晶圆切之前先测一遍，叫CP测试，把坏的芯片标记出来，免得封装完了才发现白花钱</li>
-              <li>封装完了再测一遍，叫FT测试，功能、功耗、可靠性都要过</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">2道</div><div class="cap">CP测试和FT测试，一颗芯片从晶圆到成品要过两道关</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand" data-subtitle="一颗芯片，要过两道测试关">第四幕 · 封装</div>
-      <aside class="notes">封装不只是穿壳子。减薄到50-100微米，一张纸厚度。CP测试在切割前，FT测试在封装后。两道测试关。[3分钟]</aside>
-    </section>
-
-    <!-- 27 上千道工序 -->
-    <section>
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>第四幕 · 全链<span class="bar"></span></div>
-        <h2 class="headline anim d1">上百种设备，数千种材料</h2>
-        <p class="sub anim d2">任何一步失误，全盘报废</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>从沙子到芯片，要跨越数月</li>
-              <li>涉及上百种设备、数千种材料</li>
-              <li>任何一步失误，全盘报废</li>
-              <li>你们在博物馆看到的那颗芯片，背后是这么长的一条链</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">数月</div><div class="cap">从沙子到芯片，跨越数月，上千道工序</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand">第四幕 · 全链</div>
-      <aside class="notes">从沙子到芯片，数月，上百种设备，数千种材料。任何一步失误全盘报废。博物馆看到的那颗芯片，背后是这么长的一条链。[1分钟]</aside>
-    </section>
-
-    <!-- 28 收束：展线没有终点 -->
-    <section class="dark">
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>收束 · 展线没有终点<span class="bar"></span></div>
-        <h2 class="headline anim d1">那条线没有终点</h2>
-        <p class="sub anim d2">你们看到的是过去七十年的答案，接下来那条线往哪走，是你们要回答的问题</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>回到你们11月看到的那条博物馆展线</li>
-              <li>从矿石到晶圆，从晶体管到芯片，那条线在博物馆里有一个终点</li>
-              <li>但在现实中，那条线没有终点</li>
-              <li>硅的性能边界已经看得见了，三维集成在发生，新材料在找，AI开始参与设计芯片</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">没有终点</div><div class="cap">展线有终点，现实没有</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand">收束 · 展线没有终点</div>
-      <aside class="notes">回扣展线。展线有终点，现实没有终点。接下来那条线往哪走，是你们要回答的问题。[2分钟]</aside>
-    </section>
-
-    <!-- 29 收束：不抄近路 -->
-    <section class="dark">
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>收束 · 做一件值得做的事<span class="bar"></span></div>
-        <h2 class="headline anim d1">做一件值得做的事，不抄近路</h2>
-        <p class="sub anim d2">这是陈星弼的老师说的“一辈子要做傻瓜”的另一个版本</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>我不是说你们每个人都应该去造芯片</li>
-              <li>你们建平的校训里有一句“追求卓越”</li>
-              <li>追求卓越的意思不是考高分</li>
-              <li>是在有一天你面对一个难题的时候，你知道有人曾经面对过更难的题，而且他们没有绕过去</li>
-              <li>陈星弼在敬业中学被老师表扬的时候，不知道什么叫芯片</li>
-              <li>你们现在也不知道自己以后会做什么</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">不抄近路</div><div class="cap">做一件值得做的事</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand" data-subtitle="一个问题就够了">收束 · 做一件值得做的事</div>
-      <aside class="notes">不说每个人都要造芯片。建平校训追求卓越，不是考高分，是面对难题时不绕过去。陈星弼不知道什么叫芯片，你们也不知道以后做什么。做一件值得做的事，不抄近路。那趟去成都的火车上，你们可能只是觉得大学好大。今天之后，再想起那趟参观，能想起其中一个展品背后的一个问题。一个问题就够了。[3分钟]</aside>
-    </section>
-
-    <!-- 30 谢谢 -->
-    <section class="thanks-page dark">
-      <div class="frame">
-        <div class="eyebrow"><span class="dot"></span>谢谢聆听<span class="bar"></span></div>
-        <h2 class="headline anim d1">谢谢聆听，欢迎交流</h2>
-        <p class="sub anim d2">电子科技大学集成电路学院</p>
-        <div class="two-col anim d3">
-          <div class="body">
-            <ul>
-              <li>15分钟问答时间</li>
-              <li>欢迎提问芯片、AI与专业方向</li>
-              <li>期待在电子科技大学见到你</li>
-            </ul>
-          </div>
-          <div>
-            <div class="stat-row">
-              <div class="stat"><div class="bignum">成都</div><div class="cap">电子科技大学，等你来探索</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer-brand">电子科技大学集成电路学院 · 科普讲座</div>
-      <aside class="notes">口头带出落点：如果今天讲的芯片和AI让你觉得有意思，电子科技大学在成都，集成电路是它的一个方向。但它还有通信、计算机、人工智能、光电、甚至“人工智能+金融”这样的交叉方向。总有一个入口适合你。[15秒+问答]</aside>
+      <div class="footer-brand">第一幕 · 拉晶</div>
+      <aside class="notes">[3分钟]</aside>
     </section>
 
   </div>
@@ -785,32 +825,10 @@
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
 <script>
   Reveal.initialize({
-    hash: true, slideNumber: true, progress: true, controls: true,
+    hash: true, slideNumber: false, progress: true, controls: false,
     transition: 'fade', center: false, width: 1920, height: 1080,
-    margin: 0.04, minScale: 0.2, maxScale: 2.0
+    margin: 0, minScale: 0.2, maxScale: 2.0
   });
-
-  // 字幕：读取当前页 footer-brand 的 data-subtitle，写入并淡入
-  (function () {
-    function showSubtitle() {
-      var current = document.querySelector('.slides section.present');
-      if (!current) return;
-      var footer = current.querySelector('.footer-brand');
-      if (!footer) return;
-      var text = footer.getAttribute('data-subtitle');
-      if (!text) return;
-      // 只在有 data-subtitle 的页显示字幕，暂时替换 footer 文字
-      footer.textContent = text;
-      footer.style.transition = 'opacity .6s ease';
-      footer.style.opacity = '1';
-      setTimeout(function () {
-        footer.style.opacity = '0';
-      }, 4000);
-    }
-    Reveal.on('ready', showSubtitle);
-    Reveal.on('slidechanged', showSubtitle);
-  })();
 </script>
-
 </body>
 </html>
