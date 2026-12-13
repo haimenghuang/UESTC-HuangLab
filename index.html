@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>从沙子到AI大脑 · 建平中学</title>
+  <title>从沙子到AI大脑 · 建平中学科普讲座</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/black.css">
   <link rel="stylesheet" href="templates/HtmlPresentation/style.css">
@@ -56,7 +56,7 @@
                 <li>而这一切的起点，是地球上最不缺的东西——沙子</li>
               </ul>
             </div>
-            <div class="stat-row" style="margin-top:0;">
+            <div class="stat-row" style="margin-top:0; grid-template-columns: 1fr;">
               <div class="stat">
                 <div class="bignum">100万倍</div>
                 <div class="cap">手机算力 vs 1970年代超算</div>
@@ -81,13 +81,13 @@
                 <li>提纯一吨硅的耗电量，足够一个家庭用上几年</li>
               </ul>
             </div>
-            <div class="steps" style="margin-top:0;">
+            <div class="steps" style="margin-top:0; grid-template-columns: 1fr 1fr;">
               <div class="step-card">
-                <div class="bignum" style="font-size:48px;">99%</div>
+                <div class="bignum" style="font-size:36px;">99%</div>
                 <div class="cap">普通沙子纯度</div>
               </div>
               <div class="step-card">
-                <div class="bignum" style="font-size:48px;">99.9999999%</div>
+                <div class="bignum" style="font-size:36px;">99.9999999%</div>
                 <div class="cap">芯片级硅纯度</div>
               </div>
             </div>
@@ -137,7 +137,7 @@
                 <li>每个晶体管只有几十个原子大小，肉眼完全不可见</li>
               </ul>
             </div>
-            <div class="stat-row" style="margin-top:0;">
+            <div class="stat-row" style="margin-top:0; grid-template-columns: 1fr;">
               <div class="stat">
                 <div class="bignum">1000亿+</div>
                 <div class="cap">单颗芯片晶体管数量</div>
@@ -188,7 +188,7 @@
                 <li>一颗先进芯片的制造工序，超过1000步</li>
               </ul>
             </div>
-            <div class="steps" style="margin-top:0;">
+            <div class="steps" style="margin-top:0; grid-template-columns: 1fr;">
               <div class="step-card">
                 <div class="idx">01</div>
                 <h3>光刻</h3>
@@ -218,6 +218,8 @@
       width: 1920,
       height: 1080,
       margin: 0.04,
+      minScale: 0.2,
+      maxScale: 1.5,
       controls: true,
       progress: true,
       slideNumber: true,
