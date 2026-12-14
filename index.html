@@ -885,7 +885,582 @@
         <p class="sub" style="text-align: left; max-width: 800px;">AI就是海量的矩阵乘法。但数据存在内存里，搬到计算核心的距离太远、太慢。做AI芯片，大部分时间不是在优化计算，是在优化搬运。</p>
       </div>
       <aside class="notes">计算核心一秒钟算完，但要等数据从内存搬过来。这叫冯·诺依曼瓶颈，也是存储墙。</aside>
+
+      <div class="ppt-page" style="position:relative; width:100%; height:520px;">
+<div class="app">
+  <div class="canvas-wrapper">
+    <canvas id="networkCanvas"></canvas>
+    <div id="phaseIndicator" class="phase-indicator">
+      正向传播
+      <span class="sub">信号从输入层流向输出层</span>
+    </div>
+    <div id="activationTip" class="activation-tip">激活函数 f：引入非线性，让网络能学习复杂规律</div>
+  </div>
+  <div class="controls">
+    <button id="btnPlayPause" class="btn"><span class="icon">⏸️</span>暂停</button>
+    <button id="btnReplay" class="btn"><span class="icon">↺</span>重播</button>
+  </div>
+</div>
+      </div>
+<script>
+  (function() {
+    "use strict";
+
+    // ============================================================
+    // 1. 配置
+    // ============================================================
+    const CONFIG = {
+      // 网络结构：输入层3，隐藏层4，隐藏层4，输出层2
+      layers: [3, 4, 4, 2],
+
+      // 节点尺寸
+      inputNodeRadius: 20,
+      hiddenNodeRadius: 18,
+      outputNodeRadius: 20,
+
+      // 颜色
+      inputColor: '#5ce1e6',
+      hiddenColor: '#3f9eff',
+      outputColor: '#b06eff',
+      neuronGlow: '#00a6ff',
+      connectionBaseColor: 'rgba(60, 160, 255, 0.55)',
+      connectionGlow: '#1e90ff',
+      forwardSignalColor: '#a0e0ff',
+      backwardSignalColor: '#ff4d6d',
+      backwardGlow: '#ff4d6d',
+      activationColor: '#7ae0ff',
+
+      // 粒子
+      forwardParticleCountPerConnection: 2,
+      forwardParticleSpeedBase: 0.008,
+      backwardParticleSpeedBase: 0.006,
+      backwardParticleCountPerConnection: 2,
+
+      // 阶段时长（毫秒）
+      phaseDurations: [4200, 3400, 5200], // 正向，激活，反向
+
+      // 布局
+      topMarginRatio: 0.08,
+      bottomMarginRatio: 0.12,
+      horizontalMarginRatio: 0.12,
+      verticalSpacingRatio: 0.13,
+    };
+
+    // ============================================================
+    // 2. 画布与状态
+    // ============================================================
+    const canvas = document.getElementById('networkCanvas');
+    const ctx = canvas.getContext('2d');
+    const phaseIndicator = document.getElementById('phaseIndicator');
+    const activationTip = document.getElementById('activationTip');
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const btnReplay = document.getElementById('btnReplay');
+
+    let width = 0, height = 0;
+    let dpr = window.devicePixelRatio || 1;
+
+    let isPlaying = true;
+    let lastTimestamp = 0;
+    let animFrameId = null;
+
+    // 阶段状态
+    let phaseIndex = 0;          // 0正向，1激活，2反向
+    let phaseElapsed = 0;        // 当前阶段已持续时间(ms)
+    let globalTime = 0;          // 全局时间(ms)，用于动画
+
+    // 网络数据
+    let nodes = [];              // { id, x, y, layer, index, radius, color, glowColor, label }
+    let connections = [];        // { from, to, baseWeight, weightOffset, fromLayer, toLayer, phaseOffset }
+    let forwardParticles = [];   // { connection, progress, speed, size }
+    let backwardParticles = [];  // { connection, progress, speed, size }
+
+    // ============================================================
+    // 3. 画布自适应 & 布局计算
+    // ============================================================
+    function resizeCanvas() {
+      const wrapper = canvas.parentElement;
+      width = wrapper.clientWidth;
+      height = wrapper.clientHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // 重新计算节点位置（保持连接和粒子重新生成）
+      buildNetwork();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // 计算层水平位置
+    function computeLayerX(numLayers) {
+      const positions = [];
+      const leftMargin = width * CONFIG.horizontalMarginRatio;
+      const rightMargin = width * CONFIG.horizontalMarginRatio;
+      const usableWidth = width - leftMargin - rightMargin;
+      const step = numLayers > 1 ? usableWidth / (numLayers - 1) : 0;
+      for (let i = 0; i < numLayers; i++) {
+        if (numLayers === 1) positions.push(width / 2);
+        else positions.push(leftMargin + step * i);
+      }
+      return positions;
+    }
+
+    // 计算节点垂直位置（居中）
+    function computeVerticalPositions(count, centerY, spacing) {
+      const positions = [];
+      const totalHeight = (count - 1) * spacing;
+      const startY = centerY - totalHeight / 2;
+      for (let i = 0; i < count; i++) positions.push(startY + i * spacing);
+      return positions;
+    }
+
+    // 构建网络（节点和连接）
+    function buildNetwork() {
+      const layerSpecs = CONFIG.layers;
+      const numLayers = layerSpecs.length;
+      const layerX = computeLayerX(numLayers);
+
+      const centerY = height * 0.48;
+      const vSpacing = Math.min(height * CONFIG.verticalSpacingRatio, height * 0.18);
+
+      nodes = [];
+      let nodeId = 0;
+
+      for (let li = 0; li < numLayers; li++) {
+        const count = layerSpecs[li];
+        let radius, color, glowColor, labelPrefix;
+
+        if (li === 0) {
+          radius = CONFIG.inputNodeRadius;
+          color = CONFIG.inputColor;
+          glowColor = '#2ad4ff';
+          labelPrefix = 'x';
+        } else if (li === numLayers - 1) {
+          radius = CONFIG.outputNodeRadius;
+          color = CONFIG.outputColor;
+          glowColor = '#b46eff';
+          labelPrefix = 'y';
+        } else {
+          radius = CONFIG.hiddenNodeRadius;
+          color = CONFIG.hiddenColor;
+          glowColor = CONFIG.neuronGlow;
+          labelPrefix = 'h';
+        }
+
+        const vPositions = computeVerticalPositions(count, centerY, vSpacing);
+
+        for (let i = 0; i < count; i++) {
+          let label = '';
+          if (labelPrefix === 'x') label = 'x' + (i + 1);
+          else if (labelPrefix === 'y') label = 'y' + (i + 1);
+          else if (labelPrefix === 'h') label = 'h' + li + (i + 1);
+
+          nodes.push({
+            id: nodeId++,
+            x: layerX[li],
+            y: vPositions[i],
+            layer: li,
+            index: i,
+            radius: radius,
+            color: color,
+            glowColor: glowColor,
+            label: label,
+          });
+        }
+      }
+
+      // 构建连接（全连接相邻层）
+      connections = [];
+      for (let li = 0; li < numLayers - 1; li++) {
+        const fromNodes = nodes.filter(n => n.layer === li);
+        const toNodes = nodes.filter(n => n.layer === li + 1);
+        for (const fn of fromNodes) {
+          for (const tn of toNodes) {
+            const baseWeight = 0.15 + Math.random() * 0.85;
+            connections.push({
+              from: fn.id,
+              to: tn.id,
+              fromLayer: li,
+              toLayer: li + 1,
+              baseWeight: baseWeight,
+              phaseOffset: Math.random() * Math.PI * 2, // 用于权重振荡
+            });
+          }
+        }
+      }
+
+      // 生成正向粒子
+      forwardParticles = [];
+      for (const conn of connections) {
+        for (let i = 0; i < CONFIG.forwardParticleCountPerConnection; i++) {
+          forwardParticles.push({
+            connection: conn,
+            progress: Math.random(),
+            speed: CONFIG.forwardParticleSpeedBase * (0.7 + Math.random() * 0.6),
+            size: 2.5 + Math.random() * 2,
+          });
+        }
+      }
+
+      // 生成反向粒子
+      backwardParticles = [];
+      for (const conn of connections) {
+        for (let i = 0; i < CONFIG.backwardParticleCountPerConnection; i++) {
+          backwardParticles.push({
+            connection: conn,
+            progress: Math.random(),
+            speed: CONFIG.backwardParticleSpeedBase * (0.7 + Math.random() * 0.6),
+            size: 2.5 + Math.random() * 2,
+          });
+        }
+      }
+    }
+
+    // ============================================================
+    // 4. 阶段控制
+    // ============================================================
+    function setPhase(index) {
+      phaseIndex = index % 3;
+      phaseElapsed = 0;
+
+      // 更新左上角指示器
+      if (phaseIndex === 0) {
+        phaseIndicator.innerHTML = '正向传播<span class="sub">信号从输入层流向输出层</span>';
+        activationTip.classList.remove('show');
+      } else if (phaseIndex === 1) {
+        phaseIndicator.innerHTML = '激活函数<span class="sub">引入非线性，让网络能学习复杂规律</span>';
+        activationTip.classList.add('show');
+      } else {
+        phaseIndicator.innerHTML = '反向传播<span class="sub">误差信号从输出层反向流回，调整权重</span>';
+        activationTip.classList.remove('show');
+      }
+    }
+
+    function restart() {
+      isPlaying = true;
+      btnPlayPause.innerHTML = '<span class="icon">⏸️</span>暂停';
+      globalTime = 0;
+      setPhase(0);
+      // 重置粒子进度
+      for (const p of forwardParticles) p.progress = Math.random();
+      for (const p of backwardParticles) p.progress = Math.random();
+    }
+
+    // ============================================================
+    // 5. 动画循环
+    // ============================================================
+    function animate(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const deltaMs = Math.min(timestamp - lastTimestamp, 100);
+      lastTimestamp = timestamp;
+
+      if (isPlaying) {
+        globalTime += deltaMs;
+        phaseElapsed += deltaMs;
+
+        // 更新粒子进度
+        // 正向粒子始终更新（但只在阶段0、1渲染，阶段2不渲染）
+        for (const p of forwardParticles) {
+          p.progress += p.speed * (deltaMs / 16.67);
+          if (p.progress > 1.0) p.progress -= 1.0;
+        }
+        // 反向粒子始终更新（只在阶段2渲染）
+        for (const p of backwardParticles) {
+          p.progress += p.speed * (deltaMs / 16.67);
+          if (p.progress > 1.0) p.progress -= 1.0;
+        }
+
+        // 阶段切换
+        if (phaseElapsed >= CONFIG.phaseDurations[phaseIndex]) {
+          setPhase((phaseIndex + 1) % 3);
+        }
+      }
+
+      render();
+
+      animFrameId = requestAnimationFrame(animate);
+    }
+
+    // ============================================================
+    // 6. 渲染
+    // ============================================================
+    function render() {
+      ctx.clearRect(0, 0, width, height);
+      drawBackgroundGlow();
+
+      // 根据阶段决定绘制内容
+      const showForwardParticles = (phaseIndex === 0 || phaseIndex === 1);
+      const showBackwardParticles = (phaseIndex === 2);
+      const showActivation = (phaseIndex === 1 || phaseIndex === 2); // 阶段1和2显示激活函数标签
+
+      // 绘制连接线（阶段2时颜色偏红，并动态权重）
+      drawConnections();
+
+      // 绘制正向粒子
+      if (showForwardParticles) {
+        drawForwardParticles();
+      }
+
+      // 绘制反向粒子
+      if (showBackwardParticles) {
+        drawBackwardParticles();
+      }
+
+      // 绘制节点
+      drawNodes();
+
+      // 绘制激活函数标签（在隐藏层节点旁）
+      if (showActivation) {
+        drawActivationLabels();
+      }
+    }
+
+    function drawBackgroundGlow() {
+      const cx = width / 2;
+      const cy = height * 0.48;
+      const gradient = ctx.createRadialGradient(cx, cy, 50, cx, cy, Math.max(width, height) * 0.7);
+      gradient.addColorStop(0, 'rgba(0, 100, 200, 0.08)');
+      gradient.addColorStop(0.6, 'rgba(0, 40, 100, 0.03)');
+      gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, width, height);
+    }
+
+    function getConnectionDisplayWeight(conn) {
+      // 基础权重
+      let w = conn.baseWeight;
+      // 阶段2：权重动态变化，体现“调整”
+      if (phaseIndex === 2) {
+        w += 0.25 * Math.sin(globalTime * 0.008 + conn.phaseOffset);
+      }
+      return Math.max(0.1, Math.min(1.0, w));
+    }
+
+    function drawConnections() {
+      for (const conn of connections) {
+        const fromNode = nodes.find(n => n.id === conn.from);
+        const toNode = nodes.find(n => n.id === conn.to);
+        if (!fromNode || !toNode) continue;
+
+        const weight = getConnectionDisplayWeight(conn);
+        const lineWidth = 0.8 + weight * 3.5;
+        const alpha = 0.25 + weight * 0.65;
+
+        // 阶段2（反向传播）时连接线偏红
+        const isBackwardPhase = (phaseIndex === 2);
+        const glowColor = isBackwardPhase ? CONFIG.backwardGlow : CONFIG.connectionGlow;
+        const gradientStart = isBackwardPhase
+          ? `rgba(255, 80, 120, ${alpha})`
+          : `rgba(60, 180, 255, ${alpha})`;
+        const gradientEnd = isBackwardPhase
+          ? `rgba(255, 120, 160, ${alpha * 0.9})`
+          : `rgba(80, 200, 255, ${alpha * 0.9})`;
+
+        ctx.save();
+        ctx.shadowColor = glowColor;
+        ctx.shadowBlur = 8 + weight * 12;
+
+        const gradient = ctx.createLinearGradient(fromNode.x, fromNode.y, toNode.x, toNode.y);
+        gradient.addColorStop(0, gradientStart);
+        gradient.addColorStop(1, gradientEnd);
+
+        ctx.beginPath();
+        ctx.moveTo(fromNode.x, fromNode.y);
+        ctx.lineTo(toNode.x, toNode.y);
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function drawForwardParticles() {
+      for (const p of forwardParticles) {
+        const conn = p.connection;
+        const fromNode = nodes.find(n => n.id === conn.from);
+        const toNode = nodes.find(n => n.id === conn.to);
+        if (!fromNode || !toNode) continue;
+
+        // 正向：从 from 到 to
+        const t = p.progress;
+        const x = fromNode.x + (toNode.x - fromNode.x) * t;
+        const y = fromNode.y + (toNode.y - fromNode.y) * t;
+
+        ctx.save();
+        ctx.shadowColor = CONFIG.forwardSignalColor;
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(200, 235, 255, ${0.6 + 0.4 * Math.sin(t * Math.PI)})`;
+        ctx.fill();
+
+        ctx.shadowBlur = 24;
+        ctx.beginPath();
+        ctx.arc(x, y, p.size * 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(80, 180, 255, 0.2)';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawBackwardParticles() {
+      for (const p of backwardParticles) {
+        const conn = p.connection;
+        const fromNode = nodes.find(n => n.id === conn.from);
+        const toNode = nodes.find(n => n.id === conn.to);
+        if (!fromNode || !toNode) continue;
+
+        // 反向：从 to 到 from，progress 0 在 to，1 在 from
+        const t = p.progress;
+        const x = toNode.x + (fromNode.x - toNode.x) * t;
+        const y = toNode.y + (fromNode.y - toNode.y) * t;
+
+        ctx.save();
+        ctx.shadowColor = CONFIG.backwardSignalColor;
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 90, 130, ${0.7 + 0.3 * Math.sin(t * Math.PI)})`;
+        ctx.fill();
+
+        ctx.shadowBlur = 28;
+        ctx.beginPath();
+        ctx.arc(x, y, p.size * 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 60, 100, 0.25)';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function drawNodes() {
+      for (const node of nodes) {
+        const isOutput = node.layer === CONFIG.layers.length - 1;
+        const isHidden = node.layer > 0 && node.layer < CONFIG.layers.length - 1;
+        const pulse = isOutput ? (0.7 + 0.3 * Math.sin(globalTime * 0.008)) : 1.0;
+        const activationPulse = (phaseIndex === 1 && isHidden)
+          ? (1.0 + 0.15 * Math.sin(globalTime * 0.012))
+          : 1.0;
+
+        ctx.save();
+        ctx.shadowColor = node.glowColor;
+        ctx.shadowBlur = 25 + (isOutput ? 15 * Math.sin(globalTime * 0.01) : 0);
+
+        const radius = node.radius * activationPulse;
+        const gradient = ctx.createRadialGradient(
+          node.x - radius * 0.3, node.y - radius * 0.3, radius * 0.2,
+          node.x, node.y, radius * 1.5
+        );
+        gradient.addColorStop(0, '#e0f0ff');
+        gradient.addColorStop(0.4, node.color);
+        gradient.addColorStop(1, '#0a2a4a');
+
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+
+        ctx.shadowBlur = 15;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, radius * 0.6, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.2 * pulse})`;
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(160, 220, 255, ${0.7 + 0.3 * pulse})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+
+        if (node.label) {
+          ctx.save();
+          ctx.font = `bold ${Math.max(12, radius * 0.8)}px 'Segoe UI', 'PingFang SC', sans-serif`;
+          ctx.fillStyle = '#ffffff';
+          ctx.shadowColor = '#000000';
+          ctx.shadowBlur = 8;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(node.label, node.x, node.y);
+          ctx.restore();
+        }
+      }
+    }
+
+    // 在隐藏层节点旁绘制激活函数标签（小“f”和波浪符号）
+    function drawActivationLabels() {
+      for (const node of nodes) {
+        const isHidden = node.layer > 0 && node.layer < CONFIG.layers.length - 1;
+        if (!isHidden) continue;
+
+        const pulse = (phaseIndex === 1)
+          ? (0.6 + 0.4 * Math.sin(globalTime * 0.01 + node.index))
+          : 0.7;
+        const offsetX = node.radius + 12;
+        const offsetY = -node.radius - 6;
+
+        ctx.save();
+        ctx.shadowColor = CONFIG.activationColor;
+        ctx.shadowBlur = 16;
+        ctx.font = `italic bold ${Math.max(12, node.radius * 0.85)}px 'Cambria', 'Times New Roman', serif`;
+        ctx.fillStyle = `rgba(120, 230, 255, ${0.7 + 0.3 * pulse})`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('f', node.x + offsetX, node.y + offsetY);
+
+        // 画一个小的激活函数曲线（S形）
+        ctx.beginPath();
+        const sx = node.x + offsetX + 16;
+        const sy = node.y + offsetY - 4;
+        ctx.moveTo(sx, sy + 6);
+        ctx.bezierCurveTo(sx + 4, sy + 6, sx + 4, sy - 2, sx + 8, sy - 2);
+        ctx.strokeStyle = `rgba(120, 230, 255, ${0.5 + 0.3 * pulse})`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // ============================================================
+    // 7. 事件监听
+    // ============================================================
+    btnPlayPause.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        btnPlayPause.innerHTML = '<span class="icon">⏸️</span>暂停';
+      } else {
+        btnPlayPause.innerHTML = '<span class="icon">▶️</span>播放';
+      }
+    });
+
+    btnReplay.addEventListener('click', () => {
+      restart();
+    });
+
+    // ============================================================
+    // 8. 启动
+    // ============================================================
+    function init() {
+      resizeCanvas();
+      setPhase(0);
+      lastTimestamp = 0;
+      animFrameId = requestAnimationFrame(animate);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+  })();
+</script>
+      
     </section>
+
+    
 
     <!-- ================= P17 AI芯片的分裂：训练 vs 推理 ================= -->
     <section>
