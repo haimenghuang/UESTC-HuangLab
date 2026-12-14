@@ -313,57 +313,42 @@
     </section>
 
     <!-- ================= P3 330箱：地理数据流 ================= -->
-    <section style="position: relative; overflow: hidden;">
-      <div class="blueprint"></div>
-      <div class="hud-header">
-        <div class="title">GEO_MIGRATION // 1956</div>
-        <div>SHA -> CDU</div>
-      </div>
+   <section style="position: relative; width: 100vw; height: 100vh; overflow: hidden; display: flex;">
+  
+  <!-- 全局背景层 -->
+  <div class="blueprint" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0;"></div>
+  
+  <!-- 顶栏 -->
+  <div class="hud-header" style="position: absolute; top: 0; width: 100%; z-index: 10; ...">
+    <div class="title">GEO_MIGRATION // 1956</div>
+    <div>SHA -> CDU</div>
+  </div>
 
-      <div class="p3-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
-        <svg viewBox="0 0 1200 600">
-          <circle cx="200" cy="400" r="10" fill="var(--accent)" filter="drop-shadow(0 0 10px var(--accent))"/>
-          <circle cx="200" cy="400" r="40" fill="none" stroke="var(--accent)" stroke-dasharray="4 4" class="pulse"/>
-          <text x="200" y="460" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">上海 (SHA)</text>
-          
-          <circle cx="1000" cy="400" r="10" fill="var(--accent)" filter="drop-shadow(0 0 10px var(--accent))"/>
-          <circle cx="1000" cy="400" r="40" fill="none" stroke="var(--accent)" stroke-dasharray="4 4" class="pulse" style="animation-delay: 1s;"/>
-          <text x="1000" y="460" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">成都 (CDU)</text>
+  <!-- SVG 背景（限制在左侧或居中，但为了不打扰右侧，可以用遮罩） -->
+  <div class="p3-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; opacity: 0.6;">
+    <!-- 原有 SVG -->
+  </div>
 
-          <path d="M 200 400 Q 600 100 1000 400" class="geo-arc"/>
-          <path d="M 200 400 Q 600 100 1000 400" class="geo-pulse"/>
-          <path d="M 200 400 Q 600 700 1000 400" class="geo-arc" opacity="0.5"/>
-          <path d="M 200 400 Q 600 700 1000 400" class="geo-pulse" style="animation-direction: reverse; opacity: 0.5;"/>
-        </svg>
-      </div>
+  <!-- 左侧区域（50%） -->
+  <div style="width: 50%; height: 100%; position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding: 0 5%; box-sizing: border-box;">
+    <!-- 这里放 330+ 和文字介绍 -->
+    <div class="hero-num" style="font-size: 160px; ...">330<span style="font-size: 80px;">+</span></div>
+    <h2 class="title-lg">箱仪器，跨越半个中国。</h2>
+    <p class="sub">1956年交通大学电讯系西迁。这所学校的一部分，在物理意义上是从上海搬过去的。</p>
+  </div>
 
-      <!-- 1. 照片区域（红框位置）：绝对定位在右上角 -->
-      <div style="position: absolute; top: 12%; right: 6%; width: 32%; max-width: 380px; z-index: 3;">
-        <img src="./images/Jianping20261216Pres/XingbiChen.png" alt="西迁仪器" style="width: 100%; border-radius: 8px; border: 2px solid rgba(0, 255, 255, 0.4); box-shadow: 0 0 30px rgba(0, 255, 255, 0.2); object-fit: cover;">
-      </div>
+  <!-- 右侧区域（50%）：只能有图片和图片下的文字 -->
+  <div style="width: 50%; height: 100%; position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(8, 12, 20, 0.7); backdrop-filter: blur(10px); border-left: 1px solid rgba(0, 255, 255, 0.2);">
+    <!-- 图片 -->
+    <img src="./images/Jianping20261216Pres/XingbiChen.png" alt="陈星弼" style="max-width: 80%; max-height: 60%; object-fit: contain; border: 2px solid rgba(0, 255, 255, 0.5); box-shadow: 0 0 30px rgba(0, 255, 255, 0.2); border-radius: 8px;">
+    <!-- 图片下方文字 -->
+    <div style="margin-top: 30px; font-family: var(--font-mono); font-size: 24px; color: var(--accent); letter-spacing: 2px; text-align: center;">
+      <span style="display: block; font-size: 16px; color: #888; margin-bottom: 5px;">SEMICONDUCTOR PIONEER</span>
+      陈星弼 (Xingbi Chen)
+    </div>
+  </div>
 
-      <!-- 2. 核心数字区域：绝对定位在右侧中部 -->
-      <div style="position: absolute; top: 42%; right: 8%; z-index: 2;">
-        <!-- 330+ 大数字 -->
-        <div class="hero-num" style="font-size: 180px; line-height: 1; opacity: 0.8; text-shadow: 0 0 20px rgba(255, 165, 0, 0.5);">
-          330<span style="font-size: 80px;">+</span>
-        </div>
-        <!-- 标题文字，使用 HUD 风格的背景框 -->
-        <h2 class="title-lg" style="margin-top: -20px; font-size: 40px; text-align: right; text-shadow: 0 0 10px rgba(0,0,0,0.8);">
-          箱仪器，跨越半个中国。
-        </h2>
-      </div>
-
-      <!-- 3. 补充描述文字（绿框位置）：绝对定位在右下方 -->
-      <div style="position: absolute; top: 72%; right: 6%; width: 35%; max-width: 420px; z-index: 3;">
-        <p class="sub" style="margin: 0; padding: 20px; background: rgba(0, 20, 30, 0.6); border-left: 4px solid rgba(0, 255, 255, 0.8); border-radius: 4px; box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.1); line-height: 1.6; font-size: 18px; color: #e0e0e0;">
-          1956年交通大学电讯系西迁。<br>
-          这所学校的一部分，在物理意义上是从上海搬过去的。
-        </p>
-      </div>
-
-      <aside class="notes">330多箱仪器，这是成电的起点，也是芯片链条的跨越。</aside>
-    </section>
+</section>
 
 
     
