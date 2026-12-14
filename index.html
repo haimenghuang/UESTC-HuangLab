@@ -106,6 +106,12 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-15px); }
   }
+  @keyframes slideRight {
+    from { transform: translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    to { transform: translateX(1400px); opacity: 0; }
+  }
 
   /* ================= P1 封面：晶格矩阵 ================= */
   .p1-bg { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; z-index: 2; }
@@ -174,6 +180,45 @@
   /* 隐藏 Reveal 默认控件以保持极简 */
   .reveal .controls { display: none !important; }
   .reveal .progress { display: none !important; }
+
+  /* ================= 神经网络动画（P16b）================= */
+  .nn-stage { position: absolute; inset: 0; overflow: hidden; z-index: 2; }
+  .nn-stage canvas { display: block; width: 100%; height: 100%; }
+  .nn-phase {
+    position: absolute; top: 28px; left: 32px; z-index: 10;
+    background: rgba(4,18,38,.7); backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,170,255,.4); border-radius: 10px;
+    padding: 12px 26px; color: #c0e4ff; font-size: 22px; font-weight: 600;
+    letter-spacing: 2px; text-shadow: 0 0 16px #1e90ff;
+    box-shadow: 0 0 30px rgba(0,120,255,.2); pointer-events: none;
+  }
+  .nn-phase .nn-sub {
+    display: block; margin-top: 4px; font-size: 15px; font-weight: 400;
+    color: #7ab8ff; letter-spacing: 1px; text-shadow: none;
+  }
+  .nn-tip {
+    position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%);
+    z-index: 10; background: rgba(4,18,38,.75); backdrop-filter: blur(10px);
+    border: 1px solid rgba(0,200,255,.4); border-radius: 40px;
+    padding: 10px 32px; color: #a0e0ff; font-size: 18px; letter-spacing: 1px;
+    text-shadow: 0 0 16px #0088ff; box-shadow: 0 0 30px rgba(0,150,255,.2);
+    pointer-events: none; opacity: 0; transition: opacity .5s ease; white-space: nowrap;
+  }
+  .nn-tip.show { opacity: 1; }
+  .nn-controls {
+    position: absolute; bottom: 28px; right: 32px; z-index: 20;
+    display: flex; gap: 12px; pointer-events: auto;
+  }
+  .nn-btn {
+    background: rgba(10,30,60,.8); backdrop-filter: blur(6px);
+    border: 1px solid rgba(60,160,255,.5); color: #c6e2ff;
+    font-size: 15px; padding: 9px 22px; border-radius: 30px; cursor: pointer;
+    display: flex; align-items: center; gap: 6px; font-family: inherit;
+    transition: all .25s ease; box-shadow: 0 0 15px rgba(0,120,255,.15);
+  }
+  .nn-btn:hover { background: rgba(30,90,180,.7); border-color: #4faaff; color: #fff; transform: scale(1.03); }
+  .nn-btn:active { transform: scale(.97); }
+  .nn-btn .icon { font-size: 16px; line-height: 1; }
 </style>
 </head>
 <body>
@@ -565,13 +610,6 @@
           <circle cx="400" cy="400" r="250" fill="none" stroke="var(--accent)" stroke-width="4" stroke-dasharray="100 1470" style="filter: drop-shadow(0 0 15px var(--accent)); animation: rotate 4s linear infinite; transform-origin: 50% 50%;"/>
           
           <!-- 5个工序节点 (计算坐标：以400,400为中心，半径250的五边形顶点) -->
-          <!-- 顶点角度：-90, -18, 54, 126, 198 -->
-          <!-- (400, 150) -->
-          <!-- (637.7, 322.7) -->
-          <!-- (546.7, 602.7) -->
-          <!-- (253.3, 602.7) -->
-          <!-- (162.3, 322.7) -->
-          
           <g fill="#03060a" stroke="rgba(242,165,65,0.6)" stroke-width="2">
             <circle cx="400" cy="150" r="40"/>
             <circle cx="637.7" cy="322.7" r="40"/>
@@ -615,32 +653,26 @@
       <div class="p11-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
         <svg viewBox="0 0 1200 600" style="width: 80%; height: 60%;">
           <!-- 三个悬浮的能量核心 -->
-          <!-- 光刻胶 -->
           <g transform="translate(300, 300)">
             <polygon points="0,-80 69,-40 69,40 0,80 -69,40 -69,-40" fill="#03060a" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 20px var(--accent-glow));"/>
             <text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-sans)" font-size="24" fill="#fff" font-weight="bold">光刻胶</text>
             <text x="0" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="rgba(255,255,255,0.5)">感光胶卷</text>
-            <!-- 光线照射特效 -->
             <line x1="0" y1="-120" x2="0" y2="-80" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4"/>
           </g>
 
-          <!-- 电子特气 -->
           <g transform="translate(600, 300)">
             <polygon points="0,-80 69,-40 69,40 0,80 -69,40 -69,-40" fill="#03060a" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 20px var(--accent-glow));"/>
             <text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-sans)" font-size="24" fill="#fff" font-weight="bold">电子特气</text>
             <text x="0" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="rgba(255,255,255,0.5)">芯片的血液</text>
-             <!-- 气体流动特效 -->
              <circle cx="0" cy="0" r="30" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="10 20" style="animation: rotate 5s linear infinite;"/>
           </g>
 
-          <!-- 溅射靶材 -->
           <g transform="translate(900, 300)">
             <polygon points="0,-80 69,-40 69,40 0,80 -69,40 -69,-40" fill="#03060a" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 20px var(--accent-glow));"/>
             <text x="0" y="0" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-sans)" font-size="24" fill="#fff" font-weight="bold">溅射靶材</text>
             <text x="0" y="110" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="rgba(255,255,255,0.5)">金属导线</text>
           </g>
           
-          <!-- 连接线 -->
           <path d="M 370 300 L 530 300" stroke="rgba(29,106,150,0.5)" stroke-width="2" stroke-dasharray="5 5"/>
           <path d="M 670 300 L 830 300" stroke="rgba(29,106,150,0.5)" stroke-width="2" stroke-dasharray="5 5"/>
         </svg>
@@ -669,20 +701,16 @@
           <!-- 极细的光束线代表 1.5cm -->
           <line x1="200" y1="300" x2="1720" y2="300" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
           
-          <!-- 起点脉冲 -->
           <circle cx="200" cy="300" r="10" fill="#fff" style="filter: drop-shadow(0 0 15px #fff);"/>
           <text x="200" y="360" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">T=0</text>
           
-          <!-- 终点脉冲 -->
           <circle cx="1720" cy="300" r="10" fill="var(--accent)" style="filter: drop-shadow(0 0 20px var(--accent));"/>
           <text x="1720" y="360" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="var(--accent)">T=50ps</text>
 
-          <!-- 移动的光点动画 -->
           <circle cy="300" r="6" fill="var(--accent)">
              <animate attributeName="cx" values="200; 1720" dur="0.05s" repeatCount="indefinite" />
           </circle>
 
-          <!-- 标尺标注 -->
           <line x1="200" y1="250" x2="1720" y2="250" stroke="rgba(29,106,150,0.5)" stroke-width="2"/>
           <line x1="200" y1="240" x2="200" y2="260" stroke="rgba(29,106,150,0.5)" stroke-width="2"/>
           <line x1="1720" y1="240" x2="1720" y2="260" stroke="rgba(29,106,150,0.5)" stroke-width="2"/>
@@ -713,17 +741,13 @@
           <g transform="translate(250, 300)">
             <text x="0" y="-120" text-anchor="middle" font-family="var(--font-sans)" font-size="24" fill="#fff" font-weight="bold">与门 (AND)</text>
             <text x="0" y="-85" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="var(--text-muted)">红石火把串联</text>
-            <!-- 输入线 -->
             <line x1="-100" y1="-30" x2="-40" y2="-30" stroke="var(--accent)" stroke-width="4"/>
             <line x1="-100" y1="30" x2="-40" y2="30" stroke="var(--accent)" stroke-width="4"/>
-            <!-- 触点 -->
             <circle cx="-40" cy="-30" r="6" fill="#03060a" stroke="var(--accent)" stroke-width="3"/>
             <circle cx="-40" cy="30" r="6" fill="#03060a" stroke="var(--accent)" stroke-width="3"/>
-            <!-- 桥接结构 -->
             <line x1="-40" y1="-30" x2="40" y2="-30" stroke="rgba(242,165,65,0.5)" stroke-width="4" stroke-dasharray="5 5"/>
             <line x1="-40" y1="30" x2="40" y2="30" stroke="rgba(242,165,65,0.5)" stroke-width="4" stroke-dasharray="5 5"/>
             <line x1="40" y1="-30" x2="40" y2="30" stroke="var(--accent)" stroke-width="4"/>
-            <!-- 输出 -->
             <line x1="40" y1="0" x2="100" y2="0" stroke="var(--accent)" stroke-width="4" style="filter: drop-shadow(0 0 10px var(--accent));"/>
             <circle cx="100" cy="0" r="10" fill="var(--accent)" style="filter: drop-shadow(0 0 15px var(--accent));"/>
           </g>
@@ -732,16 +756,12 @@
           <g transform="translate(750, 300)">
             <text x="0" y="-120" text-anchor="middle" font-family="var(--font-sans)" font-size="24" fill="#fff" font-weight="bold">或门 (OR)</text>
             <text x="0" y="-85" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="var(--text-muted)">红石火把并联</text>
-            <!-- 输入线 -->
             <line x1="-100" y1="-30" x2="-40" y2="-30" stroke="var(--accent)" stroke-width="4"/>
             <line x1="-100" y1="30" x2="-40" y2="30" stroke="var(--accent)" stroke-width="4"/>
-            <!-- 触点 -->
             <circle cx="-40" cy="-30" r="6" fill="#03060a" stroke="var(--accent)" stroke-width="3"/>
             <circle cx="-40" cy="30" r="6" fill="#03060a" stroke="var(--accent)" stroke-width="3"/>
-            <!-- 汇合线 -->
             <line x1="-40" y1="-30" x2="40" y2="0" stroke="rgba(242,165,65,0.5)" stroke-width="4" stroke-dasharray="5 5"/>
             <line x1="-40" y1="30" x2="40" y2="0" stroke="rgba(242,165,65,0.5)" stroke-width="4" stroke-dasharray="5 5"/>
-            <!-- 输出 -->
             <line x1="40" y1="0" x2="100" y2="0" stroke="var(--accent)" stroke-width="4" style="filter: drop-shadow(0 0 10px var(--accent));"/>
             <circle cx="100" cy="0" r="10" fill="var(--accent)" style="filter: drop-shadow(0 0 15px var(--accent));"/>
           </g>
@@ -767,16 +787,13 @@
 
       <div class="p14-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
         <svg viewBox="0 0 800 800" style="width: 60%; height: 80%;">
-          <!-- 核心芯片方块 -->
           <rect x="250" y="250" width="300" height="300" fill="none" stroke="var(--accent)" stroke-width="4" rx="10" style="filter: drop-shadow(0 0 30px var(--accent-glow));"/>
           <text x="400" y="400" text-anchor="middle" dominant-baseline="middle" font-family="var(--font-mono)" font-size="40" font-weight="bold" fill="#fff">SoC</text>
           
-          <!-- 热辐射波纹 -->
           <circle cx="400" cy="400" r="180" fill="none" stroke="rgba(242,165,65,0.6)" stroke-width="2" class="pulse" style="animation-duration: 2s;"/>
           <circle cx="400" cy="400" r="240" fill="none" stroke="rgba(242,165,65,0.4)" stroke-width="2" class="pulse" style="animation-duration: 2s; animation-delay: 0.5s;"/>
           <circle cx="400" cy="400" r="300" fill="none" stroke="rgba(242,165,65,0.2)" stroke-width="2" class="pulse" style="animation-duration: 2s; animation-delay: 1s;"/>
 
-          <!-- 温度计/警告图标 -->
           <path d="M 400 150 L 400 200" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
           <circle cx="400" cy="140" r="15" fill="var(--accent)"/>
           <text x="400" y="100" text-anchor="middle" font-family="var(--font-mono)" font-size="24" fill="var(--accent)" font-weight="bold">100°C</text>
@@ -802,21 +819,17 @@
 
       <div class="p15-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
         <svg viewBox="0 0 1200 600" style="width: 80%; height: 60%;">
-          <!-- 一条跨越时间的发光路径 -->
           <path d="M 200 300 Q 600 100 1000 300" fill="none" stroke="rgba(29,106,150,0.3)" stroke-width="4"/>
           <path d="M 200 300 Q 600 100 1000 300" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="10 200" style="filter: drop-shadow(0 0 10px var(--accent)); animation: flow 3s linear infinite;"/>
 
-          <!-- 左侧节点：敬业中学 -->
           <circle cx="200" cy="300" r="15" fill="#03060a" stroke="#fff" stroke-width="3"/>
           <text x="200" y="360" text-anchor="middle" font-family="var(--font-sans)" font-size="24" fill="#fff">上海敬业中学</text>
           <text x="200" y="390" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="var(--text-muted)">1947届</text>
 
-          <!-- 右侧节点：成电 -->
           <circle cx="1000" cy="300" r="15" fill="#03060a" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 15px var(--accent-glow));"/>
           <text x="1000" y="360" text-anchor="middle" font-family="var(--font-sans)" font-size="24" fill="var(--accent)">成都电讯工程学院</text>
           <text x="1000" y="390" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="var(--text-muted)">功率半导体</text>
 
-          <!-- 中间的话 -->
           <text x="600" y="180" text-anchor="middle" font-family="var(--font-serif)" font-size="40" font-style="italic" fill="rgba(255,255,255,0.8)">“一辈子要做傻瓜。”</text>
           <text x="600" y="220" text-anchor="middle" font-family="var(--font-sans)" font-size="18" fill="var(--text-muted)">——物理老师居小石赠言</text>
         </svg>
@@ -845,7 +858,6 @@
           <!-- 左侧：计算阵列 (Compute) -->
           <g transform="translate(200, 300)">
             <rect x="-100" y="-150" width="200" height="300" fill="none" stroke="rgba(29,106,150,0.5)" stroke-width="2"/>
-            <!-- 矩阵点阵 -->
             <pattern id="computeGrid" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
               <circle cx="10" cy="10" r="2" fill="var(--accent)"/>
             </pattern>
@@ -857,7 +869,6 @@
           <!-- 右侧：内存阵列 (Memory) -->
           <g transform="translate(1000, 300)">
             <rect x="-120" y="-180" width="240" height="360" fill="none" stroke="rgba(29,106,150,0.5)" stroke-width="2"/>
-            <!-- 内存条点阵 -->
             <pattern id="memGrid" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
               <rect x="5" y="5" width="20" height="20" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
             </pattern>
@@ -868,7 +879,6 @@
 
           <!-- 中间：拥堵的通道 (The Wall) -->
           <path d="M 320 300 L 860 300" stroke="rgba(242,165,65,0.3)" stroke-width="40"/>
-          <!-- 拥堵的数据流 -->
           <path d="M 320 300 L 860 300" stroke="var(--accent)" stroke-width="2" stroke-dasharray="10 30" style="filter: drop-shadow(0 0 10px var(--accent)); animation: flow 1s linear infinite;"/>
           
           <rect x="550" y="260" width="80" height="80" fill="#03060a" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 20px var(--accent-glow)); transform: rotate(45deg);"/>
@@ -885,23 +895,389 @@
         <p class="sub" style="text-align: left; max-width: 800px;">AI就是海量的矩阵乘法。但数据存在内存里，搬到计算核心的距离太远、太慢。做AI芯片，大部分时间不是在优化计算，是在优化搬运。</p>
       </div>
       <aside class="notes">计算核心一秒钟算完，但要等数据从内存搬过来。这叫冯·诺依曼瓶颈，也是存储墙。</aside>
+    </section>
 
-      <div class="ppt-page" style="position:relative; width:100%; height:520px;">
-<div class="app">
-  <div class="canvas-wrapper">
-    <canvas id="networkCanvas"></canvas>
-    <div id="phaseIndicator" class="phase-indicator">
-      正向传播
-      <span class="sub">信号从输入层流向输出层</span>
-    </div>
-    <div id="activationTip" class="activation-tip">激活函数 f：引入非线性，让网络能学习复杂规律</div>
-  </div>
-  <div class="controls">
-    <button id="btnPlayPause" class="btn"><span class="icon">⏸️</span>暂停</button>
-    <button id="btnReplay" class="btn"><span class="icon">↺</span>重播</button>
+    <!-- ================= P16b 神经网络：正向与反向传播 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">NEURAL_NET // FORWARD &amp; BACKWARD</div>
+        <div>PROPAGATION</div>
+      </div>
+      <div class="nn-stage">
+        <canvas id="networkCanvas"></canvas>
+        <div id="phaseIndicator" class="nn-phase">正向传播<span class="nn-sub">信号从输入层流向输出层</span></div>
+        <div id="activationTip" class="nn-tip">激活函数 f：引入非线性，让网络能学习复杂规律</div>
+        <div class="nn-controls">
+          <button id="btnPlayPause" class="nn-btn"><span class="icon">⏸️</span>暂停</button>
+          <button id="btnReplay" class="nn-btn"><span class="icon">↺</span>重播</button>
+        </div>
+      </div>
+      <aside class="notes">正面：信号从输入层往输出层流动叫正向传播。中间那个 f 是激活函数，它让网络能学非线性规律。反向：预测错了，误差从输出层往回传，调整权重，这就是反向传播。</aside>
+    </section>
+
+    <!-- ================= P17 AI芯片的分裂：训练 vs 推理 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">EVOLUTION // TWO_SPECIES</div>
+        <div>TRAIN & INFERENCE</div>
+      </div>
+
+      <div class="p17-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1200 800" style="width: 70%; height: 80%;">
+          <g transform="translate(300, 400)">
+            <rect x="-150" y="-200" width="300" height="400" fill="rgba(242,165,65,0.1)" stroke="var(--accent)" stroke-width="4"/>
+            <path d="M -150 -150 L -200 -150 M -150 -50 L -200 -50 M -150 50 L -200 50 M -150 150 L -200 150" stroke="var(--accent)" stroke-width="4"/>
+            <path d="M 150 -150 L 200 -150 M 150 -50 L 200 -50 M 150 50 L 200 50 M 150 150 L 200 150" stroke="var(--accent)" stroke-width="4"/>
+            <text x="0" y="0" text-anchor="middle" font-family="var(--font-sans)" font-size="32" fill="#fff" font-weight="bold">训练芯片</text>
+            <text x="0" y="50" text-anchor="middle" font-family="var(--font-mono)" font-size="18" fill="var(--accent)">巨量算力 / 极高功耗</text>
+          </g>
+
+          <g transform="translate(900, 400)">
+            <rect x="-80" y="-80" width="160" height="160" fill="rgba(29,106,150,0.2)" stroke="#4DB8FF" stroke-width="4" style="filter: drop-shadow(0 0 20px rgba(77,184,255,0.4));"/>
+            <text x="0" y="0" text-anchor="middle" font-family="var(--font-sans)" font-size="28" fill="#fff" font-weight="bold">推理芯片</text>
+            <text x="0" y="40" text-anchor="middle" font-family="var(--font-mono)" font-size="18" fill="#4DB8FF">低延迟 / 高每瓦</text>
+            
+            <line x1="80" y1="0" x2="150" y2="0" stroke="#4DB8FF" stroke-width="4" style="filter: drop-shadow(0 0 10px #4DB8FF);"/>
+          </g>
+
+          <path d="M 600 200 L 600 600" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-dasharray="10 10"/>
+        </svg>
+      </div>
+
+      <div class="content-layer content-center" style="justify-content: flex-start; padding-top: 100px;">
+        <h2 class="title-lg" style="text-align: center;">
+          没有最好的AI芯片，<br>
+          只有<em style="color: var(--accent) !important; text-shadow: 0 0 30px var(--accent-glow);">最适合某个时刻</em>的芯片。
+        </h2>
+        <p class="sub" style="text-align: center;">AI芯片正在分裂成两个物种。训练像反复刷题，推理像考试答题。谷歌TPU、华为昇腾，都在针对不同场景定制架构。</p>
+      </div>
+      <aside class="notes">训练和推理的需求完全不同。甚至OpenAI自己做了一个推理芯片，砍掉所有训练用不上的电路，交互吞吐是英伟达旗舰的100倍。</aside>
+    </section>
+
+    <!-- ================= P18 先进封装：让分裂的芯片长回去 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">PACKAGING // 3D_INTEGRATION</div>
+        <div>UESTC_PLATFORM</div>
+      </div>
+
+      <div class="p18-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 800 800" style="width: 60%; height: 80%;">
+          <g transform="translate(400, 500)">
+            <rect x="-200" y="0" width="400" height="80" fill="rgba(29,106,150,0.3)" stroke="#4DB8FF" stroke-width="3"/>
+            <text x="0" y="50" text-anchor="middle" font-family="var(--font-mono)" font-size="24" fill="#fff">逻辑芯片 (Logic)</text>
+
+            <g stroke="var(--accent)" stroke-width="2" opacity="0.7">
+              <line x1="-150" y1="0" x2="-150" y2="-150" stroke-dasharray="5 5"/>
+              <line x1="-50" y1="0" x2="-50" y2="-150" stroke-dasharray="5 5"/>
+              <line x1="50" y1="0" x2="50" y2="-150" stroke-dasharray="5 5"/>
+              <line x1="150" y1="0" x2="150" y2="-150" stroke-dasharray="5 5"/>
+            </g>
+
+            <rect x="-180" y="-80" width="360" height="60" fill="rgba(242,165,65,0.2)" stroke="var(--accent)" stroke-width="3"/>
+            <text x="0" y="-42" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">存储 (HBM)</text>
+
+            <rect x="-160" y="-160" width="320" height="60" fill="rgba(242,165,65,0.3)" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 10px var(--accent-glow));"/>
+            <text x="0" y="-122" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">存储 (HBM)</text>
+            
+            <circle cx="0" cy="-260" r="20" fill="var(--accent)" style="filter: drop-shadow(0 0 30px var(--accent));"/>
+            <text x="0" y="-210" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="var(--accent)">距离极短，带宽极高</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="content-layer">
+        <h2 class="title-lg" style="max-width: 800px; text-align: left;">
+          既然最先进制程受限，<br>
+          就把成熟制程<em style="color: var(--accent) !important;">拼出系统性能。</em>
+        </h2>
+        <p class="sub" style="text-align: left; max-width: 700px;">
+          训练芯片和推理芯片分裂了，但物理上还得在一起。把存储芯片直接垂直堆叠在逻辑芯片上，缩短距离，降低功耗。成电的先进封装平台，2025年通线，做的就是这个。
+        </p>
+      </div>
+      <aside class="notes">这叫非制程依赖路径。不一定走得通，但必须有人走。你们11月参观时路过的那栋楼，在做这件事。</aside>
+    </section>
+
+    <!-- ================= P19 精度武器：FP4 vs FP32 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">PRECISION // DATA_TYPE</div>
+        <div>EFFICIENCY: 112X</div>
+      </div>
+
+      <div class="p19-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1200 600" style="width: 80%; height: 60%;">
+          <g transform="translate(200, 300)">
+            <rect x="-100" y="-100" width="200" height="200" fill="none" stroke="rgba(29,106,150,0.3)" stroke-width="2"/>
+            <pattern id="fp32" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+              <circle cx="20" cy="20" r="4" fill="rgba(255,255,255,0.4)"/>
+            </pattern>
+            <rect x="-100" y="-100" width="200" height="200" fill="url(#fp32)"/>
+            <text x="0" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">FP32</text>
+          </g>
+
+          <g transform="translate(600, 300)">
+            <rect x="-100" y="-100" width="200" height="200" fill="none" stroke="rgba(29,106,150,0.6)" stroke-width="2"/>
+            <pattern id="fp16" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="10" cy="10" r="3" fill="rgba(29,106,150,1)"/>
+            </pattern>
+            <rect x="-100" y="-100" width="200" height="200" fill="url(#fp16)"/>
+            <text x="0" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">FP16</text>
+          </g>
+
+          <g transform="translate(1000, 300)">
+            <rect x="-100" y="-100" width="200" height="200" fill="none" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 15px var(--accent-glow));"/>
+            <pattern id="fp4" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+              <rect x="2" y="2" width="4" height="4" fill="var(--accent)"/>
+            </pattern>
+            <rect x="-100" y="-100" width="200" height="200" fill="url(#fp4)"/>
+            <text x="0" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="24" font-weight="bold" fill="var(--accent)">FP4 (112x)</text>
+          </g>
+          
+          <g stroke="rgba(255,255,255,0.2)" stroke-width="2">
+            <line x1="350" y1="300" x2="450" y2="300" />
+            <line x1="750" y1="300" x2="850" y2="300" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="content-layer">
+        <h2 class="title-lg" style="max-width: 800px; text-align: left;">
+          精度，是芯片设计师<em style="color: var(--accent) !important;">最大的武器。</em>
+        </h2>
+        <p class="sub" style="text-align: left; max-width: 700px;">把32位降到4位，同样面积能塞进十几倍的计算单元。AI是容错的——只要大概对，猫还是猫。</p>
+      </div>
+      <aside class="notes">精度降级，算力翻倍。英伟达B200的FP4算力是FP32的112倍。AI不靠绝对精度，靠规模。</aside>
+    </section>
+
+    <!-- ================= P20 芯片架构：乘加阵列 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">COMPUTE_ARRAY // SYSTOLIC</div>
+        <div>MULTIPLY & ACCUMULATE</div>
+      </div>
+
+      <div class="p20-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1000 800" style="width: 70%; height: 80%;">
+          <g transform="translate(100, 100)">
+            <g fill="none" stroke="rgba(29,106,150,0.4)" stroke-width="1">
+              <line x1="0" y1="0" x2="800" y2="0" /><line x1="0" y1="100" x2="800" y2="100" />
+              <line x1="0" y1="200" x2="800" y2="200" /><line x1="0" y1="300" x2="800" y2="300" />
+              <line x1="0" y1="400" x2="800" y2="400" /><line x1="0" y1="500" x2="800" y2="500" />
+              <line x1="0" y1="600" x2="800" y2="600" />
+              <line x1="0" y1="0" x2="0" y2="600" /><line x1="100" y1="0" x2="100" y2="600" />
+              <line x1="200" y1="0" x2="200" y2="600" /><line x1="300" y1="0" x2="300" y2="600" />
+              <line x1="400" y1="0" x2="400" y2="600" /><line x1="500" y1="0" x2="500" y2="600" />
+              <line x1="600" y1="0" x2="600" y2="600" /><line x1="700" y1="0" x2="700" y2="600" />
+              <line x1="800" y1="0" x2="800" y2="600" />
+            </g>
+            
+            <polygon points="0,0 200,0 800,600 600,600" fill="rgba(242,165,65,0.15)" stroke="var(--accent)" stroke-width="2" style="animation: scan 3s linear infinite;"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="content-layer" style="justify-content: flex-end; padding-bottom: 80px;">
+        <h2 class="title-lg" style="max-width: 800px;">
+          AI芯片底层，<br>
+          就是亿万次重复的<em style="color: var(--accent) !important;">乘法和加法。</em>
+        </h2>
+        <p class="sub">不需要复杂的控制，只需要几千个计算单元同时开动，把数据像心跳一样一波波送进去。</p>
+      </div>
+      <aside class="notes">TPU和GPU的核心就是MAC阵列。这也是为什么它们做不好逻辑判断，但算AI贼快的原因。</aside>
+    </section>
+
+    <!-- ================= P21 测试：CP与FT两道关 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">TESTING // CP & FT</div>
+        <div>YIELD_CONTROL</div>
+      </div>
+
+      <div class="p21-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1000 800" style="width: 70%; height: 80%;">
+          <circle cx="500" cy="400" r="300" fill="none" stroke="rgba(29,106,150,0.5)" stroke-width="4"/>
+          
+          <pattern id="dies" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+            <rect x="2" y="2" width="36" height="36" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          </pattern>
+          <circle cx="500" cy="400" r="290" fill="url(#dies)"/>
+
+          <circle cx="450" cy="300" r="10" fill="#FF4D4D" style="filter: drop-shadow(0 0 10px #FF4D4D);"/>
+          <circle cx="600" cy="500" r="10" fill="#FF4D4D" style="filter: drop-shadow(0 0 10px #FF4D4D);"/>
+
+          <line x1="100" y1="400" x2="900" y2="400" stroke="var(--accent)" stroke-width="4" style="filter: drop-shadow(0 0 15px var(--accent)); animation: scan 2s linear infinite;"/>
+          <text x="500" y="750" text-anchor="middle" font-family="var(--font-mono)" font-size="24" fill="var(--accent)">CP TEST & FT TEST</text>
+        </svg>
+      </div>
+
+      <div class="content-layer">
+        <h2 class="title-lg" style="max-width: 800px; text-align: left;">
+          一颗芯片，<br>
+          要过<em style="color: var(--accent) !important;">两道测试关。</em>
+        </h2>
+        <p class="sub" style="text-align: left; max-width: 700px;">切之前先测一遍（CP），免得封装完了才发现白花钱。封装完再测一遍（FT），功耗、功能、可靠性全得过。败者直接淘汰。</p>
+      </div>
+      <aside class="notes">晶圆减薄到纸一样薄，测试两道关。几百道工序，任何一步失误全盘报废。</aside>
+    </section>
+
+    <!-- ================= P22 产业链全景：跨越数月 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">SUPPLY_CHAIN // MACRO</div>
+        <div>TIME: MONTHS</div>
+      </div>
+
+      <div class="p22-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 1600 600" style="width: 90%; height: 60%;">
+          <line x1="100" y1="300" x2="1500" y2="300" stroke="rgba(29,106,150,0.3)" stroke-width="2"/>
+          
+          <g fill="var(--accent)">
+            <circle cx="150" cy="300" r="3"/><circle cx="180" cy="300" r="2"/><circle cx="220" cy="300" r="4"/>
+            <circle cx="280" cy="300" r="2"/><circle cx="330" cy="300" r="3"/><circle cx="380" cy="300" r="2"/>
+            <circle cx="450" cy="300" r="4"/><circle cx="520" cy="300" r="2"/><circle cx="580" cy="300" r="3"/>
+            <circle cx="650" cy="300" r="2"/><circle cx="700" cy="300" r="4"/><circle cx="780" cy="300" r="2"/>
+            <circle cx="850" cy="300" r="3"/><circle cx="920" cy="300" r="2"/><circle cx="1000" cy="300" r="4"/>
+            <circle cx="1080" cy="300" r="2"/><circle cx="1150" cy="300" r="3"/><circle cx="1220" cy="300" r="2"/>
+            <circle cx="1300" cy="300" r="4"/><circle cx="1380" cy="300" r="2"/><circle cx="1450" cy="300" r="3"/>
+          </g>
+
+          <line x1="100" y1="280" x2="100" y2="320" stroke="#fff" stroke-width="2" style="animation: slideRight 5s linear infinite;"/>
+        </svg>
+      </div>
+
+      <div class="content-layer content-center">
+        <h2 class="title-lg" style="text-align: center;">
+          跨越数月，<em style="color: var(--accent) !important;">上千道工序。</em>
+        </h2>
+        <p class="sub" style="text-align: center;">上百种设备，数千种材料。从一粒沙子，到你们在博物馆看到的那颗芯片，背后是一条深不见底的链条。</p>
+      </div>
+      <aside class="notes">这就是为什么芯片是现代工业的皇冠。不是单一技术，是全人类工业体系的结晶。</aside>
+    </section>
+
+    <!-- ================= P23 展线没有终点 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">EPILOGUE // NO_ENDPOINT</div>
+        <div>HORIZON</div>
+      </div>
+
+      <div class="p23-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+        <svg viewBox="0 0 1920 1080" style="width: 100%; height: 100%;">
+          <g stroke="rgba(29,106,150,0.4)" stroke-width="2">
+            <line x1="0" y1="540" x2="1920" y2="540" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 15px var(--accent));"/>
+            <line x1="960" y1="540" x2="-500" y2="1080" />
+            <line x1="960" y1="540" x2="2420" y2="1080" />
+            <line x1="960" y1="540" x2="0" y2="1080" />
+            <line x1="960" y1="540" x2="1920" y2="1080" />
+            <line x1="960" y1="540" x2="500" y2="1080" />
+            <line x1="960" y1="540" x2="1420" y2="1080" />
+          </g>
+          <ellipse cx="960" cy="540" rx="400" ry="50" fill="rgba(242,165,65,0.2)" style="filter: blur(20px);"/>
+        </svg>
+      </div>
+
+      <div class="content-layer content-center">
+        <h2 class="title-lg" style="font-size: 80px !important; text-align: center; text-shadow: 0 10px 40px #000;">
+          博物馆的展线有终点，<br>
+          但现实中的这条线，<br>
+          <em style="color: var(--accent) !important;">没有终点。</em>
+        </h2>
+        <p class="sub" style="text-align: center; margin-top: 40px;">硅的边界已经看得见，三维集成、新材料、AI设计芯片。接下来的路往哪走，是你们要回答的问题。</p>
+      </div>
+      <aside class="notes">回扣展线。你们看到的是过去70年的答案，未来的答案在你们手里。</aside>
+    </section>
+
+    <!-- ================= P24 做一件值得做的事 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      <div class="hud-header">
+        <div class="title">MESSAGE // FOR_YOU</div>
+        <div>NO_SHORTCUTS</div>
+      </div>
+
+      <div class="p24-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
+        <svg viewBox="0 0 800 800" style="width: 50%; height: 70%;">
+          <line x1="400" y1="100" x2="400" y2="700" stroke="rgba(29,106,150,0.2)" stroke-width="10"/>
+          <line x1="400" y1="100" x2="400" y2="700" stroke="var(--accent)" stroke-width="2" style="filter: drop-shadow(0 0 15px var(--accent));"/>
+          
+          <line x1="380" y1="200" x2="420" y2="200" stroke="#fff" stroke-width="2"/>
+          <line x1="380" y1="400" x2="420" y2="400" stroke="#fff" stroke-width="2"/>
+          <line x1="380" y1="600" x2="420" y2="600" stroke="#fff" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="content-layer">
+        <h2 class="title-lg" style="max-width: 1000px; text-align: left; line-height: 1.4;">
+          “一辈子要做傻瓜。”<br>
+          <span style="font-size: 50px; color: var(--text-muted);">意思不是真傻，</span><br>
+          <em style="color: var(--accent) !important; text-shadow: 0 0 30px var(--accent-glow);">是老实做学问，不抄近路。</em>
+        </h2>
+        <p class="sub" style="text-align: left; margin-top: 30px;">
+          陈星弼在敬业中学被老师表扬的时候，不知道什么叫芯片。<br>
+          你们现在也不知道自己以后会做什么。但做一件值得做的事，不抄近路。
+        </p>
+      </div>
+      <aside class="notes">追卓越不是考高分，是面对难题的时候不绕过去。那趟去成都的火车，如果今天能让你想起一个问题，就够了。</aside>
+    </section>
+
+    <!-- ================= P25 谢谢聆听 ================= -->
+    <section>
+      <div class="blueprint"></div>
+      
+      <div class="p1-bg">
+        <svg viewBox="0 0 1920 1080">
+          <radialGradient id="centerGlowEnd" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(29,106,150,0.15)"/>
+            <stop offset="100%" stop-color="rgba(3,6,10,1)"/>
+          </radialGradient>
+          <rect width="1920" height="1080" fill="url(#centerGlowEnd)"/>
+          <circle cx="960" cy="540" r="300" fill="none" stroke="rgba(242,165,65,0.3)" stroke-width="1" stroke-dasharray="4 8" style="animation: rotate 30s linear infinite; transform-origin: 50% 50%;"/>
+        </svg>
+      </div>
+
+      <div class="content-layer content-center">
+        <h1 class="title-xl" style="font-size: 100px !important;">谢谢聆听。<em>欢迎提问。</em></h1>
+        <p class="sub" style="font-size: 28px !important; margin-top: 40px; letter-spacing: 0.1em;">如果今天的讲座让你对一个展品产生了好奇，那这趟从沙子开始的旅程，就没有白走。</p>
+        <div style="margin-top: 80px; font-family: var(--font-mono); color: var(--text-muted); font-size: 18px; display: flex; gap: 40px;">
+          <span>电子科技大学</span>
+          <span>集成电路学院</span>
+        </div>
+      </div>
+      <aside class="notes">15分钟问答时间。欢迎提问芯片、AI与专业方向。期待在电子科技大学见到你们。</aside>
+    </section>
+    
   </div>
 </div>
-      </div>
+
+<!-- 引入 Reveal.js 核心脚本 -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script>
+  // 初始化 Reveal.js
+  Reveal.initialize({
+    hash: true,
+    slideNumber: false,
+    progress: false,
+    controls: false,
+    transition: 'fade',
+    center: false,
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.2, 
+    maxScale: 2.0
+  });
+</script>
+
+<!-- ================= 神经网络动画脚本 ================= -->
 <script>
   (function() {
     "use strict";
@@ -910,38 +1286,29 @@
     // 1. 配置
     // ============================================================
     const CONFIG = {
-      // 网络结构：输入层3，隐藏层4，隐藏层4，输出层2
       layers: [3, 4, 4, 2],
 
-      // 节点尺寸
       inputNodeRadius: 20,
       hiddenNodeRadius: 18,
       outputNodeRadius: 20,
 
-      // 颜色
       inputColor: '#5ce1e6',
       hiddenColor: '#3f9eff',
       outputColor: '#b06eff',
       neuronGlow: '#00a6ff',
-      connectionBaseColor: 'rgba(60, 160, 255, 0.55)',
       connectionGlow: '#1e90ff',
       forwardSignalColor: '#a0e0ff',
       backwardSignalColor: '#ff4d6d',
       backwardGlow: '#ff4d6d',
       activationColor: '#7ae0ff',
 
-      // 粒子
       forwardParticleCountPerConnection: 2,
       forwardParticleSpeedBase: 0.008,
       backwardParticleSpeedBase: 0.006,
       backwardParticleCountPerConnection: 2,
 
-      // 阶段时长（毫秒）
-      phaseDurations: [4200, 3400, 5200], // 正向，激活，反向
+      phaseDurations: [4200, 3400, 5200],
 
-      // 布局
-      topMarginRatio: 0.08,
-      bottomMarginRatio: 0.12,
       horizontalMarginRatio: 0.12,
       verticalSpacingRatio: 0.13,
     };
@@ -950,6 +1317,7 @@
     // 2. 画布与状态
     // ============================================================
     const canvas = document.getElementById('networkCanvas');
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const phaseIndicator = document.getElementById('phaseIndicator');
     const activationTip = document.getElementById('activationTip');
@@ -963,37 +1331,44 @@
     let lastTimestamp = 0;
     let animFrameId = null;
 
-    // 阶段状态
-    let phaseIndex = 0;          // 0正向，1激活，2反向
-    let phaseElapsed = 0;        // 当前阶段已持续时间(ms)
-    let globalTime = 0;          // 全局时间(ms)，用于动画
+    let phaseIndex = 0;
+    let phaseElapsed = 0;
+    let globalTime = 0;
 
-    // 网络数据
-    let nodes = [];              // { id, x, y, layer, index, radius, color, glowColor, label }
-    let connections = [];        // { from, to, baseWeight, weightOffset, fromLayer, toLayer, phaseOffset }
-    let forwardParticles = [];   // { connection, progress, speed, size }
-    let backwardParticles = [];  // { connection, progress, speed, size }
+    let nodes = [];
+    let connections = [];
+    let forwardParticles = [];
+    let backwardParticles = [];
 
     // ============================================================
-    // 3. 画布自适应 & 布局计算
+    // 3. 画布自适应
     // ============================================================
     function resizeCanvas() {
       const wrapper = canvas.parentElement;
-      width = wrapper.clientWidth;
-      height = wrapper.clientHeight;
+      if (!wrapper) return;
+      const w = wrapper.clientWidth;
+      const h = wrapper.clientHeight;
+      if (w === 0 || h === 0) return; // Reveal 未激活时跳过
+      width = w;
+      height = h;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       canvas.style.width = width + 'px';
       canvas.style.height = height + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      // 重新计算节点位置（保持连接和粒子重新生成）
       buildNetwork();
     }
 
     window.addEventListener('resize', resizeCanvas);
 
-    // 计算层水平位置
+    // Reveal 隐藏页尺寸为 0，监听容器尺寸变化自动重建
+    if (typeof ResizeObserver !== 'undefined') {
+      const wrapper = canvas.parentElement;
+      if (wrapper) {
+        new ResizeObserver(() => resizeCanvas()).observe(wrapper);
+      }
+    }
+
     function computeLayerX(numLayers) {
       const positions = [];
       const leftMargin = width * CONFIG.horizontalMarginRatio;
@@ -1007,7 +1382,6 @@
       return positions;
     }
 
-    // 计算节点垂直位置（居中）
     function computeVerticalPositions(count, centerY, spacing) {
       const positions = [];
       const totalHeight = (count - 1) * spacing;
@@ -1016,7 +1390,6 @@
       return positions;
     }
 
-    // 构建网络（节点和连接）
     function buildNetwork() {
       const layerSpecs = CONFIG.layers;
       const numLayers = layerSpecs.length;
@@ -1071,7 +1444,6 @@
         }
       }
 
-      // 构建连接（全连接相邻层）
       connections = [];
       for (let li = 0; li < numLayers - 1; li++) {
         const fromNodes = nodes.filter(n => n.layer === li);
@@ -1085,13 +1457,12 @@
               fromLayer: li,
               toLayer: li + 1,
               baseWeight: baseWeight,
-              phaseOffset: Math.random() * Math.PI * 2, // 用于权重振荡
+              phaseOffset: Math.random() * Math.PI * 2,
             });
           }
         }
       }
 
-      // 生成正向粒子
       forwardParticles = [];
       for (const conn of connections) {
         for (let i = 0; i < CONFIG.forwardParticleCountPerConnection; i++) {
@@ -1104,7 +1475,6 @@
         }
       }
 
-      // 生成反向粒子
       backwardParticles = [];
       for (const conn of connections) {
         for (let i = 0; i < CONFIG.backwardParticleCountPerConnection; i++) {
@@ -1125,15 +1495,14 @@
       phaseIndex = index % 3;
       phaseElapsed = 0;
 
-      // 更新左上角指示器
       if (phaseIndex === 0) {
-        phaseIndicator.innerHTML = '正向传播<span class="sub">信号从输入层流向输出层</span>';
+        phaseIndicator.innerHTML = '正向传播<span class="nn-sub">信号从输入层流向输出层</span>';
         activationTip.classList.remove('show');
       } else if (phaseIndex === 1) {
-        phaseIndicator.innerHTML = '激活函数<span class="sub">引入非线性，让网络能学习复杂规律</span>';
+        phaseIndicator.innerHTML = '激活函数<span class="nn-sub">引入非线性，让网络能学习复杂规律</span>';
         activationTip.classList.add('show');
       } else {
-        phaseIndicator.innerHTML = '反向传播<span class="sub">误差信号从输出层反向流回，调整权重</span>';
+        phaseIndicator.innerHTML = '反向传播<span class="nn-sub">误差信号从输出层反向流回，调整权重</span>';
         activationTip.classList.remove('show');
       }
     }
@@ -1143,7 +1512,6 @@
       btnPlayPause.innerHTML = '<span class="icon">⏸️</span>暂停';
       globalTime = 0;
       setPhase(0);
-      // 重置粒子进度
       for (const p of forwardParticles) p.progress = Math.random();
       for (const p of backwardParticles) p.progress = Math.random();
     }
@@ -1160,26 +1528,21 @@
         globalTime += deltaMs;
         phaseElapsed += deltaMs;
 
-        // 更新粒子进度
-        // 正向粒子始终更新（但只在阶段0、1渲染，阶段2不渲染）
         for (const p of forwardParticles) {
           p.progress += p.speed * (deltaMs / 16.67);
           if (p.progress > 1.0) p.progress -= 1.0;
         }
-        // 反向粒子始终更新（只在阶段2渲染）
         for (const p of backwardParticles) {
           p.progress += p.speed * (deltaMs / 16.67);
           if (p.progress > 1.0) p.progress -= 1.0;
         }
 
-        // 阶段切换
         if (phaseElapsed >= CONFIG.phaseDurations[phaseIndex]) {
           setPhase((phaseIndex + 1) % 3);
         }
       }
 
       render();
-
       animFrameId = requestAnimationFrame(animate);
     }
 
@@ -1187,34 +1550,19 @@
     // 6. 渲染
     // ============================================================
     function render() {
+      if (width === 0 || height === 0) return;
       ctx.clearRect(0, 0, width, height);
       drawBackgroundGlow();
 
-      // 根据阶段决定绘制内容
       const showForwardParticles = (phaseIndex === 0 || phaseIndex === 1);
       const showBackwardParticles = (phaseIndex === 2);
-      const showActivation = (phaseIndex === 1 || phaseIndex === 2); // 阶段1和2显示激活函数标签
+      const showActivation = (phaseIndex === 1 || phaseIndex === 2);
 
-      // 绘制连接线（阶段2时颜色偏红，并动态权重）
       drawConnections();
-
-      // 绘制正向粒子
-      if (showForwardParticles) {
-        drawForwardParticles();
-      }
-
-      // 绘制反向粒子
-      if (showBackwardParticles) {
-        drawBackwardParticles();
-      }
-
-      // 绘制节点
+      if (showForwardParticles) drawForwardParticles();
+      if (showBackwardParticles) drawBackwardParticles();
       drawNodes();
-
-      // 绘制激活函数标签（在隐藏层节点旁）
-      if (showActivation) {
-        drawActivationLabels();
-      }
+      if (showActivation) drawActivationLabels();
     }
 
     function drawBackgroundGlow() {
@@ -1229,9 +1577,7 @@
     }
 
     function getConnectionDisplayWeight(conn) {
-      // 基础权重
       let w = conn.baseWeight;
-      // 阶段2：权重动态变化，体现“调整”
       if (phaseIndex === 2) {
         w += 0.25 * Math.sin(globalTime * 0.008 + conn.phaseOffset);
       }
@@ -1248,7 +1594,6 @@
         const lineWidth = 0.8 + weight * 3.5;
         const alpha = 0.25 + weight * 0.65;
 
-        // 阶段2（反向传播）时连接线偏红
         const isBackwardPhase = (phaseIndex === 2);
         const glowColor = isBackwardPhase ? CONFIG.backwardGlow : CONFIG.connectionGlow;
         const gradientStart = isBackwardPhase
@@ -1283,7 +1628,6 @@
         const toNode = nodes.find(n => n.id === conn.to);
         if (!fromNode || !toNode) continue;
 
-        // 正向：从 from 到 to
         const t = p.progress;
         const x = fromNode.x + (toNode.x - fromNode.x) * t;
         const y = fromNode.y + (toNode.y - fromNode.y) * t;
@@ -1312,7 +1656,7 @@
         const toNode = nodes.find(n => n.id === conn.to);
         if (!fromNode || !toNode) continue;
 
-        // 反向：从 to 到 from，progress 0 在 to，1 在 from
+        // 反向：从 to 到 from
         const t = p.progress;
         const x = toNode.x + (fromNode.x - toNode.x) * t;
         const y = toNode.y + (fromNode.y - toNode.y) * t;
@@ -1389,7 +1733,6 @@
       }
     }
 
-    // 在隐藏层节点旁绘制激活函数标签（小“f”和波浪符号）
     function drawActivationLabels() {
       for (const node of nodes) {
         const isHidden = node.layer > 0 && node.layer < CONFIG.layers.length - 1;
@@ -1410,7 +1753,6 @@
         ctx.textBaseline = 'bottom';
         ctx.fillText('f', node.x + offsetX, node.y + offsetY);
 
-        // 画一个小的激活函数曲线（S形）
         ctx.beginPath();
         const sx = node.x + offsetX + 16;
         const sy = node.y + offsetY - 4;
@@ -1426,18 +1768,22 @@
     // ============================================================
     // 7. 事件监听
     // ============================================================
-    btnPlayPause.addEventListener('click', () => {
-      isPlaying = !isPlaying;
-      if (isPlaying) {
-        btnPlayPause.innerHTML = '<span class="icon">⏸️</span>暂停';
-      } else {
-        btnPlayPause.innerHTML = '<span class="icon">▶️</span>播放';
-      }
-    });
+    if (btnPlayPause) {
+      btnPlayPause.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+          btnPlayPause.innerHTML = '<span class="icon">⏸️</span>暂停';
+        } else {
+          btnPlayPause.innerHTML = '<span class="icon">▶️</span>播放';
+        }
+      });
+    }
 
-    btnReplay.addEventListener('click', () => {
-      restart();
-    });
+    if (btnReplay) {
+      btnReplay.addEventListener('click', () => {
+        restart();
+      });
+    }
 
     // ============================================================
     // 8. 启动
@@ -1456,404 +1802,6 @@
     }
 
   })();
-</script>
-      
-    </section>
-
-    
-
-    <!-- ================= P17 AI芯片的分裂：训练 vs 推理 ================= -->
-    <section>
-      <div class="blueprint"></div>
-      <div class="hud-header">
-        <div class="title">EVOLUTION // TWO_SPECIES</div>
-        <div>TRAIN & INFERENCE</div>
-      </div>
-
-      <div class="p17-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
-        <svg viewBox="0 0 1200 800" style="width: 70%; height: 80%;">
-          <!-- 左侧：训练芯片 (巨大、繁复、红热) -->
-          <g transform="translate(300, 400)">
-            <rect x="-150" y="-200" width="300" height="400" fill="rgba(242,165,65,0.1)" stroke="var(--accent)" stroke-width="4"/>
-            <!-- 繁复的散热/互联线路 -->
-            <path d="M -150 -150 L -200 -150 M -150 -50 L -200 -50 M -150 50 L -200 50 M -150 150 L -200 150" stroke="var(--accent)" stroke-width="4"/>
-            <path d="M 150 -150 L 200 -150 M 150 -50 L 200 -50 M 150 50 L 200 50 M 150 150 L 200 150" stroke="var(--accent)" stroke-width="4"/>
-            <text x="0" y="0" text-anchor="middle" font-family="var(--font-sans)" font-size="32" fill="#fff" font-weight="bold">训练芯片</text>
-            <text x="0" y="50" text-anchor="middle" font-family="var(--font-mono)" font-size="18" fill="var(--accent)">巨量算力 / 极高功耗</text>
-          </g>
-
-          <!-- 右侧：推理芯片 (小巧、极简、冷色) -->
-          <g transform="translate(900, 400)">
-            <rect x="-80" y="-80" width="160" height="160" fill="rgba(29,106,150,0.2)" stroke="#4DB8FF" stroke-width="4" style="filter: drop-shadow(0 0 20px rgba(77,184,255,0.4));"/>
-            <text x="0" y="0" text-anchor="middle" font-family="var(--font-sans)" font-size="28" fill="#fff" font-weight="bold">推理芯片</text>
-            <text x="0" y="40" text-anchor="middle" font-family="var(--font-mono)" font-size="18" fill="#4DB8FF">低延迟 / 高每瓦</text>
-            
-            <!-- 极简的输出线 -->
-            <line x1="80" y1="0" x2="150" y2="0" stroke="#4DB8FF" stroke-width="4" style="filter: drop-shadow(0 0 10px #4DB8FF);"/>
-          </g>
-
-          <!-- 它们之间的分裂 -->
-          <path d="M 600 200 L 600 600" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-dasharray="10 10"/>
-        </svg>
-      </div>
-
-      <div class="content-layer content-center" style="justify-content: flex-start; padding-top: 100px;">
-        <h2 class="title-lg" style="text-align: center;">
-          没有最好的AI芯片，<br>
-          只有<em style="color: var(--accent) !important; text-shadow: 0 0 30px var(--accent-glow);">最适合某个时刻</em>的芯片。
-        </h2>
-        <p class="sub" style="text-align: center;">AI芯片正在分裂成两个物种。训练像反复刷题，推理像考试答题。谷歌TPU、华为昇腾，都在针对不同场景定制架构。</p>
-      </div>
-      <aside class="notes">训练和推理的需求完全不同。甚至OpenAI自己做了一个推理芯片，砍掉所有训练用不上的电路，交互吞吐是英伟达旗舰的100倍。</aside>
-    </section>
-
-    <!-- ================= P18 先进封装：让分裂的芯片长回去 ================= -->
-    <section>
-      <div class="blueprint"></div>
-      <div class="hud-header">
-        <div class="title">PACKAGING // 3D_INTEGRATION</div>
-        <div>UESTC_PLATFORM</div>
-      </div>
-
-      <div class="p18-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
-        <svg viewBox="0 0 800 800" style="width: 60%; height: 80%;">
-          <!-- 三维堆叠结构 -->
-          <g transform="translate(400, 500)">
-            <!-- 底层：逻辑芯片 -->
-            <rect x="-200" y="0" width="400" height="80" fill="rgba(29,106,150,0.3)" stroke="#4DB8FF" stroke-width="3"/>
-            <text x="0" y="50" text-anchor="middle" font-family="var(--font-mono)" font-size="24" fill="#fff">逻辑芯片 (Logic)</text>
-
-            <!-- 中间层：硅通孔 (TSV) -->
-            <g stroke="var(--accent)" stroke-width="2" opacity="0.7">
-              <line x1="-150" y1="0" x2="-150" y2="-150" stroke-dasharray="5 5"/>
-              <line x1="-50" y1="0" x2="-50" y2="-150" stroke-dasharray="5 5"/>
-              <line x1="50" y1="0" x2="50" y2="-150" stroke-dasharray="5 5"/>
-              <line x1="150" y1="0" x2="150" y2="-150" stroke-dasharray="5 5"/>
-            </g>
-
-            <!-- 中层：存储芯片1 -->
-            <rect x="-180" y="-80" width="360" height="60" fill="rgba(242,165,65,0.2)" stroke="var(--accent)" stroke-width="3"/>
-            <text x="0" y="-42" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">存储 (HBM)</text>
-
-            <!-- 顶层：存储芯片2 -->
-            <rect x="-160" y="-160" width="320" height="60" fill="rgba(242,165,65,0.3)" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 10px var(--accent-glow));"/>
-            <text x="0" y="-122" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">存储 (HBM)</text>
-            
-            <!-- 核心亮点 -->
-            <circle cx="0" cy="-260" r="20" fill="var(--accent)" style="filter: drop-shadow(0 0 30px var(--accent));"/>
-            <text x="0" y="-210" text-anchor="middle" font-family="var(--font-mono)" font-size="16" fill="var(--accent)">距离极短，带宽极高</text>
-          </g>
-        </svg>
-      </div>
-
-      <div class="content-layer">
-        <h2 class="title-lg" style="max-width: 800px; text-align: left;">
-          既然最先进制程受限，<br>
-          就把成熟制程<em style="color: var(--accent) !important;">拼出系统性能。</em>
-        </h2>
-        <p class="sub" style="text-align: left; max-width: 700px;">
-          训练芯片和推理芯片分裂了，但物理上还得在一起。把存储芯片直接垂直堆叠在逻辑芯片上，缩短距离，降低功耗。成电的先进封装平台，2025年通线，做的就是这个。
-        </p>
-      </div>
-      <aside class="notes">这叫非制程依赖路径。不一定走得通，但必须有人走。你们11月参观时路过的那栋楼，在做这件事。</aside>
-    </section>
-
-        <!-- ================= P19 精度武器：FP4 vs FP32 ================= -->
-    <section>
-      <div class="blueprint"></div>
-      <div class="hud-header">
-        <div class="title">PRECISION // DATA_TYPE</div>
-        <div>EFFICIENCY: 112X</div>
-      </div>
-
-      <div class="p19-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
-        <svg viewBox="0 0 1200 600" style="width: 80%; height: 60%;">
-          <!-- FP32 矩阵 (稀疏) -->
-          <g transform="translate(200, 300)">
-            <rect x="-100" y="-100" width="200" height="200" fill="none" stroke="rgba(29,106,150,0.3)" stroke-width="2"/>
-            <pattern id="fp32" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-              <circle cx="20" cy="20" r="4" fill="rgba(255,255,255,0.4)"/>
-            </pattern>
-            <rect x="-100" y="-100" width="200" height="200" fill="url(#fp32)"/>
-            <text x="0" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">FP32</text>
-          </g>
-
-          <!-- FP16 矩阵 (中密) -->
-          <g transform="translate(600, 300)">
-            <rect x="-100" y="-100" width="200" height="200" fill="none" stroke="rgba(29,106,150,0.6)" stroke-width="2"/>
-            <pattern id="fp16" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
-              <circle cx="10" cy="10" r="3" fill="rgba(29,106,150,1)"/>
-            </pattern>
-            <rect x="-100" y="-100" width="200" height="200" fill="url(#fp16)"/>
-            <text x="0" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="20" fill="#fff">FP16</text>
-          </g>
-
-          <!-- FP4 矩阵 (极密) -->
-          <g transform="translate(1000, 300)">
-            <rect x="-100" y="-100" width="200" height="200" fill="none" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 15px var(--accent-glow));"/>
-            <pattern id="fp4" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
-              <rect x="2" y="2" width="4" height="4" fill="var(--accent)"/>
-            </pattern>
-            <rect x="-100" y="-100" width="200" height="200" fill="url(#fp4)"/>
-            <text x="0" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="24" font-weight="bold" fill="var(--accent)">FP4 (112x)</text>
-          </g>
-          
-          <!-- 箭头 -->
-          <g stroke="rgba(255,255,255,0.2)" stroke-width="2">
-            <line x1="350" y1="300" x2="450" y2="300" />
-            <line x1="750" y1="300" x2="850" y2="300" />
-          </g>
-        </svg>
-      </div>
-
-      <div class="content-layer">
-        <h2 class="title-lg" style="max-width: 800px; text-align: left;">
-          精度，是芯片设计师<em style="color: var(--accent) !important;">最大的武器。</em>
-        </h2>
-        <p class="sub" style="text-align: left; max-width: 700px;">把32位降到4位，同样面积能塞进十几倍的计算单元。AI是容错的——只要大概对，猫还是猫。</p>
-      </div>
-      <aside class="notes">精度降级，算力翻倍。英伟达B200的FP4算力是FP32的112倍。AI不靠绝对精度，靠规模。</aside>
-    </section>
-
-    <!-- ================= P20 芯片架构：乘加阵列 ================= -->
-    <section>
-      <div class="blueprint"></div>
-      <div class="hud-header">
-        <div class="title">COMPUTE_ARRAY // SYSTOLIC</div>
-        <div>MULTIPLY & ACCUMULATE</div>
-      </div>
-
-      <div class="p20-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
-        <svg viewBox="0 0 1000 800" style="width: 70%; height: 80%;">
-          <!-- 脉动阵列网格 -->
-          <g transform="translate(100, 100)">
-            <!-- 生成 8x8 网格 -->
-            <g fill="none" stroke="rgba(29,106,150,0.4)" stroke-width="1">
-              <line x1="0" y1="0" x2="800" y2="0" /><line x1="0" y1="100" x2="800" y2="100" />
-              <line x1="0" y1="200" x2="800" y2="200" /><line x1="0" y1="300" x2="800" y2="300" />
-              <line x1="0" y1="400" x2="800" y2="400" /><line x1="0" y1="500" x2="800" y2="500" />
-              <line x1="0" y1="600" x2="800" y2="600" />
-              <line x1="0" y1="0" x2="0" y2="600" /><line x1="100" y1="0" x2="100" y2="600" />
-              <line x1="200" y1="0" x2="200" y2="600" /><line x1="300" y1="0" x2="300" y2="600" />
-              <line x1="400" y1="0" x2="400" y2="600" /><line x1="500" y1="0" x2="500" y2="600" />
-              <line x1="600" y1="0" x2="600" y2="600" /><line x1="700" y1="0" x2="700" y2="600" />
-              <line x1="800" y1="0" x2="800" y2="600" />
-            </g>
-            
-            <!-- 数据流对角线扫描 -->
-            <polygon points="0,0 200,0 800,600 600,600" fill="rgba(242,165,65,0.15)" stroke="var(--accent)" stroke-width="2" style="animation: scan 3s linear infinite;"/>
-          </g>
-        </svg>
-      </div>
-
-      <div class="content-layer" style="justify-content: flex-end; padding-bottom: 80px;">
-        <h2 class="title-lg" style="max-width: 800px;">
-          AI芯片底层，<br>
-          就是亿万次重复的<em style="color: var(--accent) !important;">乘法和加法。</em>
-        </h2>
-        <p class="sub">不需要复杂的控制，只需要几千个计算单元同时开动，把数据像心跳一样一波波送进去。</p>
-      </div>
-      <aside class="notes">TPU和GPU的核心就是MAC阵列。这也是为什么它们做不好逻辑判断，但算AI贼快的原因。</aside>
-    </section>
-
-    <!-- ================= P21 测试：CP与FT两道关 ================= -->
-    <section>
-      <div class="blueprint"></div>
-      <div class="hud-header">
-        <div class="title">TESTING // CP & FT</div>
-        <div>YIELD_CONTROL</div>
-      </div>
-
-      <div class="p21-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
-        <svg viewBox="0 0 1000 800" style="width: 70%; height: 80%;">
-          <!-- 晶圆 -->
-          <circle cx="500" cy="400" r="300" fill="none" stroke="rgba(29,106,150,0.5)" stroke-width="4"/>
-          
-          <!-- 晶圆上的芯片网格 -->
-          <pattern id="dies" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-            <rect x="2" y="2" width="36" height="36" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-          </pattern>
-          <circle cx="500" cy="400" r="290" fill="url(#dies)"/>
-
-          <!-- 坏的裸片 (红点) -->
-          <circle cx="450" cy="300" r="10" fill="#FF4D4D" style="filter: drop-shadow(0 0 10px #FF4D4D);"/>
-          <circle cx="600" cy="500" r="10" fill="#FF4D4D" style="filter: drop-shadow(0 0 10px #FF4D4D);"/>
-
-          <!-- 探针测试扫描线 -->
-          <line x1="100" y1="400" x2="900" y2="400" stroke="var(--accent)" stroke-width="4" style="filter: drop-shadow(0 0 15px var(--accent)); animation: scan 2s linear infinite;"/>
-          <text x="500" y="750" text-anchor="middle" font-family="var(--font-mono)" font-size="24" fill="var(--accent)">CP TEST & FT TEST</text>
-        </svg>
-      </div>
-
-      <div class="content-layer">
-        <h2 class="title-lg" style="max-width: 800px; text-align: left;">
-          一颗芯片，<br>
-          要过<em style="color: var(--accent) !important;">两道测试关。</em>
-        </h2>
-        <p class="sub" style="text-align: left; max-width: 700px;">切之前先测一遍（CP），免得封装完了才发现白花钱。封装完再测一遍（FT），功耗、功能、可靠性全得过。败者直接淘汰。</p>
-      </div>
-      <aside class="notes">晶圆减薄到纸一样薄，测试两道关。几百道工序，任何一步失误全盘报废。</aside>
-    </section>
-
-    <!-- ================= P22 产业链全景：跨越数月 ================= -->
-    <section>
-      <div class="blueprint"></div>
-      <div class="hud-header">
-        <div class="title">SUPPLY_CHAIN // MACRO</div>
-        <div>TIME: MONTHS</div>
-      </div>
-
-      <div class="p22-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
-        <svg viewBox="0 0 1600 600" style="width: 90%; height: 60%;">
-          <!-- 漫长的生产时间轴 -->
-          <line x1="100" y1="300" x2="1500" y2="300" stroke="rgba(29,106,150,0.3)" stroke-width="2"/>
-          
-          <!-- 上千道微小工序节点 -->
-          <g fill="var(--accent)">
-            <!-- 用JS生成太麻烦，这里手动写一些代表密集度 -->
-            <circle cx="150" cy="300" r="3"/><circle cx="180" cy="300" r="2"/><circle cx="220" cy="300" r="4"/>
-            <circle cx="280" cy="300" r="2"/><circle cx="330" cy="300" r="3"/><circle cx="380" cy="300" r="2"/>
-            <circle cx="450" cy="300" r="4"/><circle cx="520" cy="300" r="2"/><circle cx="580" cy="300" r="3"/>
-            <circle cx="650" cy="300" r="2"/><circle cx="700" cy="300" r="4"/><circle cx="780" cy="300" r="2"/>
-            <circle cx="850" cy="300" r="3"/><circle cx="920" cy="300" r="2"/><circle cx="1000" cy="300" r="4"/>
-            <circle cx="1080" cy="300" r="2"/><circle cx="1150" cy="300" r="3"/><circle cx="1220" cy="300" r="2"/>
-            <circle cx="1300" cy="300" r="4"/><circle cx="1380" cy="300" r="2"/><circle cx="1450" cy="300" r="3"/>
-          </g>
-
-          <!-- 扫描线 -->
-          <line x1="100" y1="280" x2="100" y2="320" stroke="#fff" stroke-width="2" style="animation: slideRight 5s linear infinite;"/>
-        </svg>
-      </div>
-
-      <div class="content-layer content-center">
-        <h2 class="title-lg" style="text-align: center;">
-          跨越数月，<em style="color: var(--accent) !important;">上千道工序。</em>
-        </h2>
-        <p class="sub" style="text-align: center;">上百种设备，数千种材料。从一粒沙子，到你们在博物馆看到的那颗芯片，背后是一条深不见底的链条。</p>
-      </div>
-      <aside class="notes">这就是为什么芯片是现代工业的皇冠。不是单一技术，是全人类工业体系的结晶。</aside>
-    </section>
-
-    <!-- ================= P23 展线没有终点 ================= -->
-    <section>
-      <div class="blueprint"></div>
-      <div class="hud-header">
-        <div class="title">EPILOGUE // NO_ENDPOINT</div>
-        <div>HORIZON</div>
-      </div>
-
-      <div class="p23-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center; overflow: hidden;">
-        <!-- 无限延伸的透视网格 -->
-        <svg viewBox="0 0 1920 1080" style="width: 100%; height: 100%;">
-          <g stroke="rgba(29,106,150,0.4)" stroke-width="2">
-            <!-- 水平线 -->
-            <line x1="0" y1="540" x2="1920" y2="540" stroke="var(--accent)" stroke-width="3" style="filter: drop-shadow(0 0 15px var(--accent));"/>
-            <!-- 透视放射线 -->
-            <line x1="960" y1="540" x2="-500" y2="1080" />
-            <line x1="960" y1="540" x2="2420" y2="1080" />
-            <line x1="960" y1="540" x2="0" y2="1080" />
-            <line x1="960" y1="540" x2="1920" y2="1080" />
-            <line x1="960" y1="540" x2="500" y2="1080" />
-            <line x1="960" y1="540" x2="1420" y2="1080" />
-          </g>
-          <!-- 地平线光晕 -->
-          <ellipse cx="960" cy="540" rx="400" ry="50" fill="rgba(242,165,65,0.2)" style="filter: blur(20px);"/>
-        </svg>
-      </div>
-
-      <div class="content-layer content-center">
-        <h2 class="title-lg" style="font-size: 80px !important; text-align: center; text-shadow: 0 10px 40px #000;">
-          博物馆的展线有终点，<br>
-          但现实中的这条线，<br>
-          <em style="color: var(--accent) !important;">没有终点。</em>
-        </h2>
-        <p class="sub" style="text-align: center; margin-top: 40px;">硅的边界已经看得见，三维集成、新材料、AI设计芯片。接下来的路往哪走，是你们要回答的问题。</p>
-      </div>
-      <aside class="notes">回扣展线。你们看到的是过去70年的答案，未来的答案在你们手里。</aside>
-    </section>
-
-    <!-- ================= P24 做一件值得做的事 ================= -->
-    <section>
-      <div class="blueprint"></div>
-      <div class="hud-header">
-        <div class="title">MESSAGE // FOR_YOU</div>
-        <div>NO_SHORTCUTS</div>
-      </div>
-
-      <div class="p24-bg" style="position: absolute; inset: 0; z-index: 2; display: flex; justify-content: center; align-items: center;">
-        <svg viewBox="0 0 800 800" style="width: 50%; height: 70%;">
-          <!-- 极简的一把钥匙/或者一条笔直的光 -->
-          <line x1="400" y1="100" x2="400" y2="700" stroke="rgba(29,106,150,0.2)" stroke-width="10"/>
-          <line x1="400" y1="100" x2="400" y2="700" stroke="var(--accent)" stroke-width="2" style="filter: drop-shadow(0 0 15px var(--accent));"/>
-          
-          <!-- 刻度 -->
-          <line x1="380" y1="200" x2="420" y2="200" stroke="#fff" stroke-width="2"/>
-          <line x1="380" y1="400" x2="420" y2="400" stroke="#fff" stroke-width="2"/>
-          <line x1="380" y1="600" x2="420" y2="600" stroke="#fff" stroke-width="2"/>
-        </svg>
-      </div>
-
-      <div class="content-layer">
-        <h2 class="title-lg" style="max-width: 1000px; text-align: left; line-height: 1.4;">
-          “一辈子要做傻瓜。”<br>
-          <span style="font-size: 50px; color: var(--text-muted);">意思不是真傻，</span><br>
-          <em style="color: var(--accent) !important; text-shadow: 0 0 30px var(--accent-glow);">是老实做学问，不抄近路。</em>
-        </h2>
-        <p class="sub" style="text-align: left; margin-top: 30px;">
-          陈星弼在敬业中学被老师表扬的时候，不知道什么叫芯片。<br>
-          你们现在也不知道自己以后会做什么。但做一件值得做的事，不抄近路。
-        </p>
-      </div>
-      <aside class="notes">追卓越不是考高分，是面对难题的时候不绕过去。那趟去成都的火车，如果今天能让你想起一个问题，就够了。</aside>
-    </section>
-
-    <!-- ================= P25 谢谢聆听 ================= -->
-    <section>
-      <div class="blueprint"></div>
-      
-      <!-- 回到封面式的中央辉光 -->
-      <div class="p1-bg">
-        <svg viewBox="0 0 1920 1080">
-          <radialGradient id="centerGlowEnd" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="rgba(29,106,150,0.15)"/>
-            <stop offset="100%" stop-color="rgba(3,6,10,1)"/>
-          </radialGradient>
-          <rect width="1920" height="1080" fill="url(#centerGlowEnd)"/>
-          <circle cx="960" cy="540" r="300" fill="none" stroke="rgba(242,165,65,0.3)" stroke-width="1" stroke-dasharray="4 8" style="animation: rotate 30s linear infinite; transform-origin: 50% 50%;"/>
-        </svg>
-      </div>
-
-      <div class="content-layer content-center">
-        <h1 class="title-xl" style="font-size: 100px !important;">谢谢聆听。<em>欢迎提问。</em></h1>
-        <p class="sub" style="font-size: 28px !important; margin-top: 40px; letter-spacing: 0.1em;">如果今天的讲座让你对一个展品产生了好奇，那这趟从沙子开始的旅程，就没有白走。</p>
-        <div style="margin-top: 80px; font-family: var(--font-mono); color: var(--text-muted); font-size: 18px; display: flex; gap: 40px;">
-          <span>电子科技大学</span>
-          <span>集成电路学院</span>
-        </div>
-      </div>
-      <aside class="notes">15分钟问答时间。欢迎提问芯片、AI与专业方向。期待在电子科技大学见到你们。</aside>
-    </section>
-    
-  </div>
-</div>
-
-<!-- 引入 Reveal.js 核心脚本 -->
-<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
-<script>
-  // 初始化 Reveal.js
-  Reveal.initialize({
-    hash: true,           // 允许通过地址栏 #/1 定位
-    slideNumber: false,   // 隐藏默认右下角页码
-    progress: false,      // 隐藏底部进度条
-    controls: false,      // 隐藏右下角方向键
-    transition: 'fade',   // 翻页使用淡入淡出效果
-    center: false,        // 取消默认的垂直居中，依靠我们自定义的绝对定位
-    width: 1920,          // 强制 16:9 比例宽度
-    height: 1080,         // 强制 16:9 比例高度
-    margin: 0,            // 消除边距
-    minScale: 0.2, 
-    maxScale: 2.0
-  });
 </script>
 </body>
 </html>
